@@ -11,10 +11,16 @@ Subcommands:
     sweep and seal all results with Ed25519 + RFC 6962 Merkle roots.
   - `seamforge audit-lean`: Drop-in 5-layer Faithfulness & Anti-Gaming audit on ANY
     external `.lean` file or directory (`#print axioms`, junk linter, `VacQ`, frozen spec).
-  - `seamforge audit-stim`: Drop-in Stim 1.16.0 determinism, hook-collapse, DEM witness,
-    and `R -> R + 2` round-invariance audit on ANY external `.stim` circuit file.
+  - `seamforge audit-stim`: Drop-in Stim 1.16.0 determinism, biased-noise (`eta = p_Z/p_X`),
+    Pauli-twirled coherent over-rotation (`p_Z = sin^2(theta/2)`), `Pi_hook_TO` witness,
+    Lean 4 witness emission, and `R -> R + 2` round-invariance audit on ANY `.stim` circuit.
   - `seamforge wrap-ccx`: Drop-in ASME V&V 10 CalculiX/Abaqus `.inp` wrapper checking
     convergence, negative eigenvalues, cutbacks, peak observables, and `h -> h/2` mesh error.
+  - `seamforge wrap-openfoam`: Drop-in ASME V&V 20 OpenFOAM case wrapper checking
+    dictionaries, Courant `Co_max`, continuity errors, residual stalls, and Roache `GCI_fine`.
+  - `seamforge audit-abaqus`: Drop-in ASME V&V 10 Abaqus/CalculiX `.sta`/`.msg`/`.dat`
+    log auditor checking cutbacks (`U`), severe discontinuity iterations, negative eigenvalues,
+    plastic-strain/contact non-convergence, and `h -> h/2` mesh-refinement delta.
 """
 
 from __future__ import annotations
@@ -23,7 +29,6 @@ import argparse
 from dataclasses import asdict
 import json
 from pathlib import Path
-import sys
 from typing import Any, Sequence
 
 from seamforge.physics import ORACLE_REGISTRY, get_oracle
@@ -36,12 +41,16 @@ from seamforge.synthesis.compiler import (
 )
 from seamforge.synthesis.obstruction_synth import DEFAULT_LEAN_DIR
 from seamforge.tools import (
+    audit_abaqus,
     audit_lean,
     audit_stim,
+    format_audit_abaqus_report,
     format_audit_lean_report,
     format_audit_stim_report,
     format_wrap_ccx_report,
+    format_wrap_openfoam_report,
     wrap_ccx,
+    wrap_openfoam,
 )
 
 _ARM_CHOICES = [a.value for a in CompilerArm]
@@ -246,11 +255,28 @@ def _cmd_audit_lean(args: argparse.Namespace) -> int:
 
 
 def _cmd_audit_stim(args: argparse.Namespace) -> int:
+    noise_model = args.noise_model
+    if noise_model == "native":
+        if args.bias_eta is not None and args.coherent_theta is not None:
+            raise ValueError(
+                "Specify --noise-model biased or --noise-model coherent-twirl when both "
+                "--bias-eta and --coherent-theta are provided."
+            )
+        if args.bias_eta is not None:
+            noise_model = "biased"
+        elif args.coherent_theta is not None:
+            noise_model = "coherent-twirl"
+
     report = audit_stim(
         args.circuit,
         code_distance=args.code_distance,
         fine_circuit_path=args.fine_circuit,
         max_search_errors=args.max_search_errors,
+        noise_model=noise_model,
+        physical_error_rate=args.physical_error_rate,
+        bias_eta=100.0 if args.bias_eta is None else float(args.bias_eta),
+        coherent_theta=0.04 if args.coherent_theta is None else float(args.coherent_theta),
+        emit_lean_path=args.emit_lean,
         seal_path=args.seal,
         seed=args.seed,
     )
@@ -275,6 +301,46 @@ def _cmd_wrap_ccx(args: argparse.Namespace) -> int:
         print(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=True))
     else:
         print(format_wrap_ccx_report(report))
+    return int(report["exit_code"])
+
+
+def _cmd_wrap_openfoam(args: argparse.Namespace) -> int:
+    report = wrap_openfoam(
+        args.case_dir,
+        fine_case_dir=args.fine_case,
+        medium_case_dir=args.medium_case,
+        log_file=args.log_file,
+        refinement_ratio=args.refinement_ratio,
+        order_p=args.order_p,
+        gci_tol=args.gci_tol,
+        max_courant=args.max_courant,
+        max_continuity=args.max_continuity,
+        residual_tol=args.residual_tol,
+        seal_path=args.seal,
+        seed=args.seed,
+    )
+    if args.json:
+        print(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=True))
+    else:
+        print(format_wrap_openfoam_report(report))
+    return int(report["exit_code"])
+
+
+def _cmd_audit_abaqus(args: argparse.Namespace) -> int:
+    report = audit_abaqus(
+        args.path,
+        fine_path=args.fine_path,
+        mesh_tol=args.mesh_tol,
+        max_cutbacks=args.max_cutbacks,
+        max_sdi=args.max_sdi,
+        include_siblings=not args.no_siblings,
+        seal_path=args.seal,
+        seed=args.seed,
+    )
+    if args.json:
+        print(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=True))
+    else:
+        print(format_audit_abaqus_report(report))
     return int(report["exit_code"])
 
 
@@ -364,7 +430,7 @@ def build_parser() -> argparse.ArgumentParser:
     # seamforge audit-stim <circuit.stim>
     p_as = sub.add_parser(
         "audit-stim",
-        help="Audit any external .stim QEC circuit for determinism, hook collapse, and round invariance",
+        help="Audit any external .stim QEC circuit for determinism, biased/coherent noise, Pi_hook_TO, and round invariance",
     )
     p_as.add_argument("circuit", help="Path to a .stim circuit file")
     p_as.add_argument(
@@ -383,6 +449,36 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=4,
         help="Maximum detection-event set / edge degree for undetectable logical error search (default: 4)",
+    )
+    p_as.add_argument(
+        "--noise-model",
+        default="native",
+        choices=("native", "uniform", "si1000", "biased", "coherent-twirl"),
+        help="Circuit-level noise model to audit or inject (default: native)",
+    )
+    p_as.add_argument(
+        "-p",
+        "--physical-error-rate",
+        type=float,
+        default=0.001,
+        help="Base physical error rate p for injected noise models (default: 0.001)",
+    )
+    p_as.add_argument(
+        "--bias-eta",
+        type=float,
+        default=None,
+        help="Z-bias ratio eta = p_Z / p_X for --noise-model biased (default: 100.0)",
+    )
+    p_as.add_argument(
+        "--coherent-theta",
+        type=float,
+        default=None,
+        help="Coherent Z over-rotation angle theta in radians for --noise-model coherent-twirl (default: 0.04)",
+    )
+    p_as.add_argument(
+        "--emit-lean",
+        default=None,
+        help="Optional output path to write the generated Lean 4 theorem witness snippet",
     )
     p_as.add_argument(
         "--seal",
@@ -424,6 +520,115 @@ def build_parser() -> argparse.ArgumentParser:
     p_wc.add_argument("--timeout", type=float, default=180.0, help="Per-deck CalculiX timeout in seconds")
     p_wc.add_argument("--seed", default="seamforge-wrap-ccx-v1", help="Ed25519 key seed when sealing")
     p_wc.set_defaults(func=_cmd_wrap_ccx)
+
+    # seamforge wrap-openfoam <case_dir> [--fine-case <dir>]
+    p_of = sub.add_parser(
+        "wrap-openfoam",
+        help="Audit and ASME V&V 20 Roache GCI qualify any external OpenFOAM case directory",
+    )
+    p_of.add_argument("case_dir", help="Path to an OpenFOAM case directory")
+    p_of.add_argument(
+        "--fine-case",
+        default=None,
+        help="Optional refined-mesh OpenFOAM case directory for ASME V&V 20 Roache GCI_fine gating",
+    )
+    p_of.add_argument(
+        "--medium-case",
+        default=None,
+        help="Optional intermediate-mesh OpenFOAM case directory for 3-grid Roache GCI and monotonicity",
+    )
+    p_of.add_argument(
+        "--log-file",
+        default=None,
+        help="Optional explicit solver log path inside the coarse case directory",
+    )
+    p_of.add_argument(
+        "--refinement-ratio",
+        type=float,
+        default=None,
+        help="Grid refinement ratio r = h_coarse / h_fine (auto-detected from cell counts or default 2.0)",
+    )
+    p_of.add_argument(
+        "--order-p",
+        type=float,
+        default=2.0,
+        help="Formal spatial discretization order p for 2-grid Roache GCI (default: 2.0)",
+    )
+    p_of.add_argument(
+        "--gci-tol",
+        type=float,
+        default=0.05,
+        help="Maximum allowed Roache GCI_fine for ASME V&V 20 Tier-C qualification (default: 0.05)",
+    )
+    p_of.add_argument(
+        "--max-courant",
+        type=float,
+        default=1.0,
+        help="Maximum allowed peak Courant number Co_max before Tier-D quarantine (default: 1.0)",
+    )
+    p_of.add_argument(
+        "--max-continuity",
+        type=float,
+        default=1e-3,
+        help="Maximum allowed global/cumulative continuity error before quarantine (default: 1e-3)",
+    )
+    p_of.add_argument(
+        "--residual-tol",
+        type=float,
+        default=1e-4,
+        help="Maximum allowed final solver residual before stall/non-convergence quarantine (default: 1e-4)",
+    )
+    p_of.add_argument(
+        "--seal",
+        default=None,
+        help="Optional output path to write an Ed25519 + RFC 6962 Merkle ASME V&V 20 receipt",
+    )
+    p_of.add_argument("--json", action="store_true", help="Emit structured JSON report to stdout")
+    p_of.add_argument("--seed", default="seamforge-wrap-openfoam-v1", help="Ed25519 key seed when sealing")
+    p_of.set_defaults(func=_cmd_wrap_openfoam)
+
+    # seamforge audit-abaqus <sta_or_dat_path> [--fine-path <path>]
+    p_abq = sub.add_parser(
+        "audit-abaqus",
+        help="Audit real Abaqus/CalculiX .sta/.msg/.dat solver logs for ASME V&V 10 qualification",
+    )
+    p_abq.add_argument("path", help="Path to an Abaqus/CalculiX .sta, .msg, or .dat solver log")
+    p_abq.add_argument(
+        "--fine-path",
+        default=None,
+        help="Optional h/2 refined-mesh .sta/.msg/.dat log for ASME V&V 10 Tier-C delta gating",
+    )
+    p_abq.add_argument(
+        "--mesh-tol",
+        type=float,
+        default=0.05,
+        help="Maximum allowed h -> h/2 relative delta across shared observables (default: 0.05)",
+    )
+    p_abq.add_argument(
+        "--max-cutbacks",
+        type=int,
+        default=0,
+        help="Maximum allowed unconverged increment cutbacks (U) before quarantine (default: 0)",
+    )
+    p_abq.add_argument(
+        "--max-sdi",
+        type=int,
+        default=8,
+        help="Maximum allowed Severe Discontinuity Iterations per increment before quarantine (default: 8)",
+    )
+    p_abq.add_argument(
+        "--no-siblings",
+        action="store_true",
+        help="Inspect only the explicitly passed file without auto-loading sibling .sta/.msg/.dat logs",
+    )
+    p_abq.add_argument(
+        "--seal",
+        default=None,
+        help="Optional output path to write an Ed25519 + RFC 6962 Merkle ASME V&V 10 receipt",
+    )
+    p_abq.add_argument("--json", action="store_true", help="Emit structured JSON report to stdout")
+    p_abq.add_argument("--seed", default="seamforge-audit-abaqus-v1", help="Ed25519 key seed when sealing")
+    p_abq.set_defaults(func=_cmd_audit_abaqus)
 
     return parser
 

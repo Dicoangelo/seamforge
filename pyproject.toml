@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "seamforge"
-version = "0.1.0"
+version = "0.4.0"
 description = "Formal-to-Continuum Counterexample-Guided Scientific Compiler"
 requires-python = ">=3.11"
 license = {text = "Apache-2.0"}

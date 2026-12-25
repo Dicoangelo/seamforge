@@ -1,15 +1,15 @@
-# SeamForge v0.3.0
+# SeamForge v0.4.0
 
 **A Formal-to-Physical Counterexample-Guided Scientific Compiler Across Continuum Physics and Fault-Tolerant Quantum Codes**
 
 Author: **Dico Angelo**, Independent Researcher, Metaventions AI (ORCID: [`0009-0001-6291-7311`](https://orcid.org/0009-0001-6291-7311))  
-License: [Apache-2.0](LICENSE) | Citation: [CITATION.cff](CITATION.cff) | Manuscript: [paper/seamforge_paper.tex](paper/seamforge_paper.tex) ([PDF](paper/seamforge_v03_paper.pdf)) | Arena Report: [benchmarks/ARENA_REPORT.md](benchmarks/ARENA_REPORT.md) | Reproduction Runbook: [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
+License: [Apache-2.0](LICENSE) | Citation: [CITATION.cff](CITATION.cff) | Dispatch: [The Convergence Horizon Issue #013](https://horizon.metaventionsai.com/horizon/2026-12-25-seamforge-v03-closing-formal-physical-seam) | Manuscript: [paper/seamforge_paper.tex](paper/seamforge_paper.tex) ([PDF](paper/seamforge_v03_paper.pdf)) | Arena Report: [benchmarks/ARENA_REPORT.md](benchmarks/ARENA_REPORT.md) | Reproduction Runbook: [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
 
 ## Overview
 
 Reduced analytical and algebraic laws verified in interactive theorem provers routinely pass kernel typechecking while failing when evaluated in unmodified nonlinear continuum or circuit-level physical simulators (`Lean PASS / Physical Simulator FAIL`). Late-2026 systems such as MIT `FormalGen` (`arXiv:2611.41809`), `fracture_lean` (`arXiv:2612.13267`), and Google DeepMind `formal-quantum-computation` (`arXiv:2611.09822`, Section 3 outlook on extending formal verification to quantum error-correcting codes and syndrome-extraction schedules) expose this exact seam. Across commercial CAE/EDA (Synopsys/Ansys, Cadence, Siemens/Altair, COMSOL) and AI-physics surrogate platforms (PhysicsX, Neural Concept, Luminary Cloud), formal verification stays confined to digital RTL while continuum surrogates ship without machine-checked physical proof certificates.
 
-**SeamForge v0.3.0** closes the formal-to-physical seam across **four physical sciences (five live solver suites, 96 unseen arena OOD specs + 14 compressible symmetry-breaking OOD specs)** through **Dual-Oracle Epistemic Inversion**:
+**SeamForge v0.4.0** builds directly on the verified v0.3.0 compiler and arena foundation (detailed in [*The Convergence Horizon* Issue #013](https://horizon.metaventionsai.com/horizon/2026-12-25-seamforge-v03-closing-formal-physical-seam)) and expands the universal drop-in CLI suite to **five standalone scientific audit tools** covering Lean 4 proofs, Stim 1.16.0 QEC circuits (with Z-biased noise `eta = p_Z/p_X` and Pauli-twirled coherent Z-over-rotation `p_Z = sin^2(theta/2)` plus Lean 4 witness emission), native CalculiX `ccx 2.23` decks, OpenFOAM cases (ASME V&V 20 Roache `GCI_fine`), and Abaqus/CalculiX `.sta`/`.msg`/`.dat` solver logs (ASME V&V 10). SeamForge closes the formal-to-physical seam across **four physical sciences (five live solver suites, 96 unseen arena OOD specs + 14 compressible symmetry-breaking OOD specs)** through **Dual-Oracle Epistemic Inversion**:
 
 1. **Formal Pre-Screen (Tier A/B):** A Lean 4.12.0 + Mathlib library (**`73` static theorems across `8` modules** plus **`25` dynamically emitted discovery theorems**; `0 sorry`, `0` warnings, `0` custom axioms) paired with Z3 `5.5.0` `QF_NRA` screens candidate designs against base laws and active obstruction certificates.
 2. **Instrument-Qualified Physical Oracles (Tier C):** Unmodified local solvers evaluate candidates under mandatory convergence/invariance gating (`h -> h/2` mesh refinement, nonlinear residual, conservation balance, or `R -> R + 2` syndrome-round invariance):
@@ -51,16 +51,17 @@ Reduced analytical and algebraic laws verified in interactive theorem provers ro
                                  +=====> (Zero-Search Promotion Back to Stage 1)
 ```
 
-## Verified Live Results (SeamForge v0.3.0)
+## Verified Live Results (SeamForge v0.4.0)
 
-All results below executed natively on Apple M1 Pro (`arm64`, Lean `4.12.0` + Mathlib, Z3 `5.5.0`, CalculiX `ccx 2.23`, `Stim 1.16.0`, SymPy `1.14.0`, Numba/SciPy) with **0 failures, 0 Lean warnings, 0 mocks, `28/28` pytest passing (`729.39 s`), and `42/42` Ed25519 + RFC 6962 Merkle receipts verified offline**.
+All results below executed natively on Apple M1 Pro (`arm64`, Lean `4.12.0` + Mathlib, Z3 `5.5.0`, CalculiX `ccx 2.23`, `Stim 1.16.0`, SymPy `1.14.0`, Numba/SciPy) with **0 failures, 0 Lean warnings, 0 mocks, `35/35` pytest passing (`28` v0.2/v0.3 + `7` v0.4 live CLI/wrapper tests), and `42/42` archived Ed25519 + RFC 6962 Merkle receipts verified offline alongside live v0.4 CLI receipts**.
 
 ### 1. Executive Scorecard
 
-| Verification / Benchmark Pillar | Measured Live v0.3.0 Result | Sealed Artifact |
+| Verification / Benchmark Pillar | Measured Live v0.4.0 Result | Sealed Artifact |
 | :-- | :-- | :-- |
 | **Lean 4.12.0 + Mathlib Library** | **`73`** static theorems across `8` modules (`+ 25` dynamic discovered thms); **`0 sorry`**, **`0` warnings**, **`0` custom axioms** | `benchmarks/results/v03_symbolic_and_retraction_sealed.json` |
-| **Full Live Pytest Suite (`tests/`)** | **`28/28 PASSED`** (`729.39 s`, `0` failures: `17` v0.2 + `6` v0.3 hardening + `5` universal CLI tests) | `tests/` |
+| **Full Live Pytest Suite (`tests/`)** | **`35/35 PASSED`** (`0` failures: `17` v0.2 + `6` v0.3 hardening + `5` v0.3 CLI + `7` v0.4 OpenFOAM/Abaqus/biased-coherent Stim & adversarial tests) | `tests/` |
+| **v0.4.0 Drop-In Industrial Wrappers & Stim Noise Audits** | `wrap-openfoam` (ASME V&V 20 2/3-grid Roache `GCI_fine`, CFL/continuity/stall Tier-D quarantine), `audit-abaqus` (ASME V&V 10 `.sta`/`.msg`/`.dat` cutbacks, SDI, negative eigenvalues, plasticity/contact quarantine), `audit-stim` (`uniform`, `si1000`, Z-biased `eta`, Pauli-twirled coherent `sin^2(theta/2)`, Dijkstra ML witness, `Pi_hook_TO`, Lean 4 witness verified Tier A by `audit-lean`) | `tests/test_v04_wrappers.py` |
 | **1,350,000-Shot qLDPC Showdown (`Uniform` vs `SI1000`, Identical Layout)** | `BLOCK_CERT`, `V03_OPT` (`d=6/10/11`), and exact `IBM_BRAVYI_NATURE2024` (`d=6/8/10`) all achieve Holm-significant **`1.27x-5.90x`** `p_L` cuts vs `PINFORGE_DEFAULT`; `BLOCK`/`V03_OPT` statistically tie IBM Bravyi on `bb_72`/`gross_144` and show nominal `1.18x-1.32x` edge on `bb_108`; honest audit shows v0.2 `ALT_CERT` (`d=4/8`) loses to IBM on `gross_144` | `benchmarks/results/qldpc_v03_showdown_sealed.json` |
 | **`tropidist` 8,496-Schedule Census** | Static `Pi_hook(X)` catches `48/48` (`100%`) worst hooks but falsely rejects `212/428` (`49.53%`) optimal Gross schedules; v0.3 time-ordered `Pi_hook_TO(X, t_Z)` cuts false rejects to **`0/428` (`0.00%`)** at **`100.0%`** rejection precision (`64/64`, `72/72`, `112/112`) | `benchmarks/results/qldpc_v03_showdown_sealed.json` |
 | **Automated SI Nullspace Discovery (`dimensional_discovery.py`)** | `0` hardcoded domain rules; **`2,711`** candidates (`163` decoys) across `4` continuum suites (`71` OOD specs) -> **`0.0%` FP (`0/36`)**, **`94.7%` Recall (`36/38`)**, `97.2%` Acc, `4/4` live Firewall+`VacQ` PASS (`+` unseen 5th synthetic domain `0%` FP / `100%` Rec) | `benchmarks/results/v03_symbolic_and_retraction_sealed.json` |
@@ -109,9 +110,9 @@ seamforge/
 │   ├── salvage/                        # Append-only hash-chained SalvageLedger, retraction events & Monotonic Non-Harm Gate
 │   ├── receipts/                       # Pure-stdlib RFC 8032 Ed25519 + RFC 6962 SHA-256 Merkle sealing & verification
 │   ├── benchmarks/                     # run_arena.py (5-suite OOD arena) & run_qldpc_v03_showdown.py (1.35M-shot + tropidist)
-│   ├── cli.py                          # `seamforge` CLI entrypoint (pipeline + 3 universal drop-in tools)
-│   └── tools.py                        # Universal drop-in audit utilities (`audit-lean`, `audit-stim`, `wrap-ccx`)
-├── tests/                              # 28 live unit & end-to-end pytest checks (17 v0.2 + 6 v0.3 hardening + 5 universal CLI)
+│   ├── cli.py                          # `seamforge` CLI entrypoint (pipeline + 5 universal drop-in tools)
+│   └── tools.py                        # Universal drop-in audit utilities (`audit-lean`, `audit-stim`, `wrap-ccx`, `wrap-openfoam`, `audit-abaqus`)
+├── tests/                              # 35 live unit & end-to-end pytest checks (17 v0.2 + 6 v0.3 + 5 v0.3 CLI + 7 v0.4 wrappers)
 ├── benchmarks/
 │   ├── ARENA_REPORT.md                 # Full live v0.2 + v0.3 arena report & honest caveats (Section 8)
 │   └── results/                        # 42 Ed25519 + Merkle-sealed benchmark JSONs, manifests & ledgers
@@ -121,7 +122,7 @@ seamforge/
 │   ├── generate_figures.py             # Deterministic vector figure generator reading strictly from sealed JSONs
 │   └── figures/                        # 5 vector PDF figures embedded in the manuscript
 ├── REPRODUCIBILITY.md                  # Deterministic reproduction & verification runbook
-├── CITATION.cff                        # Machine-readable citation metadata (v0.3.0)
+├── CITATION.cff                        # Machine-readable citation metadata (v0.4.0)
 └── LICENSE                             # Apache-2.0
 ```
 
@@ -138,7 +139,7 @@ pixi install
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev]"
 
-# 3. Run all 28 live unit, hardening & universal CLI tests (v0.2 + v0.3)
+# 3. Run all 35 live unit, hardening & universal CLI tests (v0.2 + v0.3 + v0.4)
 .venv/bin/pytest -v tests/
 
 # 4. Run the 5-layer Firewall 24-attack mutation suite and 7/7 Z3-unknown ablation
@@ -156,7 +157,7 @@ tectonic --outdir paper paper/seamforge_paper.tex
 
 ### Universal Drop-In CLI Tools (Run on Your Own Files)
 
-Any external research group or engineering lab can run SeamForge directly on arbitrary local `.lean`, `.stim`, or CalculiX/Abaqus `.inp` files, emit machine-readable JSON (`--json`), and seal offline-verifiable Ed25519 + RFC 6962 Merkle audit receipts (`--seal`):
+Any external research group or engineering lab can run SeamForge v0.4.0 directly on arbitrary local `.lean` files, `.stim` circuits, CalculiX `.inp` decks, OpenFOAM case directories, or Abaqus/CalculiX `.sta`/`.msg`/`.dat` solver logs, emit machine-readable JSON (`--json`), and seal offline-verifiable Ed25519 + RFC 6962 Merkle audit receipts (`--seal`). Background and full benchmark context appear in [*The Convergence Horizon* Issue #013](https://horizon.metaventionsai.com/horizon/2026-12-25-seamforge-v03-closing-formal-physical-seam).
 
 ```bash
 # 1. Audit any external .lean file or directory (5-layer Firewall, #print axioms, opaque VacQ, optional --frozen-spec)
@@ -164,11 +165,23 @@ Any external research group or engineering lab can run SeamForge directly on arb
   --frozen-spec path/to/FrozenSpec.lean \
   --seal lean_audit_receipt.json
 
-# 2. Audit any external QEC .stim circuit (noiseless determinism, DEM witness, hook-collapse, R -> R+2 invariance)
+# 2. Audit any external QEC .stim circuit under native, uniform, SI1000, Z-biased (eta = p_Z/p_X),
+#    or Pauli-twirled coherent Z-over-rotation (p_Z = sin^2(theta/2)) noise, with Pi_hook_TO detection
+#    and Lean 4 theorem witness emission
 .venv/bin/seamforge audit-stim path/to/circuit_R6.stim \
   --code-distance 6 \
   --fine-circuit path/to/circuit_R8.stim \
-  --seal stim_audit_receipt.json
+  --noise-model biased \
+  --bias-eta 100 \
+  --emit-lean stim_witness.lean \
+  --seal stim_biased_receipt.json
+
+.venv/bin/seamforge audit-stim path/to/circuit_R5.stim \
+  --code-distance 5 \
+  --noise-model coherent-twirl \
+  --coherent-theta 0.04 \
+  --emit-lean coherent_witness.lean \
+  --seal stim_coherent_receipt.json
 
 # 3. Run and ASME V&V 10 qualify any external CalculiX/Abaqus .inp deck (convergence, cutbacks, h -> h/2 mesh error)
 .venv/bin/seamforge wrap-ccx path/to/coarse.inp \
@@ -176,12 +189,27 @@ Any external research group or engineering lab can run SeamForge directly on arb
   --mesh-tol 0.05 \
   --seal ccx_evidence_receipt.json
 
-# 4. Offline verify any emitted receipt without network access
+# 4. Audit and ASME V&V 20 qualify any external OpenFOAM case (controlDict, transportProperties/physicalProperties,
+#    Co_max Courant check, continuity errors, residual stalls, and 2-grid/3-grid Roache GCI_fine)
+.venv/bin/seamforge wrap-openfoam path/to/coarse_case \
+  --fine-case path/to/fine_case \
+  --gci-tol 0.05 \
+  --seal openfoam_vv20_receipt.json
+
+# 5. Audit any external Abaqus/CalculiX .sta, .msg, or .dat solver log (cutbacks U, severe discontinuity iterations,
+#    negative eigenvalues, plastic-strain/contact non-convergence, and h -> h/2 mesh-refinement delta)
+.venv/bin/seamforge audit-abaqus path/to/coarse_job.sta \
+  --fine-path path/to/fine_job.sta \
+  --mesh-tol 0.05 \
+  --seal abaqus_vv10_receipt.json
+
+# 6. Offline verify any emitted receipt without network access
 .venv/bin/seamforge verify-receipts \
-  lean_audit_receipt.json stim_audit_receipt.json ccx_evidence_receipt.json
+  lean_audit_receipt.json stim_biased_receipt.json stim_coherent_receipt.json \
+  ccx_evidence_receipt.json openfoam_vv20_receipt.json abaqus_vv10_receipt.json
 ```
 
-All three commands exit `0` on a clean pass and `1` on any detected gaming defect, axiom leak, vacuous premise, non-deterministic detector, hook-error distance collapse (`d_circ < d_code`), solver error/cutback, or `h -> h/2` / `R -> R + 2` Tier-D qualification failure.
+All five commands exit `0` on a clean pass and `1` on any detected gaming defect, axiom leak, vacuous premise, non-deterministic detector, hook-error distance collapse (`d_circ < d_code`), coherent-floor degradation, CFL/continuity/residual stall, increment cutback, negative eigenvalue, plastic-strain/contact non-convergence, or `h -> h/2` / `GCI_fine` / `R -> R + 2` Tier-D qualification failure.
 
 ## Epistemic Scope and Honest Limitations
 
