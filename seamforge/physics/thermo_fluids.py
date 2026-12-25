@@ -126,7 +126,7 @@ def compute_thermofluid_buckingham_pi(
 ) -> dict[str, float]:
     """Extract dimensionless Buckingham-Pi groups (Re, Pr, Gz, Br, inertial & film ratios)."""
     fl = THERMO_FLUIDS[fluid]
-    rho, cp, kf, mu0, beta_mu = fl["rho"], fl["cp"], fl["k_f"], fl["mu_0"], fl["beta_mu"]
+    rho, kf, beta_mu = fl["rho"], fl["k_f"], fl["beta_mu"]
     ana = linear_poiseuille_analytics(fluid, H, L, u_m, q_w, T_in=T_in)
     dP_HP = ana["dP_HP_Pa"]
     q_dyn = 0.5 * rho * (u_m ** 2)

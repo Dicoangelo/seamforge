@@ -21,6 +21,10 @@ Subcommands:
   - `seamforge audit-abaqus`: Drop-in ASME V&V 10 Abaqus/CalculiX `.sta`/`.msg`/`.dat`
     log auditor checking cutbacks (`U`), severe discontinuity iterations, negative eigenvalues,
     plastic-strain/contact non-convergence, and `h -> h/2` mesh-refinement delta.
+  - `seamforge run-cfd`: Native multi-grid (`h, h/2, h/4`) 2D incompressible laminar CFD
+    runner (real OpenFOAM `icoFoam` when on PATH, or built-in 2nd-order MAC projection
+    FVM reference solver) wired directly into `wrap-openfoam` ASME V&V 20 Roache GCI
+    qualification and Ed25519 receipt sealing.
 """
 
 from __future__ import annotations
@@ -33,6 +37,13 @@ from typing import Any, Sequence
 
 from seamforge.physics import ORACLE_REGISTRY, get_oracle
 from seamforge.receipts.merkle_ed25519 import Ed25519KeyPair, seal_file, verify_file
+from seamforge.solvers.openfoam_native import (
+    BACKEND_BUILTIN_FVM,
+    BACKEND_NATIVE_OPENFOAM,
+    SUPPORTED_CASES,
+    format_run_cfd_report,
+    run_multigrid_cfd,
+)
 from seamforge.synthesis.compiler import (
     CompilerArm,
     CompilerConfig,
@@ -344,6 +355,36 @@ def _cmd_audit_abaqus(args: argparse.Namespace) -> int:
     return int(report["exit_code"])
 
 
+def _cmd_run_cfd(args: argparse.Namespace) -> int:
+    try:
+        grids = [int(tok.strip()) for tok in str(args.grids).split(",") if tok.strip()]
+    except ValueError as exc:
+        raise ValueError(
+            f"Invalid --grids value {args.grids!r}; expected 3 comma-separated integers like 16,32,64"
+        ) from exc
+
+    report = run_multigrid_cfd(
+        case_type=args.case,
+        reynolds=args.reynolds,
+        grids=grids,
+        dt=args.dt,
+        end_time=args.end_time,
+        gci_tol=args.gci_tol,
+        max_courant=args.max_courant,
+        max_continuity=args.max_continuity,
+        residual_tol=args.residual_tol,
+        output_dir=args.output_dir,
+        backend=args.backend,
+        seal_path=args.seal,
+        seed=args.seed,
+    )
+    if args.json:
+        print(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=True))
+    else:
+        print(format_run_cfd_report(report))
+    return int(report["exit_code"])
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="seamforge",
@@ -423,7 +464,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional output path to write an Ed25519 + RFC 6962 Merkle audit receipt",
     )
     p_al.add_argument("--json", action="store_true", help="Emit structured JSON report to stdout")
-    p_al.add_argument("--timeout", type=float, default=90.0, help="Per-file Lean timeout in seconds")
+    p_al.add_argument("--timeout", type=float, default=180.0, help="Per-file Lean timeout in seconds")
     p_al.add_argument("--seed", default="seamforge-audit-lean-v1", help="Ed25519 key seed when sealing")
     p_al.set_defaults(func=_cmd_audit_lean)
 
@@ -629,6 +670,84 @@ def build_parser() -> argparse.ArgumentParser:
     p_abq.add_argument("--json", action="store_true", help="Emit structured JSON report to stdout")
     p_abq.add_argument("--seed", default="seamforge-audit-abaqus-v1", help="Ed25519 key seed when sealing")
     p_abq.set_defaults(func=_cmd_audit_abaqus)
+
+    # seamforge run-cfd [--case cavity|poiseuille] [--grids 16,32,64]
+    p_cfd = sub.add_parser(
+        "run-cfd",
+        help="Run a 3-grid (h, h/2, h/4) 2D laminar CFD benchmark and qualify via wrap-openfoam (ASME V&V 20)",
+    )
+    p_cfd.add_argument(
+        "--case",
+        default="cavity",
+        choices=SUPPORTED_CASES,
+        help="2D laminar CFD benchmark case (default: cavity)",
+    )
+    p_cfd.add_argument(
+        "--reynolds",
+        type=float,
+        default=100.0,
+        help="Reynolds number Re = U_ref * L_ref / nu (default: 100.0)",
+    )
+    p_cfd.add_argument(
+        "--grids",
+        default="16,32,64",
+        help="Comma-separated 3-grid hierarchy coarse,medium,fine (default: 16,32,64)",
+    )
+    p_cfd.add_argument(
+        "--dt",
+        type=float,
+        default=None,
+        help="Optional explicit time step dt applied to all grids (omit for CFL-safe auto dt)",
+    )
+    p_cfd.add_argument(
+        "--end-time",
+        type=float,
+        default=None,
+        help="Simulation end time (default: 12.0 for cavity, 10.0 for poiseuille)",
+    )
+    p_cfd.add_argument(
+        "--gci-tol",
+        type=float,
+        default=0.03,
+        help="Maximum allowed 3-grid Roache GCI_fine for Tier-C qualification (default: 0.03)",
+    )
+    p_cfd.add_argument(
+        "--max-courant",
+        type=float,
+        default=1.0,
+        help="Maximum allowed peak Courant number Co_max before Tier-D quarantine (default: 1.0)",
+    )
+    p_cfd.add_argument(
+        "--max-continuity",
+        type=float,
+        default=1e-3,
+        help="Maximum allowed continuity error before quarantine (default: 1e-3)",
+    )
+    p_cfd.add_argument(
+        "--residual-tol",
+        type=float,
+        default=1e-4,
+        help="Maximum allowed final solver residual before quarantine (default: 1e-4)",
+    )
+    p_cfd.add_argument(
+        "--output-dir",
+        default=None,
+        help="Optional directory to keep the generated 3-grid OpenFOAM case trees",
+    )
+    p_cfd.add_argument(
+        "--backend",
+        default="auto",
+        choices=("auto", BACKEND_NATIVE_OPENFOAM, BACKEND_BUILTIN_FVM),
+        help="Solver backend: auto (native icoFoam if on PATH else built_in_fvm_reference)",
+    )
+    p_cfd.add_argument(
+        "--seal",
+        default=None,
+        help="Optional output path to write an Ed25519 + RFC 6962 Merkle ASME V&V 20 receipt",
+    )
+    p_cfd.add_argument("--json", action="store_true", help="Emit structured JSON report to stdout")
+    p_cfd.add_argument("--seed", default="seamforge-run-cfd-v05", help="Ed25519 key seed when sealing")
+    p_cfd.set_defaults(func=_cmd_run_cfd)
 
     return parser
 

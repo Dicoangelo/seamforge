@@ -71,7 +71,6 @@ from seamforge.physics.qldpc_hooks import (  # noqa: E402
     gf2_nullspace,
     hook_matrix_bb,
     verify_depth7_schedule,
-    verify_stim_bb_hook_witness,
     x_order_and_steps,
 )
 from seamforge.receipts.merkle_ed25519 import (  # noqa: E402

@@ -43,7 +43,6 @@ from seamforge.receipts.merkle_ed25519 import Ed25519KeyPair, seal_document
 from seamforge.salvage.ledger import (
     NonHarmCheckResult,
     SalvageLedger,
-    SalvageMetrics,
     SalvagedExclusionLemma,
 )
 from seamforge.synthesis.buckingham import project_witness

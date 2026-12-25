@@ -508,8 +508,6 @@ def _fit_1d_rational_threshold(
 
     best_t = float(pts[0])
     best_loss = float("inf")
-    best_fp = len(fail_vals)
-    best_fn = len(safe_vals)
     for t in cands:
         if t <= 0.0 or not math.isfinite(t):
             continue
@@ -519,8 +517,6 @@ def _fit_1d_rational_threshold(
         if loss < best_loss or (loss == best_loss and t > best_t):
             best_loss = loss
             best_t = t
-            best_fp = fp
-            best_fn = fn
 
     tau = _positive_rational(best_t, max_denom=max_denom)
     fp = int(np.sum(fail_vals <= float(tau)))

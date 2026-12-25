@@ -36,7 +36,6 @@ Qualification Gate (``R -> R + 2`` round-depth invariance + exact Stim confirmat
 from __future__ import annotations
 
 import itertools
-import math
 import time
 from dataclasses import dataclass
 from typing import Any

@@ -7,6 +7,8 @@ __pycache__/
 *.nbc
 *.nbi
 *.egg-info/
+dist/
+build/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -30,7 +32,8 @@ lean/.lake/
 *.12d
 spooles.out
 
-# LaTeX build intermediates (keep paper/seamforge_v03_paper.pdf and paper/figures/*.pdf)
+# LaTeX build intermediates (keep paper/seamforge_v03_paper.pdf, paper/seamforge_v05_paper.pdf and paper/figures/*.pdf)
+paper/arxiv_*.tar.gz
 paper/seamforge_paper.aux
 paper/seamforge_paper.log
 paper/seamforge_paper.out

@@ -1,7 +1,7 @@
 {
   "title": "SeamForge: Formal-to-Physical Counterexample-Guided Scientific Compiler & Universal Audit CLI",
   "upload_type": "software",
-  "description": "Formal-to-physical counterexample-guided scientific discovery compiler and five standalone drop-in scientific audit CLI tools (audit-lean, audit-stim, wrap-ccx, wrap-openfoam, audit-abaqus) emitting offline-verifiable RFC 8032 Ed25519 + RFC 6962 SHA-256 Merkle receipts across Lean 4.12 + Mathlib (73 static + 25 dynamic theorems, 0 sorry), Z3, SymPy dimensional nullspace discovery, CalculiX, OpenFOAM, Abaqus, and Stim 1.35M-shot qLDPC benchmarks.",
+  "description": "Formal-to-physical counterexample-guided scientific discovery compiler and six standalone drop-in scientific audit and runner CLI tools (audit-lean, audit-stim, wrap-ccx, wrap-openfoam, run-cfd, audit-abaqus) emitting offline-verifiable RFC 8032 Ed25519 + RFC 6962 SHA-256 Merkle receipts across Lean 4.12 + Mathlib (73 static + 25 dynamic theorems, 0 sorry), Z3, SymPy dimensional nullspace discovery, CalculiX, multi-grid FVM/OpenFOAM CFD, Abaqus, and Stim 1.35M-shot + 600k-shot biased/coherent qLDPC benchmarks.",
   "creators": [
     {
       "name": "Angelo, Dico",

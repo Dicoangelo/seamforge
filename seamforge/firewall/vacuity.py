@@ -18,7 +18,6 @@ Implements BOTH complementary non-vacuity protocols from the Dec 2026 formal-sci
 
 from __future__ import annotations
 
-import os
 import re
 import subprocess
 import tempfile
@@ -27,15 +26,14 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
 import z3
 
 from seamforge.firewall.comparator import _find_top_level_assign, get_lean_bin_and_env
+from seamforge.firewall.junk_linter import strip_lean_comments
 
 # Z3 Python bindings share a global C++ main_ctx() that is not thread-safe.
 _Z3_LOCK = threading.Lock()
-from seamforge.firewall.junk_linter import strip_lean_comments
 
 
 @dataclass
@@ -336,8 +334,6 @@ def _replace_theorem_conclusion_with_vacq(
     # referenced the original type of `theorem_name`, so we isolate the vacuity check cleanly!).
     # Close any open namespace at the bottom.
     prefix = source[:decl_start]
-    open_ns = re.findall(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_'.]*)", strip_lean_comments(prefix), re.MULTILINE)
-    closed_ns = re.findall(r"^\s*end\s+([A-Za-z_][A-Za-z0-9_'.]*)", strip_lean_comments(prefix), re.MULTILINE)
     active_ns: list[str] = []
     # Recompute exact active stack
     ns_events = []
@@ -389,7 +385,7 @@ def check_lean_vacq(
     theorem_name: str,
     lean_project_dir: Path | str,
     *,
-    timeout_s: float = 45.0,
+    timeout_s: float = 180.0,
     run_exfalso_probe: bool = True,
 ) -> VacQResult:
     """Run the Opaque `VacQ` Goal-Replacement Gate (`arXiv:2610.20573`) on `theorem_name`.
@@ -460,7 +456,7 @@ def check_lean_vacq_all(
     lean_project_dir: Path | str,
     *,
     theorem_names: list[str] | None = None,
-    timeout_s: float = 45.0,
+    timeout_s: float = 180.0,
 ) -> dict[str, VacQResult]:
     """Run the opaque `VacQ` gate on every theorem (or selected subset) in `source`."""
     if theorem_names is None:

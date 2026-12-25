@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use SeamForge or its Lean 4 formal library, automated dimensional-nullspace discoverer, qLDPC showdown, or anti-gaming firewall in your research, please cite it using this metadata."
+message: "If you use SeamForge or its Lean 4 formal library, automated dimensional-nullspace discoverer, multi-grid CFD runner, biased/coherent qLDPC showdown, or anti-gaming firewall in your research, please cite it using this metadata."
 title: "SeamForge: A Formal-to-Physical Counterexample-Guided Scientific Compiler"
-version: "0.4.1"
+version: "0.5.0"
 date-released: "2026-12-25"
-doi: "10.5281/zenodo.25641705"
+doi: "10.5281/zenodo.25641704"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25641704"
@@ -23,6 +23,8 @@ keywords:
   - "Lean 4"
   - "Z3"
   - "continuum mechanics"
+  - "computational fluid dynamics"
+  - "OpenFOAM"
   - "finite element method"
   - "quantum LDPC codes"
   - "Stim"
@@ -41,4 +43,4 @@ preferred-citation:
       affiliation: "Independent Researcher, Metaventions AI"
   year: 2026
   month: 12
-  notes: "Preprint manuscript included at paper/seamforge_paper.tex and compiled at paper/seamforge_v03_paper.pdf"
+  notes: "Preprint manuscript included at paper/seamforge_paper.tex and compiled at paper/seamforge_v05_paper.pdf"

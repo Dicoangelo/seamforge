@@ -1,0 +1,2908 @@
+{
+  "payload": {
+    "decoder": {
+      "config": {
+        "conv0_extra_legs": 6,
+        "damping": 0.0,
+        "dirty_eps": 0.05,
+        "energy_gate": 999.0,
+        "gamma0": 0.1,
+        "gamma_high": 0.66,
+        "gamma_low": -0.24,
+        "in_iter_mem": true,
+        "leg0_iters": 30,
+        "leg_iters": 24,
+        "llr_clip": 30.0,
+        "low_wt_thresh": 0,
+        "max_solutions": 3,
+        "n_legs": 24,
+        "osd_cs_max_weight": 4,
+        "osd_cs_order": 24,
+        "osd_rank_mode": 1,
+        "scale": 1.0,
+        "use_osd_fallback": true,
+        "use_sparse_leg0": false
+      },
+      "n_threads": 8,
+      "name": "PinForge-CavityOSD C++17 (relay_bp_ensemble_osd_v13_batch)",
+      "native_info": {
+        "abi_version": "110",
+        "available": "True",
+        "compiler": "/usr/bin/clang++",
+        "compiler_version": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+        "error": "None",
+        "library_path": "cavity_core_03f8ee1f72a14709.dylib"
+      },
+      "preset": "fast"
+    },
+    "environment": {
+      "numpy": "2.5.5",
+      "platform": "Darwin 25.3.0 (arm64)",
+      "python": "3.12.12",
+      "quick_mode": false,
+      "stim": "1.16.0"
+    },
+    "honest_summary": {
+      "amplification_ratios": {
+        "bb_108": {
+          "IBM_BRAVYI_NATURE2024": {
+            "coherent_theta0.04_over_eta1": 7.25,
+            "p_L_eta1": 0.0032,
+            "p_L_eta100": 0.0131,
+            "p_L_theta0.04": 0.0232,
+            "z_bias_eta100_over_eta1": 4.094
+          },
+          "PINFORGE_DEFAULT": {
+            "coherent_theta0.04_over_eta1": 9.516,
+            "p_L_eta1": 0.0031,
+            "p_L_eta100": 0.0169,
+            "p_L_theta0.04": 0.0295,
+            "z_bias_eta100_over_eta1": 5.452
+          },
+          "SEAMFORGE_V03_OPT": {
+            "coherent_theta0.04_over_eta1": 8.652,
+            "p_L_eta1": 0.0023,
+            "p_L_eta100": 0.0127,
+            "p_L_theta0.04": 0.0199,
+            "z_bias_eta100_over_eta1": 5.522
+          }
+        },
+        "bb_72": {
+          "IBM_BRAVYI_NATURE2024": {
+            "coherent_theta0.04_over_eta1": 5.333,
+            "p_L_eta1": 0.00675,
+            "p_L_eta100": 0.01765,
+            "p_L_theta0.04": 0.036,
+            "z_bias_eta100_over_eta1": 2.615
+          },
+          "PINFORGE_DEFAULT": {
+            "coherent_theta0.04_over_eta1": 4.235,
+            "p_L_eta1": 0.01105,
+            "p_L_eta100": 0.0278,
+            "p_L_theta0.04": 0.0468,
+            "z_bias_eta100_over_eta1": 2.516
+          },
+          "SEAMFORGE_V03_OPT": {
+            "coherent_theta0.04_over_eta1": 6.67,
+            "p_L_eta1": 0.00545,
+            "p_L_eta100": 0.01745,
+            "p_L_theta0.04": 0.03635,
+            "z_bias_eta100_over_eta1": 3.202
+          }
+        },
+        "gross_144": {
+          "IBM_BRAVYI_NATURE2024": {
+            "coherent_theta0.04_over_eta1": 11.846,
+            "p_L_eta1": 0.0013,
+            "p_L_eta100": 0.0096,
+            "p_L_theta0.04": 0.0154,
+            "z_bias_eta100_over_eta1": 7.385
+          },
+          "PINFORGE_DEFAULT": {
+            "coherent_theta0.04_over_eta1": 10.647,
+            "p_L_eta1": 0.0017,
+            "p_L_eta100": 0.0112,
+            "p_L_theta0.04": 0.0181,
+            "z_bias_eta100_over_eta1": 6.588
+          },
+          "SEAMFORGE_V03_OPT": {
+            "coherent_theta0.04_over_eta1": 16.444,
+            "p_L_eta1": 0.0009,
+            "p_L_eta100": 0.0093,
+            "p_L_theta0.04": 0.0148,
+            "z_bias_eta100_over_eta1": 10.333
+          }
+        }
+      },
+      "ibm_bravyi_vs_pinforge_default_holm_0_05": {
+        "loss": 0,
+        "statistical_tie": 10,
+        "win": 5
+      },
+      "v03_opt_vs_ibm_bravyi_holm_0_05": {
+        "loss": 0,
+        "statistical_tie": 15,
+        "win": 0
+      },
+      "v03_opt_vs_pinforge_default_holm_0_05": {
+        "loss": 0,
+        "statistical_tie": 9,
+        "win": 6
+      }
+    },
+    "memory_basis_rationale": "Evaluates the synchronized depth-7 CSS X-memory sector (L_X, X-check DEM), which is directly exposed to Z-type faults and therefore represents the limiting logical memory basis under Z-biased noise (eta = p_Z/p_X in {1, 10, 100}) and Pauli-twirled coherent Z over-rotation (exp(-i*theta/2*Z), theta in {0.02, 0.04} rad).",
+    "noise_regimes": [
+      {
+        "bias_eta": 1.0,
+        "coherent_theta": 0.0,
+        "label": "Isotropic Depolarizing Baseline (eta = 1)",
+        "noise_model": "biased",
+        "tag": "biased_eta1"
+      },
+      {
+        "bias_eta": 10.0,
+        "coherent_theta": 0.0,
+        "label": "Z-Biased Pauli Noise (eta = 10)",
+        "noise_model": "biased",
+        "tag": "biased_eta10"
+      },
+      {
+        "bias_eta": 100.0,
+        "coherent_theta": 0.0,
+        "label": "Strong Z-Biased Pauli Noise (eta = 100)",
+        "noise_model": "biased",
+        "tag": "biased_eta100"
+      },
+      {
+        "bias_eta": 1.0,
+        "coherent_theta": 0.02,
+        "label": "Pauli-Twirled Coherent Z Over-Rotation (theta = 0.02 rad)",
+        "noise_model": "coherent-twirl",
+        "tag": "coherent_theta0.02"
+      },
+      {
+        "bias_eta": 1.0,
+        "coherent_theta": 0.04,
+        "label": "Pauli-Twirled Coherent Z Over-Rotation (theta = 0.04 rad)",
+        "noise_model": "coherent-twirl",
+        "tag": "coherent_theta0.04"
+      }
+    ],
+    "noiseless_determinism_checks": {
+      "bb_108": {
+        "IBM_BRAVYI_NATURE2024": {
+          "noiseless_det_flips": 0,
+          "noiseless_obs_flips": 0,
+          "num_detectors": 648,
+          "num_observables": 8,
+          "num_qubits": 216
+        },
+        "PINFORGE_DEFAULT": {
+          "noiseless_det_flips": 0,
+          "noiseless_obs_flips": 0,
+          "num_detectors": 648,
+          "num_observables": 8,
+          "num_qubits": 216
+        },
+        "SEAMFORGE_V03_OPT": {
+          "noiseless_det_flips": 0,
+          "noiseless_obs_flips": 0,
+          "num_detectors": 648,
+          "num_observables": 8,
+          "num_qubits": 216
+        }
+      },
+      "bb_72": {
+        "IBM_BRAVYI_NATURE2024": {
+          "noiseless_det_flips": 0,
+          "noiseless_obs_flips": 0,
+          "num_detectors": 432,
+          "num_observables": 12,
+          "num_qubits": 144
+        },
+        "PINFORGE_DEFAULT": {
+          "noiseless_det_flips": 0,
+          "noiseless_obs_flips": 0,
+          "num_detectors": 432,
+          "num_observables": 12,
+          "num_qubits": 144
+        },
+        "SEAMFORGE_V03_OPT": {
+          "noiseless_det_flips": 0,
+          "noiseless_obs_flips": 0,
+          "num_detectors": 432,
+          "num_observables": 12,
+          "num_qubits": 144
+        }
+      },
+      "gross_144": {
+        "IBM_BRAVYI_NATURE2024": {
+          "noiseless_det_flips": 0,
+          "noiseless_obs_flips": 0,
+          "num_detectors": 864,
+          "num_observables": 12,
+          "num_qubits": 288
+        },
+        "PINFORGE_DEFAULT": {
+          "noiseless_det_flips": 0,
+          "noiseless_obs_flips": 0,
+          "num_detectors": 864,
+          "num_observables": 12,
+          "num_qubits": 288
+        },
+        "SEAMFORGE_V03_OPT": {
+          "noiseless_det_flips": 0,
+          "noiseless_obs_flips": 0,
+          "num_detectors": 864,
+          "num_observables": 12,
+          "num_qubits": 288
+        }
+      }
+    },
+    "regimes": {
+      "bb_108_R6_p0.003_biased_eta1": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 32,
+            "decode_s": 3.643,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9715,
+              "n_osd_called": 36,
+              "n_osd_solved": 36,
+              "n_relay_conv": 249,
+              "n_trivial": 0,
+              "total_legs_run": 13769
+            },
+            "eta_effective": 1.0,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0032,
+            "p_L_per_round": 0.00053405,
+            "p_L_per_round_95_ci": [
+              0.00037831,
+              0.00075372
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.051,
+            "shots": 10000,
+            "us_per_shot": 364.34,
+            "wilson_95_ci": [
+              0.00226771,
+              0.00451383
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 31,
+            "decode_s": 3.374,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9747,
+              "n_osd_called": 23,
+              "n_osd_solved": 23,
+              "n_relay_conv": 230,
+              "n_trivial": 0,
+              "total_legs_run": 13405
+            },
+            "eta_effective": 1.0,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0031,
+            "p_L_per_round": 0.00051734,
+            "p_L_per_round_95_ci": [
+              0.00036448,
+              0.00073414
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.055,
+            "shots": 10000,
+            "us_per_shot": 337.44,
+            "wilson_95_ci": [
+              0.00218486,
+              0.00439675
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 23,
+            "decode_s": 3.179,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9748,
+              "n_osd_called": 22,
+              "n_osd_solved": 22,
+              "n_relay_conv": 230,
+              "n_trivial": 0,
+              "total_legs_run": 13105
+            },
+            "eta_effective": 1.0,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0023,
+            "p_L_per_round": 0.0003837,
+            "p_L_per_round_95_ci": [
+              0.00025569,
+              0.00057567
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.061,
+            "shots": 10000,
+            "us_per_shot": 317.9,
+            "wilson_95_ci": [
+              0.00153315,
+              0.00344908
+            ]
+          }
+        },
+        "bias_eta": 1.0,
+        "code": "bb_108",
+        "code_label": "[[108, 8, 10]]",
+        "coherent_theta": 0.0,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 31,
+              "conservative_fold_lb_95ci": 0.5158,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 1.0,
+              "fold_reduction_ref_over_arm": 1.0323,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 32,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 23,
+              "conservative_fold_lb_95ci": 0.6575,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.2799457943906711,
+              "fold_reduction_ref_over_arm": 1.3913,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 32,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 32,
+              "conservative_fold_lb_95ci": 0.484,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 1.0,
+              "fold_reduction_ref_over_arm": 0.9687,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 31,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 23,
+              "conservative_fold_lb_95ci": 0.6335,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.34023597294032376,
+              "fold_reduction_ref_over_arm": 1.3478,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 31,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "biased",
+        "noise_tag": "biased_eta1",
+        "p": 0.003,
+        "p_coherent_z": 0.0,
+        "rounds": 6,
+        "shots": 10000
+      },
+      "bb_108_R6_p0.003_biased_eta10": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 95,
+            "decode_s": 13.433,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9254,
+              "n_osd_called": 99,
+              "n_osd_solved": 99,
+              "n_relay_conv": 647,
+              "n_trivial": 0,
+              "total_legs_run": 20504
+            },
+            "eta_effective": 10.0,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0095,
+            "p_L_per_round": 0.00158964,
+            "p_L_per_round_95_ci": [
+              0.00130058,
+              0.0019425
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.059,
+            "shots": 10000,
+            "us_per_shot": 1343.32,
+            "wilson_95_ci": [
+              0.00777817,
+              0.01159854
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 120,
+            "decode_s": 9.194,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9311,
+              "n_osd_called": 110,
+              "n_osd_solved": 110,
+              "n_relay_conv": 579,
+              "n_trivial": 0,
+              "total_legs_run": 19909
+            },
+            "eta_effective": 10.0,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.012,
+            "p_L_per_round": 0.00201007,
+            "p_L_per_round_95_ci": [
+              0.0016813,
+              0.0024026
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.065,
+            "shots": 10000,
+            "us_per_shot": 919.45,
+            "wilson_95_ci": [
+              0.01004548,
+              0.01432931
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 87,
+            "decode_s": 14.668,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9175,
+              "n_osd_called": 99,
+              "n_osd_solved": 99,
+              "n_relay_conv": 726,
+              "n_trivial": 0,
+              "total_legs_run": 21652
+            },
+            "eta_effective": 10.0,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0087,
+            "p_L_per_round": 0.00145528,
+            "p_L_per_round_95_ci": [
+              0.00117999,
+              0.0017944
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.091,
+            "shots": 10000,
+            "us_per_shot": 1466.79,
+            "wilson_95_ci": [
+              0.00705909,
+              0.01071822
+            ]
+          }
+        },
+        "bias_eta": 10.0,
+        "code": "bb_108",
+        "code_label": "[[108, 8, 10]]",
+        "coherent_theta": 0.0,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 120,
+              "conservative_fold_lb_95ci": 0.5428,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.0996148915896765,
+              "fold_reduction_ref_over_arm": 0.7917,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 95,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 87,
+              "conservative_fold_lb_95ci": 0.7257,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.6023116969660689,
+              "fold_reduction_ref_over_arm": 1.092,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 95,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 95,
+              "conservative_fold_lb_95ci": 0.8661,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.0996148915896765,
+              "fold_reduction_ref_over_arm": 1.2632,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 120,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 87,
+              "conservative_fold_lb_95ci": 0.9372,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.025136033839639665,
+              "fold_reduction_ref_over_arm": 1.3793,
+              "holm_p_family": 0.40217654143423465,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 120,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "biased",
+        "noise_tag": "biased_eta10",
+        "p": 0.003,
+        "p_coherent_z": 0.0,
+        "rounds": 6,
+        "shots": 10000
+      },
+      "bb_108_R6_p0.003_biased_eta100": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 131,
+            "decode_s": 13.476,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9043,
+              "n_osd_called": 141,
+              "n_osd_solved": 141,
+              "n_relay_conv": 816,
+              "n_trivial": 0,
+              "total_legs_run": 23951
+            },
+            "eta_effective": 100.0,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0131,
+            "p_L_per_round": 0.00219535,
+            "p_L_per_round_95_ci": [
+              0.00185038,
+              0.00260405
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.057,
+            "shots": 10000,
+            "us_per_shot": 1347.64,
+            "wilson_95_ci": [
+              0.01105103,
+              0.01552291
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 169,
+            "decode_s": 14.629,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9028,
+              "n_osd_called": 154,
+              "n_osd_solved": 154,
+              "n_relay_conv": 818,
+              "n_trivial": 0,
+              "total_legs_run": 24645
+            },
+            "eta_effective": 100.0,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0169,
+            "p_L_per_round": 0.00283671,
+            "p_L_per_round_95_ci": [
+              0.00244032,
+              0.00329675
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.068,
+            "shots": 10000,
+            "us_per_shot": 1462.89,
+            "wilson_95_ci": [
+              0.01455286,
+              0.01961816
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 127,
+            "decode_s": 21.048,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9023,
+              "n_osd_called": 139,
+              "n_osd_solved": 139,
+              "n_relay_conv": 838,
+              "n_trivial": 0,
+              "total_legs_run": 23983
+            },
+            "eta_effective": 100.0,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0127,
+            "p_L_per_round": 0.00212796,
+            "p_L_per_round_95_ci": [
+              0.00178879,
+              0.00253085
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.089,
+            "shots": 10000,
+            "us_per_shot": 2104.83,
+            "wilson_95_ci": [
+              0.01068488,
+              0.01508936
+            ]
+          }
+        },
+        "bias_eta": 100.0,
+        "code": "bb_108",
+        "code_label": "[[108, 8, 10]]",
+        "coherent_theta": 0.0,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 169,
+              "conservative_fold_lb_95ci": 0.5633,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.031199635493207648,
+              "fold_reduction_ref_over_arm": 0.7751,
+              "holm_p_family": 0.7487912518369836,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 131,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 127,
+              "conservative_fold_lb_95ci": 0.7324,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.8509308228524771,
+              "fold_reduction_ref_over_arm": 1.0315,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 131,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 131,
+              "conservative_fold_lb_95ci": 0.9375,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.031199635493207648,
+              "fold_reduction_ref_over_arm": 1.2901,
+              "holm_p_family": 0.4679945323981147,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 169,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 127,
+              "conservative_fold_lb_95ci": 0.9644,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.016214317956244808,
+              "fold_reduction_ref_over_arm": 1.3307,
+              "holm_p_family": 0.2756434052561617,
+              "holm_p_global": 0.6647870362060371,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 169,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "biased",
+        "noise_tag": "biased_eta100",
+        "p": 0.003,
+        "p_coherent_z": 0.0,
+        "rounds": 6,
+        "shots": 10000
+      },
+      "bb_108_R6_p0.003_coherent_theta0.02": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 55,
+            "decode_s": 6.137,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9540,
+              "n_osd_called": 65,
+              "n_osd_solved": 65,
+              "n_relay_conv": 395,
+              "n_trivial": 0,
+              "total_legs_run": 16093
+            },
+            "eta_effective": 1.099597,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0055,
+            "p_L_per_round": 0.00091877,
+            "p_L_per_round_95_ci": [
+              0.00070595,
+              0.00119549
+            ],
+            "p_coherent_z": 9.99967e-05,
+            "sample_s": 0.052,
+            "shots": 10000,
+            "us_per_shot": 613.73,
+            "wilson_95_ci": [
+              0.00422823,
+              0.00715154
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 70,
+            "decode_s": 5.8,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9536,
+              "n_osd_called": 70,
+              "n_osd_solved": 70,
+              "n_relay_conv": 394,
+              "n_trivial": 0,
+              "total_legs_run": 16437
+            },
+            "eta_effective": 1.099597,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.007,
+            "p_L_per_round": 0.00117008,
+            "p_L_per_round_95_ci": [
+              0.00092625,
+              0.00147778
+            ],
+            "p_coherent_z": 9.99967e-05,
+            "sample_s": 0.092,
+            "shots": 10000,
+            "us_per_shot": 579.95,
+            "wilson_95_ci": [
+              0.00554462,
+              0.008834
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 43,
+            "decode_s": 9.472,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9478,
+              "n_osd_called": 61,
+              "n_osd_solved": 61,
+              "n_relay_conv": 461,
+              "n_trivial": 0,
+              "total_legs_run": 17182
+            },
+            "eta_effective": 1.099597,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0043,
+            "p_L_per_round": 0.00071795,
+            "p_L_per_round_95_ci": [
+              0.00053306,
+              0.00096677
+            ],
+            "p_coherent_z": 9.99967e-05,
+            "sample_s": 0.076,
+            "shots": 10000,
+            "us_per_shot": 947.17,
+            "wilson_95_ci": [
+              0.00319407,
+              0.00578662
+            ]
+          }
+        },
+        "bias_eta": 1.0,
+        "code": "bb_108",
+        "code_label": "[[108, 8, 10]]",
+        "coherent_theta": 0.02,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 70,
+              "conservative_fold_lb_95ci": 0.4786,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.20889802118598286,
+              "fold_reduction_ref_over_arm": 0.7857,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 55,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 43,
+              "conservative_fold_lb_95ci": 0.7307,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.26522998941628184,
+              "fold_reduction_ref_over_arm": 1.2791,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 55,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 55,
+              "conservative_fold_lb_95ci": 0.7753,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.20889802118598286,
+              "fold_reduction_ref_over_arm": 1.2727,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 70,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 43,
+              "conservative_fold_lb_95ci": 0.9582,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.013818470058229521,
+              "fold_reduction_ref_over_arm": 1.6279,
+              "holm_p_family": 0.24873246104813138,
+              "holm_p_global": 0.5803757424456399,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 70,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "coherent-twirl",
+        "noise_tag": "coherent_theta0.02",
+        "p": 0.003,
+        "p_coherent_z": 9.99967e-05,
+        "rounds": 6,
+        "shots": 10000
+      },
+      "bb_108_R6_p0.003_coherent_theta0.04": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 232,
+            "decode_s": 27.106,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 8656,
+              "n_osd_called": 227,
+              "n_osd_solved": 227,
+              "n_relay_conv": 1117,
+              "n_trivial": 0,
+              "total_legs_run": 30056
+            },
+            "eta_effective": 1.398347,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0232,
+            "p_L_per_round": 0.00390458,
+            "p_L_per_round_95_ci": [
+              0.00343393,
+              0.00443875
+            ],
+            "p_coherent_z": 0.0003999467,
+            "sample_s": 0.076,
+            "shots": 10000,
+            "us_per_shot": 2710.59,
+            "wilson_95_ci": [
+              0.02042749,
+              0.0263387
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 295,
+            "decode_s": 21.958,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 8623,
+              "n_osd_called": 251,
+              "n_osd_solved": 251,
+              "n_relay_conv": 1126,
+              "n_trivial": 0,
+              "total_legs_run": 30940
+            },
+            "eta_effective": 1.398347,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0295,
+            "p_L_per_round": 0.00497821,
+            "p_L_per_round_95_ci": [
+              0.00444239,
+              0.00557741
+            ],
+            "p_coherent_z": 0.0003999467,
+            "sample_s": 0.122,
+            "shots": 10000,
+            "us_per_shot": 2195.76,
+            "wilson_95_ci": [
+              0.02636007,
+              0.03300128
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 199,
+            "decode_s": 17.783,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 8665,
+              "n_osd_called": 201,
+              "n_osd_solved": 201,
+              "n_relay_conv": 1134,
+              "n_trivial": 0,
+              "total_legs_run": 30184
+            },
+            "eta_effective": 1.398347,
+            "n_det_x": 378,
+            "n_err_x": 3348,
+            "p_L": 0.0199,
+            "p_L_per_round": 0.00334451,
+            "p_L_per_round_95_ci": [
+              0.00291135,
+              0.00384124
+            ],
+            "p_coherent_z": 0.0003999467,
+            "sample_s": 0.095,
+            "shots": 10000,
+            "us_per_shot": 1778.27,
+            "wilson_95_ci": [
+              0.01734146,
+              0.02282726
+            ]
+          }
+        },
+        "bias_eta": 1.0,
+        "code": "bb_108",
+        "code_label": "[[108, 8, 10]]",
+        "coherent_theta": 0.04,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 295,
+              "conservative_fold_lb_95ci": 0.619,
+              "direction": "ref_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 0.006148773848836665,
+              "fold_reduction_ref_over_arm": 0.7864,
+              "holm_p_family": 0.15371934622091663,
+              "holm_p_global": 0.27054604934881327,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 232,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 199,
+              "conservative_fold_lb_95ci": 0.8949,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.11907225004851577,
+              "fold_reduction_ref_over_arm": 1.1658,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 232,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 232,
+              "conservative_fold_lb_95ci": 1.0008,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 0.006148773848836665,
+              "fold_reduction_ref_over_arm": 1.2716,
+              "holm_p_family": 0.11682670312789663,
+              "holm_p_global": 0.27054604934881327,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 295,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 199,
+              "conservative_fold_lb_95ci": 1.1548,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 1.421458834816064e-05,
+              "fold_reduction_ref_over_arm": 1.4824,
+              "holm_p_family": 0.00028429176696321277,
+              "holm_p_global": 0.0006396564756672288,
+              "holm_verdict": "win",
+              "ref_errors": 295,
+              "shots": 10000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "coherent-twirl",
+        "noise_tag": "coherent_theta0.04",
+        "p": 0.003,
+        "p_coherent_z": 0.0003999467,
+        "rounds": 6,
+        "shots": 10000
+      },
+      "bb_72_R6_p0.002_biased_eta1": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 135,
+            "decode_s": 0.832,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19934,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 39,
+              "n_trivial": 27,
+              "total_legs_run": 20157
+            },
+            "eta_effective": 1.0,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.00675,
+            "p_L_per_round": 0.00112818,
+            "p_L_per_round_95_ci": [
+              0.00095329,
+              0.00133501
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.059,
+            "shots": 20000,
+            "us_per_shot": 41.58,
+            "wilson_95_ci": [
+              0.0057061,
+              0.00798335
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 221,
+            "decode_s": 0.717,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19936,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 33,
+              "n_trivial": 31,
+              "total_legs_run": 20138
+            },
+            "eta_effective": 1.0,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.01105,
+            "p_L_per_round": 0.0018502,
+            "p_L_per_round_95_ci": [
+              0.00162193,
+              0.00211037
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.068,
+            "shots": 20000,
+            "us_per_shot": 35.84,
+            "wilson_95_ci": [
+              0.00969222,
+              0.01259557
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 109,
+            "decode_s": 0.815,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19935,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 44,
+              "n_trivial": 21,
+              "total_legs_run": 20213
+            },
+            "eta_effective": 1.0,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.00545,
+            "p_L_per_round": 0.0009104,
+            "p_L_per_round_95_ci": [
+              0.00075481,
+              0.00109795
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.056,
+            "shots": 20000,
+            "us_per_shot": 40.73,
+            "wilson_95_ci": [
+              0.00452032,
+              0.00656962
+            ]
+          }
+        },
+        "bias_eta": 1.0,
+        "code": "bb_72",
+        "code_label": "[[72, 12, 6]]",
+        "coherent_theta": 0.0,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 221,
+              "conservative_fold_lb_95ci": 0.453,
+              "direction": "ref_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 5.47090477232326e-06,
+              "fold_reduction_ref_over_arm": 0.6109,
+              "holm_p_family": 0.00014224352408040477,
+              "holm_p_global": 0.00025713252429919323,
+              "holm_verdict": "loss",
+              "ref_errors": 135,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 109,
+              "conservative_fold_lb_95ci": 0.8686,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.10822562387148357,
+              "fold_reduction_ref_over_arm": 1.2385,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 135,
+              "shots": 20000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 135,
+              "conservative_fold_lb_95ci": 1.2141,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 5.47090477232326e-06,
+              "fold_reduction_ref_over_arm": 1.637,
+              "holm_p_family": 0.00011488900021878847,
+              "holm_p_global": 0.00025713252429919323,
+              "holm_verdict": "win",
+              "ref_errors": 221,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 109,
+              "conservative_fold_lb_95ci": 1.4753,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 5.866242488038716e-10,
+              "fold_reduction_ref_over_arm": 2.0275,
+              "holm_p_family": 1.525223046890066e-08,
+              "holm_p_global": 3.1677709435409065e-08,
+              "holm_verdict": "win",
+              "ref_errors": 221,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "biased",
+        "noise_tag": "biased_eta1",
+        "p": 0.002,
+        "p_coherent_z": 0.0,
+        "rounds": 6,
+        "shots": 20000
+      },
+      "bb_72_R6_p0.002_biased_eta10": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 285,
+            "decode_s": 1.466,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19868,
+              "n_osd_called": 1,
+              "n_osd_solved": 1,
+              "n_relay_conv": 122,
+              "n_trivial": 9,
+              "total_legs_run": 20631
+            },
+            "eta_effective": 10.0,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.01425,
+            "p_L_per_round": 0.00238923,
+            "p_L_per_round_95_ci": [
+              0.00212766,
+              0.00268265
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.068,
+            "shots": 20000,
+            "us_per_shot": 73.28,
+            "wilson_95_ci": [
+              0.01269822,
+              0.01598834
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 447,
+            "decode_s": 1.188,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19862,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 134,
+              "n_trivial": 4,
+              "total_legs_run": 20685
+            },
+            "eta_effective": 10.0,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.02235,
+            "p_L_per_round": 0.00376017,
+            "p_L_per_round_95_ci": [
+              0.00342778,
+              0.00412433
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.061,
+            "shots": 20000,
+            "us_per_shot": 59.42,
+            "wilson_95_ci": [
+              0.02039124,
+              0.02449221
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 284,
+            "decode_s": 1.302,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19841,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 155,
+              "n_trivial": 4,
+              "total_legs_run": 20766
+            },
+            "eta_effective": 10.0,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.0142,
+            "p_L_per_round": 0.00238079,
+            "p_L_per_round_95_ci": [
+              0.00211971,
+              0.00267373
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.061,
+            "shots": 20000,
+            "us_per_shot": 65.12,
+            "wilson_95_ci": [
+              0.01265107,
+              0.01593551
+            ]
+          }
+        },
+        "bias_eta": 10.0,
+        "code": "bb_72",
+        "code_label": "[[72, 12, 6]]",
+        "coherent_theta": 0.0,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 447,
+              "conservative_fold_lb_95ci": 0.5185,
+              "direction": "ref_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 1.6450458205828317e-09,
+              "fold_reduction_ref_over_arm": 0.6376,
+              "holm_p_family": 4.606128297631929e-08,
+              "holm_p_global": 8.554238267030725e-08,
+              "holm_verdict": "loss",
+              "ref_errors": 285,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 284,
+              "conservative_fold_lb_95ci": 0.7969,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 1.0,
+              "fold_reduction_ref_over_arm": 1.0035,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 285,
+              "shots": 20000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 285,
+              "conservative_fold_lb_95ci": 1.2754,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 1.6450458205828317e-09,
+              "fold_reduction_ref_over_arm": 1.5684,
+              "holm_p_family": 3.948109969398796e-08,
+              "holm_p_global": 8.554238267030725e-08,
+              "holm_verdict": "win",
+              "ref_errors": 447,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 284,
+              "conservative_fold_lb_95ci": 1.2796,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 1.268297231636997e-09,
+              "fold_reduction_ref_over_arm": 1.5739,
+              "holm_p_family": 3.170743079092492e-08,
+              "holm_p_global": 6.721975327676084e-08,
+              "holm_verdict": "win",
+              "ref_errors": 447,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "biased",
+        "noise_tag": "biased_eta10",
+        "p": 0.002,
+        "p_coherent_z": 0.0,
+        "rounds": 6,
+        "shots": 20000
+      },
+      "bb_72_R6_p0.002_biased_eta100": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 353,
+            "decode_s": 1.565,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19831,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 168,
+              "n_trivial": 1,
+              "total_legs_run": 20951
+            },
+            "eta_effective": 100.0,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.01765,
+            "p_L_per_round": 0.00296354,
+            "p_L_per_round_95_ci": [
+              0.00267036,
+              0.00328853
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.062,
+            "shots": 20000,
+            "us_per_shot": 78.25,
+            "wilson_95_ci": [
+              0.01591556,
+              0.0195697
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 556,
+            "decode_s": 1.605,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19808,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 189,
+              "n_trivial": 3,
+              "total_legs_run": 20914
+            },
+            "eta_effective": 100.0,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.0278,
+            "p_L_per_round": 0.00468793,
+            "p_L_per_round_95_ci": [
+              0.00431472,
+              0.00509285
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.06,
+            "shots": 20000,
+            "us_per_shot": 80.27,
+            "wilson_95_ci": [
+              0.02561068,
+              0.03017068
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 349,
+            "decode_s": 1.597,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19783,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 213,
+              "n_trivial": 4,
+              "total_legs_run": 21135
+            },
+            "eta_effective": 100.0,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.01745,
+            "p_L_per_round": 0.00292971,
+            "p_L_per_round_95_ci": [
+              0.0026383,
+              0.00325293
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.058,
+            "shots": 20000,
+            "us_per_shot": 79.84,
+            "wilson_95_ci": [
+              0.01572576,
+              0.01935957
+            ]
+          }
+        },
+        "bias_eta": 100.0,
+        "code": "bb_72",
+        "code_label": "[[72, 12, 6]]",
+        "coherent_theta": 0.0,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 556,
+              "conservative_fold_lb_95ci": 0.5275,
+              "direction": "ref_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 1.0138731428416524e-11,
+              "fold_reduction_ref_over_arm": 0.6349,
+              "holm_p_family": 3.041619428524957e-10,
+              "holm_p_global": 5.880464228481584e-10,
+              "holm_verdict": "loss",
+              "ref_errors": 353,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 349,
+              "conservative_fold_lb_95ci": 0.8221,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.909062127001221,
+              "fold_reduction_ref_over_arm": 1.0115,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 353,
+              "shots": 20000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 353,
+              "conservative_fold_lb_95ci": 1.3087,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 1.0138731428416524e-11,
+              "fold_reduction_ref_over_arm": 1.5751,
+              "holm_p_family": 2.838844799956627e-10,
+              "holm_p_global": 5.880464228481584e-10,
+              "holm_verdict": "win",
+              "ref_errors": 556,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 349,
+              "conservative_fold_lb_95ci": 1.3229,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 3.5094691917646855e-12,
+              "fold_reduction_ref_over_arm": 1.5931,
+              "holm_p_family": 1.0528407575294056e-10,
+              "holm_p_global": 2.1056815150588112e-10,
+              "holm_verdict": "win",
+              "ref_errors": 556,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "biased",
+        "noise_tag": "biased_eta100",
+        "p": 0.002,
+        "p_coherent_z": 0.0,
+        "rounds": 6,
+        "shots": 20000
+      },
+      "bb_72_R6_p0.002_coherent_theta0.02": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 206,
+            "decode_s": 1.174,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19875,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 117,
+              "n_trivial": 8,
+              "total_legs_run": 20577
+            },
+            "eta_effective": 1.149595,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.0103,
+            "p_L_per_round": 0.00172408,
+            "p_L_per_round_95_ci": [
+              0.00150427,
+              0.00197579
+            ],
+            "p_coherent_z": 9.99967e-05,
+            "sample_s": 0.061,
+            "shots": 20000,
+            "us_per_shot": 58.7,
+            "wilson_95_ci": [
+              0.00899174,
+              0.01179634
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 363,
+            "decode_s": 0.867,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19895,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 98,
+              "n_trivial": 7,
+              "total_legs_run": 20554
+            },
+            "eta_effective": 1.149595,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.01815,
+            "p_L_per_round": 0.00304813,
+            "p_L_per_round_95_ci": [
+              0.00275056,
+              0.00337752
+            ],
+            "p_coherent_z": 9.99967e-05,
+            "sample_s": 0.058,
+            "shots": 20000,
+            "us_per_shot": 43.33,
+            "wilson_95_ci": [
+              0.0163903,
+              0.02009476
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 201,
+            "decode_s": 1.837,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19891,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 109,
+              "n_trivial": 0,
+              "total_legs_run": 20577
+            },
+            "eta_effective": 1.149595,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.01005,
+            "p_L_per_round": 0.00168206,
+            "p_L_per_round_95_ci": [
+              0.00146513,
+              0.00193088
+            ],
+            "p_coherent_z": 9.99967e-05,
+            "sample_s": 0.063,
+            "shots": 20000,
+            "us_per_shot": 91.84,
+            "wilson_95_ci": [
+              0.00875866,
+              0.01152952
+            ]
+          }
+        },
+        "bias_eta": 1.0,
+        "code": "bb_72",
+        "code_label": "[[72, 12, 6]]",
+        "coherent_theta": 0.02,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 363,
+              "conservative_fold_lb_95ci": 0.4475,
+              "direction": "ref_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 3.4087818305778535e-11,
+              "fold_reduction_ref_over_arm": 0.5675,
+              "holm_p_family": 9.885467308675776e-10,
+              "holm_p_global": 1.908917825123598e-09,
+              "holm_verdict": "loss",
+              "ref_errors": 206,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 201,
+              "conservative_fold_lb_95ci": 0.7799,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.8420667344583901,
+              "fold_reduction_ref_over_arm": 1.0249,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 206,
+              "shots": 20000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 206,
+              "conservative_fold_lb_95ci": 1.3894,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 3.4087818305778535e-11,
+              "fold_reduction_ref_over_arm": 1.7621,
+              "holm_p_family": 9.203710942560204e-10,
+              "holm_p_global": 1.908917825123598e-09,
+              "holm_verdict": "win",
+              "ref_errors": 363,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 201,
+              "conservative_fold_lb_95ci": 1.4216,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 6.2543564330180495e-12,
+              "fold_reduction_ref_over_arm": 1.806,
+              "holm_p_family": 1.8137633655752343e-10,
+              "holm_p_global": 3.690070295480649e-10,
+              "holm_verdict": "win",
+              "ref_errors": 363,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "coherent-twirl",
+        "noise_tag": "coherent_theta0.02",
+        "p": 0.002,
+        "p_coherent_z": 9.99967e-05,
+        "rounds": 6,
+        "shots": 20000
+      },
+      "bb_72_R6_p0.002_coherent_theta0.04": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 720,
+            "decode_s": 3.143,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19459,
+              "n_osd_called": 2,
+              "n_osd_solved": 2,
+              "n_relay_conv": 539,
+              "n_trivial": 0,
+              "total_legs_run": 23145
+            },
+            "eta_effective": 1.59832,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.036,
+            "p_L_per_round": 0.00609203,
+            "p_L_per_round_95_ci": [
+              0.00566393,
+              0.00655175
+            ],
+            "p_coherent_z": 0.0003999467,
+            "sample_s": 0.084,
+            "shots": 20000,
+            "us_per_shot": 157.13,
+            "wilson_95_ci": [
+              0.03350601,
+              0.0386722
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 936,
+            "decode_s": 2.508,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19529,
+              "n_osd_called": 2,
+              "n_osd_solved": 2,
+              "n_relay_conv": 469,
+              "n_trivial": 0,
+              "total_legs_run": 22715
+            },
+            "eta_effective": 1.59832,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.0468,
+            "p_L_per_round": 0.0079566,
+            "p_L_per_round_95_ci": [
+              0.00746439,
+              0.0084803
+            ],
+            "p_coherent_z": 0.0003999467,
+            "sample_s": 0.078,
+            "shots": 20000,
+            "us_per_shot": 125.4,
+            "wilson_95_ci": [
+              0.04395885,
+              0.04981521
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 727,
+            "decode_s": 3.29,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 19435,
+              "n_osd_called": 0,
+              "n_osd_solved": 0,
+              "n_relay_conv": 565,
+              "n_trivial": 0,
+              "total_legs_run": 23417
+            },
+            "eta_effective": 1.59832,
+            "n_det_x": 252,
+            "n_err_x": 2232,
+            "p_L": 0.03635,
+            "p_L_per_round": 0.00615218,
+            "p_L_per_round_95_ci": [
+              0.00572188,
+              0.0066141
+            ],
+            "p_coherent_z": 0.0003999467,
+            "sample_s": 0.095,
+            "shots": 20000,
+            "us_per_shot": 164.48,
+            "wilson_95_ci": [
+              0.03384391,
+              0.03903417
+            ]
+          }
+        },
+        "bias_eta": 1.0,
+        "code": "bb_72",
+        "code_label": "[[72, 12, 6]]",
+        "coherent_theta": 0.04,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 936,
+              "conservative_fold_lb_95ci": 0.6726,
+              "direction": "ref_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 6.54333563306905e-08,
+              "fold_reduction_ref_over_arm": 0.7692,
+              "holm_p_family": 1.7667006209286434e-06,
+              "holm_p_global": 3.271667816534525e-06,
+              "holm_verdict": "loss",
+              "ref_errors": 720,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 727,
+              "conservative_fold_lb_95ci": 0.8584,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.8723648469412442,
+              "fold_reduction_ref_over_arm": 0.9904,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 720,
+              "shots": 20000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 720,
+              "conservative_fold_lb_95ci": 1.1367,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 6.54333563306905e-08,
+              "fold_reduction_ref_over_arm": 1.3,
+              "holm_p_family": 1.5049671956058815e-06,
+              "holm_p_global": 3.271667816534525e-06,
+              "holm_verdict": "win",
+              "ref_errors": 936,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 727,
+              "conservative_fold_lb_95ci": 1.1262,
+              "direction": "arm_better",
+              "disjoint_95_ci": true,
+              "fisher_p_two_sided": 1.8252141503585813e-07,
+              "fold_reduction_ref_over_arm": 1.2875,
+              "holm_p_family": 4.015471130788879e-06,
+              "holm_p_global": 8.76102792172119e-06,
+              "holm_verdict": "win",
+              "ref_errors": 936,
+              "shots": 20000,
+              "significant_holm_0_05": true,
+              "significant_holm_global_0_05": true
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "coherent-twirl",
+        "noise_tag": "coherent_theta0.04",
+        "p": 0.002,
+        "p_coherent_z": 0.0003999467,
+        "rounds": 6,
+        "shots": 20000
+      },
+      "gross_144_R6_p0.003_biased_eta1": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 13,
+            "decode_s": 4.351,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9779,
+              "n_osd_called": 14,
+              "n_osd_solved": 14,
+              "n_relay_conv": 207,
+              "n_trivial": 0,
+              "total_legs_run": 12280
+            },
+            "eta_effective": 1.0,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0013,
+            "p_L_per_round": 0.00021678,
+            "p_L_per_round_95_ci": [
+              0.00012669,
+              0.00037086
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.068,
+            "shots": 10000,
+            "us_per_shot": 435.09,
+            "wilson_95_ci": [
+              0.00075991,
+              0.00222309
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 17,
+            "decode_s": 3.462,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9806,
+              "n_osd_called": 16,
+              "n_osd_solved": 16,
+              "n_relay_conv": 178,
+              "n_trivial": 0,
+              "total_legs_run": 12093
+            },
+            "eta_effective": 1.0,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0017,
+            "p_L_per_round": 0.00028353,
+            "p_L_per_round_95_ci": [
+              0.00017703,
+              0.00045401
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.066,
+            "shots": 10000,
+            "us_per_shot": 346.22,
+            "wilson_95_ci": [
+              0.00106171,
+              0.00272099
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 9,
+            "decode_s": 7.561,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9784,
+              "n_osd_called": 15,
+              "n_osd_solved": 15,
+              "n_relay_conv": 201,
+              "n_trivial": 0,
+              "total_legs_run": 12272
+            },
+            "eta_effective": 1.0,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0009,
+            "p_L_per_round": 0.00015006,
+            "p_L_per_round_95_ci": [
+              7.895e-05,
+              0.00028516
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.146,
+            "shots": 10000,
+            "us_per_shot": 756.09,
+            "wilson_95_ci": [
+              0.00047358,
+              0.00170973
+            ]
+          }
+        },
+        "bias_eta": 1.0,
+        "code": "gross_144",
+        "code_label": "[[144, 12, 12]]",
+        "coherent_theta": 0.0,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 17,
+              "conservative_fold_lb_95ci": 0.2793,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.5843800126151062,
+              "fold_reduction_ref_over_arm": 0.7647,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 13,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 9,
+              "conservative_fold_lb_95ci": 0.4445,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.5232356432658762,
+              "fold_reduction_ref_over_arm": 1.4444,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 13,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 13,
+              "conservative_fold_lb_95ci": 0.4776,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.5843800126151062,
+              "fold_reduction_ref_over_arm": 1.3077,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 17,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 9,
+              "conservative_fold_lb_95ci": 0.621,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.16836041839214688,
+              "fold_reduction_ref_over_arm": 1.8889,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 17,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "biased",
+        "noise_tag": "biased_eta1",
+        "p": 0.003,
+        "p_coherent_z": 0.0,
+        "rounds": 6,
+        "shots": 10000
+      },
+      "gross_144_R6_p0.003_biased_eta10": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 55,
+            "decode_s": 27.251,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9409,
+              "n_osd_called": 60,
+              "n_osd_solved": 60,
+              "n_relay_conv": 531,
+              "n_trivial": 0,
+              "total_legs_run": 16998
+            },
+            "eta_effective": 10.0,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0055,
+            "p_L_per_round": 0.00091877,
+            "p_L_per_round_95_ci": [
+              0.00070595,
+              0.00119549
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.159,
+            "shots": 10000,
+            "us_per_shot": 2725.09,
+            "wilson_95_ci": [
+              0.00422823,
+              0.00715154
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 66,
+            "decode_s": 21.344,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9421,
+              "n_osd_called": 74,
+              "n_osd_solved": 74,
+              "n_relay_conv": 505,
+              "n_trivial": 0,
+              "total_legs_run": 17477
+            },
+            "eta_effective": 10.0,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0066,
+            "p_L_per_round": 0.00110304,
+            "p_L_per_round_95_ci": [
+              0.00086712,
+              0.00140282
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.135,
+            "shots": 10000,
+            "us_per_shot": 2134.4,
+            "wilson_95_ci": [
+              0.00519148,
+              0.00838745
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 59,
+            "decode_s": 28.963,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9416,
+              "n_osd_called": 40,
+              "n_osd_solved": 40,
+              "n_relay_conv": 544,
+              "n_trivial": 0,
+              "total_legs_run": 16772
+            },
+            "eta_effective": 10.0,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0059,
+            "p_L_per_round": 0.00098576,
+            "p_L_per_round_95_ci": [
+              0.0007643,
+              0.0012711
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.33,
+            "shots": 10000,
+            "us_per_shot": 2896.28,
+            "wilson_95_ci": [
+              0.00457705,
+              0.00760242
+            ]
+          }
+        },
+        "bias_eta": 10.0,
+        "code": "gross_144",
+        "code_label": "[[144, 12, 12]]",
+        "coherent_theta": 0.0,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 66,
+              "conservative_fold_lb_95ci": 0.5041,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.3619046690808589,
+              "fold_reduction_ref_over_arm": 0.8333,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 55,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 59,
+              "conservative_fold_lb_95ci": 0.5562,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.7782579783819876,
+              "fold_reduction_ref_over_arm": 0.9322,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 55,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 55,
+              "conservative_fold_lb_95ci": 0.7259,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.3619046690808589,
+              "fold_reduction_ref_over_arm": 1.2,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 66,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 59,
+              "conservative_fold_lb_95ci": 0.6829,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.590518101927366,
+              "fold_reduction_ref_over_arm": 1.1186,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 66,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "biased",
+        "noise_tag": "biased_eta10",
+        "p": 0.003,
+        "p_coherent_z": 0.0,
+        "rounds": 6,
+        "shots": 10000
+      },
+      "gross_144_R6_p0.003_biased_eta100": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 96,
+            "decode_s": 39.743,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9189,
+              "n_osd_called": 88,
+              "n_osd_solved": 88,
+              "n_relay_conv": 723,
+              "n_trivial": 0,
+              "total_legs_run": 20028
+            },
+            "eta_effective": 100.0,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0096,
+            "p_L_per_round": 0.00160644,
+            "p_L_per_round_95_ci": [
+              0.0013157,
+              0.00196098
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.472,
+            "shots": 10000,
+            "us_per_shot": 3974.27,
+            "wilson_95_ci": [
+              0.0078683,
+              0.01170833
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 112,
+            "decode_s": 37.64,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9089,
+              "n_osd_called": 114,
+              "n_osd_solved": 114,
+              "n_relay_conv": 797,
+              "n_trivial": 0,
+              "total_legs_run": 22025
+            },
+            "eta_effective": 100.0,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0112,
+            "p_L_per_round": 0.00187544,
+            "p_L_per_round_95_ci": [
+              0.00155889,
+              0.00225575
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.282,
+            "shots": 10000,
+            "us_per_shot": 3763.98,
+            "wilson_95_ci": [
+              0.00931699,
+              0.01345841
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 93,
+            "decode_s": 29.381,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9181,
+              "n_osd_called": 79,
+              "n_osd_solved": 79,
+              "n_relay_conv": 740,
+              "n_trivial": 0,
+              "total_legs_run": 20196
+            },
+            "eta_effective": 100.0,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0093,
+            "p_L_per_round": 0.00155604,
+            "p_L_per_round_95_ci": [
+              0.00127037,
+              0.00190552
+            ],
+            "p_coherent_z": 0.0,
+            "sample_s": 0.242,
+            "shots": 10000,
+            "us_per_shot": 2938.08,
+            "wilson_95_ci": [
+              0.00759806,
+              0.01137879
+            ]
+          }
+        },
+        "bias_eta": 100.0,
+        "code": "gross_144",
+        "code_label": "[[144, 12, 12]]",
+        "coherent_theta": 0.0,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 112,
+              "conservative_fold_lb_95ci": 0.5846,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.29576911504448233,
+              "fold_reduction_ref_over_arm": 0.8571,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 96,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 93,
+              "conservative_fold_lb_95ci": 0.6915,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.8838357197573024,
+              "fold_reduction_ref_over_arm": 1.0323,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 96,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 96,
+              "conservative_fold_lb_95ci": 0.7958,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.29576911504448233,
+              "fold_reduction_ref_over_arm": 1.1667,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 112,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 93,
+              "conservative_fold_lb_95ci": 0.8188,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.20624237459995823,
+              "fold_reduction_ref_over_arm": 1.2043,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 112,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "biased",
+        "noise_tag": "biased_eta100",
+        "p": 0.003,
+        "p_coherent_z": 0.0,
+        "rounds": 6,
+        "shots": 10000
+      },
+      "gross_144_R6_p0.003_coherent_theta0.02": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 31,
+            "decode_s": 12.97,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9622,
+              "n_osd_called": 31,
+              "n_osd_solved": 31,
+              "n_relay_conv": 347,
+              "n_trivial": 0,
+              "total_legs_run": 14232
+            },
+            "eta_effective": 1.099597,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0031,
+            "p_L_per_round": 0.00051734,
+            "p_L_per_round_95_ci": [
+              0.00036448,
+              0.00073414
+            ],
+            "p_coherent_z": 9.99967e-05,
+            "sample_s": 0.093,
+            "shots": 10000,
+            "us_per_shot": 1296.96,
+            "wilson_95_ci": [
+              0.00218486,
+              0.00439675
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 29,
+            "decode_s": 11.366,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9588,
+              "n_osd_called": 33,
+              "n_osd_solved": 33,
+              "n_relay_conv": 379,
+              "n_trivial": 0,
+              "total_legs_run": 14660
+            },
+            "eta_effective": 1.099597,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0029,
+            "p_L_per_round": 0.00048392,
+            "p_L_per_round_95_ci": [
+              0.00033695,
+              0.00069483
+            ],
+            "p_coherent_z": 9.99967e-05,
+            "sample_s": 0.114,
+            "shots": 10000,
+            "us_per_shot": 1136.64,
+            "wilson_95_ci": [
+              0.00202,
+              0.00416177
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 24,
+            "decode_s": 14.326,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 9615,
+              "n_osd_called": 22,
+              "n_osd_solved": 22,
+              "n_relay_conv": 363,
+              "n_trivial": 0,
+              "total_legs_run": 14097
+            },
+            "eta_effective": 1.099597,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0024,
+            "p_L_per_round": 0.0004004,
+            "p_L_per_round_95_ci": [
+              0.00026908,
+              0.00059568
+            ],
+            "p_coherent_z": 9.99967e-05,
+            "sample_s": 0.136,
+            "shots": 10000,
+            "us_per_shot": 1432.6,
+            "wilson_95_ci": [
+              0.00161338,
+              0.00356878
+            ]
+          }
+        },
+        "bias_eta": 1.0,
+        "code": "gross_144",
+        "code_label": "[[144, 12, 12]]",
+        "coherent_theta": 0.02,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 29,
+              "conservative_fold_lb_95ci": 0.525,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.8972676165268595,
+              "fold_reduction_ref_over_arm": 1.069,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 31,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 24,
+              "conservative_fold_lb_95ci": 0.6122,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.4181107869002922,
+              "fold_reduction_ref_over_arm": 1.2917,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 31,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 31,
+              "conservative_fold_lb_95ci": 0.4594,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.8972676165268595,
+              "fold_reduction_ref_over_arm": 0.9355,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 29,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 24,
+              "conservative_fold_lb_95ci": 0.566,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.5826294764636545,
+              "fold_reduction_ref_over_arm": 1.2083,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 29,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "coherent-twirl",
+        "noise_tag": "coherent_theta0.02",
+        "p": 0.003,
+        "p_coherent_z": 9.99967e-05,
+        "rounds": 6,
+        "shots": 10000
+      },
+      "gross_144_R6_p0.003_coherent_theta0.04": {
+        "arms": {
+          "IBM_BRAVYI_NATURE2024": {
+            "block_errors": 154,
+            "decode_s": 56.517,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 8737,
+              "n_osd_called": 161,
+              "n_osd_solved": 161,
+              "n_relay_conv": 1102,
+              "n_trivial": 0,
+              "total_legs_run": 26471
+            },
+            "eta_effective": 1.398347,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0154,
+            "p_L_per_round": 0.00258329,
+            "p_L_per_round_95_ci": [
+              0.00220646,
+              0.00302381
+            ],
+            "p_coherent_z": 0.0003999467,
+            "sample_s": 0.295,
+            "shots": 10000,
+            "us_per_shot": 5651.7,
+            "wilson_95_ci": [
+              0.01316593,
+              0.01800624
+            ]
+          },
+          "PINFORGE_DEFAULT": {
+            "block_errors": 181,
+            "decode_s": 63.993,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 8738,
+              "n_osd_called": 182,
+              "n_osd_solved": 182,
+              "n_relay_conv": 1080,
+              "n_trivial": 0,
+              "total_legs_run": 27301
+            },
+            "eta_effective": 1.398347,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0181,
+            "p_L_per_round": 0.00303967,
+            "p_L_per_round_95_ci": [
+              0.00262823,
+              0.00351474
+            ],
+            "p_coherent_z": 0.0003999467,
+            "sample_s": 0.149,
+            "shots": 10000,
+            "us_per_shot": 6399.28,
+            "wilson_95_ci": [
+              0.01566612,
+              0.02090398
+            ]
+          },
+          "SEAMFORGE_V03_OPT": {
+            "block_errors": 148,
+            "decode_s": 68.793,
+            "decoder_stats": {
+              "n_fast_exits": 0,
+              "n_leg0_conv": 8783,
+              "n_osd_called": 159,
+              "n_osd_solved": 159,
+              "n_relay_conv": 1058,
+              "n_trivial": 0,
+              "total_legs_run": 25585
+            },
+            "eta_effective": 1.398347,
+            "n_det_x": 504,
+            "n_err_x": 4464,
+            "p_L": 0.0148,
+            "p_L_per_round": 0.00248202,
+            "p_L_per_round_95_ci": [
+              0.00211326,
+              0.00291447
+            ],
+            "p_coherent_z": 0.0003999467,
+            "sample_s": 0.133,
+            "shots": 10000,
+            "us_per_shot": 6879.27,
+            "wilson_95_ci": [
+              0.01261276,
+              0.01735987
+            ]
+          }
+        },
+        "bias_eta": 1.0,
+        "code": "gross_144",
+        "code_label": "[[144, 12, 12]]",
+        "coherent_theta": 0.04,
+        "comparisons": {
+          "vs_IBM_BRAVYI_NATURE2024": {
+            "PINFORGE_DEFAULT": {
+              "arm_errors": 181,
+              "conservative_fold_lb_95ci": 0.6298,
+              "direction": "ref_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.15187431328701237,
+              "fold_reduction_ref_over_arm": 0.8508,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 154,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 148,
+              "conservative_fold_lb_95ci": 0.7584,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.7719360474221257,
+              "fold_reduction_ref_over_arm": 1.0405,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 154,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          },
+          "vs_PINFORGE_DEFAULT": {
+            "IBM_BRAVYI_NATURE2024": {
+              "arm_errors": 154,
+              "conservative_fold_lb_95ci": 0.87,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.15187431328701237,
+              "fold_reduction_ref_over_arm": 1.1753,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 181,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            },
+            "SEAMFORGE_V03_OPT": {
+              "arm_errors": 148,
+              "conservative_fold_lb_95ci": 0.9024,
+              "direction": "arm_better",
+              "disjoint_95_ci": false,
+              "fisher_p_two_sided": 0.07509976406022241,
+              "fold_reduction_ref_over_arm": 1.223,
+              "holm_p_family": 1.0,
+              "holm_p_global": 1.0,
+              "holm_verdict": "statistical_tie",
+              "ref_errors": 181,
+              "shots": 10000,
+              "significant_holm_0_05": false,
+              "significant_holm_global_0_05": false
+            }
+          }
+        },
+        "memory_basis": "X",
+        "noise_model": "coherent-twirl",
+        "noise_tag": "coherent_theta0.04",
+        "p": 0.003,
+        "p_coherent_z": 0.0003999467,
+        "rounds": 6,
+        "shots": 10000
+      }
+    },
+    "schedules": {
+      "IBM_BRAVYI_NATURE2024": {
+        "description": "Exact IBM Bravyi et al. Nature 2024 depth-7 schedule (d_circ = 6/8/10, Pi_hook_TO = 0)",
+        "raw_1indexed": [
+          [
+            6,
+            2,
+            7
+          ],
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            1,
+            6,
+            2
+          ]
+        ]
+      },
+      "PINFORGE_DEFAULT": {
+        "description": "PinForge v0.2 default depth-7 schedule (d_circ = 3/7/6, Pi_hook_TO > 0)",
+        "raw_1indexed": [
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            5,
+            3,
+            1
+          ],
+          [
+            6,
+            4,
+            2
+          ]
+        ]
+      },
+      "SEAMFORGE_V03_OPT": {
+        "description": "SeamForge v0.3 zero-mid-circuit-idle optimal schedule (d_circ = 6/10/11, Pi_hook_TO = 0)",
+        "raw_1indexed": [
+          [
+            4,
+            3,
+            5
+          ],
+          [
+            6,
+            7,
+            2
+          ],
+          [
+            2,
+            1,
+            6
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    "schema": "seamforge.qldpc_v05_biased_showdown.v1",
+    "timestamp_utc": "2026-12-25T21:33:45Z",
+    "total_arms_evaluated": 45,
+    "total_mc_wall_s": 662.03,
+    "total_regimes": 15,
+    "total_shots_decoded": 600000,
+    "version": "0.5.0"
+  },
+  "receipt": {
+    "artifact_type": "qldpc_v05_biased_showdown",
+    "external_leaves": false,
+    "key_id": "seamforge-qldpc-v0.5.0-biased",
+    "leaf_count": 15,
+    "merkle_root_hex": "05c648d88d6ad0830af5d19308a491c9ae891c246eaa4980a04203fc977768c0",
+    "payload_sha256": "e0d5262be75cffc4c9a85bd73a0dd4aa95f3fed588b4abb74e32e7a299ba5260",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "318df41fcf95f6d99d577cd8757eb0d8565d97e795487810d2290d72c097fb7db2465cbc1887ee0f2259c2e7d5fbb93753a49fefa4a9c9fb24e215b30fae360d",
+    "timestamp_utc": "2026-12-25T21:33:45Z"
+  }
+}

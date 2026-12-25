@@ -647,9 +647,6 @@ def solve_neohookean_strip(
 
         # Global force equilibrium check: sum of total nodal forces on all nodes == 0
         # Because sum(f_int) == 0 identically, sum(f_edge_reactions + f_pen_applied) == sum(g_end_free) == 0!
-        f_tot_vec = g_end.reshape(-1, 2)
-        net_unbalanced = float(np.linalg.norm(np.sum(f_tot_vec[edge_nodes], axis=0) + np.sum(f_p_end.reshape(-1, 2), axis=0)))
-        # Wait: exact equilibrium identity: sum_all f_int = 0 => sum_edge f_int + sum_free f_int = 0.
         # Since f_edge_reaction = f_int[edge] and f_free_residual = f_int[free] + f_p[free],
         # net force imbalance on the body is simply sum(f_int[free] + f_p[free])!
         free_nodes_imbalance = float(

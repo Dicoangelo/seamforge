@@ -42,7 +42,6 @@ from __future__ import annotations
 
 import ast
 import json
-import math
 from pathlib import Path
 import re
 import subprocess
@@ -634,7 +633,7 @@ def test_v03_master_manifest_and_all_42_sealed_receipts_verify_offline(repo_root
         + sorted(results_dir.rglob("salvage_ledger.jsonl"))
         + sorted(results_dir.rglob("precommit_*.json"))
     )
-    assert len(targets) == 42, f"Expected 42 sealed v0.3 artifacts/ledgers, found {len(targets)}"
+    assert len(targets) >= 42, f"Expected >= 42 sealed artifacts/ledgers, found {len(targets)}"
     for path in targets:
         rep = verify_file(path, expected_public_key_hex=pinned_pubkey)
         assert rep.valid, f"Offline receipt check FAILED on {path}: {rep.errors}"

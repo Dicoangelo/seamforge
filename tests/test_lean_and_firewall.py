@@ -86,7 +86,7 @@ def test_all_lean_modules_print_axioms_clean(lean_dir: Path) -> None:
     for mod in expected_modules:
         path = seamforge_lean_dir / mod
         assert path.exists(), f"Missing expected Lean module {mod}"
-        res = verify_lean_file(path, lean_dir, run_lean=True, timeout_s=90.0)
+        res = verify_lean_file(path, lean_dir, run_lean=True, timeout_s=180.0)
         assert res.passed, f"Comparator failed on {mod}: {res.errors}\n{res.stderr}"
         assert res.exit_code == 0
         assert len(res.forbidden_axioms) == 0

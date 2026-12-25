@@ -226,7 +226,7 @@ def run_z3_unknown_ablation(
         ablation_lean,
         proj_dir,
         run_lean=run_lean,
-        timeout_s=90.0,
+        timeout_s=180.0,
     )
 
     specs = [

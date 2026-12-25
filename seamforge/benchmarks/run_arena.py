@@ -637,7 +637,7 @@ def generate_arena_report(
         f"| **All 5 Suites OOD incl. 3D CalculiX & qLDPC (`{p5['A']['ood_total']}` specs)** | Arm A False-Pass **`{p5['A']['ood_false_pass_rate']*100:.1f}%` (`{p5['A']['arm_false_passes']}/{p5['A']['arm_accepted']}`)** -> Arm F **`{p5['F']['ood_false_pass_rate']*100:.1f}%` (`{p5['F']['arm_false_passes']}/{p5['F']['arm_accepted']}`)**; Recall **`{p5['F']['ood_feasible_recall']*100:.1f}%` (`{p5['F']['arm_true_safe_accepted']}/{p5['F']['ood_true_safe']}`)** | **PASS** |",
         f"| **Sequential Multi-Target Synthesis (All 5 Suites, `{p5['F']['ood_total']}` targets)** | Arm F **`{p5['F']['total_solver_calls']}` total calls** (`{p5['F']['sequential_solver_calls']}` OOD = `{p5['F']['sequential_solver_calls']/p5['F']['ood_total']:.2f}`/target, **`{p5['F']['sequential_success_rate']*100:.1f}%`** success) vs Arm B **`{p5['B']['total_solver_calls']}` calls** (`{p5['B']['sequential_success_rate']*100:.1f}%`), Arm C **`{p5['C']['total_solver_calls']}`**, Arm D **`{p5['D']['total_solver_calls']}`** | **PASS** |",
         f"| **MIT FormalGen Pass-4 Seam Closure (F1 & F3)** | F1 `ccx 2.23` `-27.5%` / `chi=0.9575` -> Timoshenko `{formalgen['f1_timoshenko_redesign']['rel_error_pct']:+.2f}%`; F3 `c=0.66` / `{formalgen['f3_neohookean_original']['peak_sigma1_MPa_parity']:.1f} MPa` -> BOTH redesigns PASS Tier-C FEM & Lean 4 | **PASS** |",
-        f"| **DeepMind `2611.09822` Sec. 3 qLDPC Seam (Domain 4)** | `Stim 1.16.0` exact 0-det-flip witnesses (`bb_72`, `bb_108`, `gross_144`, `two_gross_288`, surface `d=3..11`): Arm A `41.7%` FP, Arm C `21.4%` FP / `78.6%` Recall -> Arm F **`0.0%` FP / `100.0%` Recall / `100.0%` SeqSucc**; `PinForge-CavityOSD` `p_L` cut `3.36x` (`bb_72`) & `2.25x` (`gross_144`) | **PASS** |",
+        "| **DeepMind `2611.09822` Sec. 3 qLDPC Seam (Domain 4)** | `Stim 1.16.0` exact 0-det-flip witnesses (`bb_72`, `bb_108`, `gross_144`, `two_gross_288`, surface `d=3..11`): Arm A `41.7%` FP, Arm C `21.4%` FP / `78.6%` Recall -> Arm F **`0.0%` FP / `100.0%` Recall / `100.0%` SeqSucc**; `PinForge-CavityOSD` `p_L` cut `3.36x` (`bb_72`) & `2.25x` (`gross_144`) | **PASS** |",
         f"| **Ed25519 + RFC 6962 Merkle Cryptographic Receipts** | **`{receipts['valid_count']}/{receipts['total_verified']}`** sealed artifacts, pre-commit manifests, and append-only ledgers verified offline (`100%`) | **PASS** |",
         "",
         "---",
@@ -776,7 +776,6 @@ def generate_arena_report(
         )
 
     # 3.3 Domain 4 DeepMind Sec. 3 qLDPC & PinForge-CavityOSD Showdown
-    pf = arena.get("qldpc_pinforge_showdown", {})
     lines.extend(
         [
             "",

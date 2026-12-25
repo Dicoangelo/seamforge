@@ -274,7 +274,7 @@ def audit_lean(
     lean_dir: str | Path | None = None,
     skip_vacq: bool = False,
     seal_path: str | Path | None = None,
-    timeout_s: float = 90.0,
+    timeout_s: float = 180.0,
     seed: str = "seamforge-audit-lean-v1",
 ) -> dict[str, Any]:
     """Audit any external `.lean` file or directory through the SeamForge Firewall."""
@@ -429,7 +429,7 @@ def audit_lean(
                     source_for_kernel,
                     thm_qname,
                     effective_lean_dir,
-                    timeout_s=min(timeout_s, 45.0),
+                    timeout_s=timeout_s,
                 )
                 vacuous = vr.vacuous
                 passed_v = vr.passed
@@ -442,7 +442,7 @@ def audit_lean(
                         source_for_kernel,
                         thm_qname,
                         effective_lean_dir,
-                        timeout_s=min(timeout_s, 30.0),
+                        timeout_s=timeout_s,
                     ):
                         vacuous = True
                         passed_v = False

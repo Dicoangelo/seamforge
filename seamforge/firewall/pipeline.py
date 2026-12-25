@@ -17,7 +17,6 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
 import z3
 
@@ -81,7 +80,7 @@ class FirewallPipeline:
         run_lean: bool = True,
         run_vacq: bool = True,
         require_dimensionless: bool = False,
-        timeout_s: float = 60.0,
+        timeout_s: float = 180.0,
     ) -> FirewallVerdict:
         """Run all 5 firewall layers on a single candidate theorem inside `source`."""
         t0 = time.perf_counter()
@@ -185,7 +184,7 @@ class FirewallPipeline:
         frozen_spec: FrozenSpec | None = None,
         vacq_theorems: list[str] | None = None,
         run_lean: bool = True,
-        timeout_s: float = 90.0,
+        timeout_s: float = 180.0,
     ) -> FirewallVerdict:
         """Audit an entire `.lean` file through L1 (Comparator + `#print axioms`),
         L2b (VacQ on sampled or all theorems), and L3 (Static Junk Linter).

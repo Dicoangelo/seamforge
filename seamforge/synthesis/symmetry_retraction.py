@@ -36,7 +36,6 @@ Implements SeamForge v0.3.0 Anti-Theatre Upgrade #2:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 from fractions import Fraction
 import math
 from pathlib import Path
@@ -1634,7 +1633,7 @@ def build_and_seal_v03_results(
 if __name__ == "__main__":
     out_sealed = build_and_seal_v03_results()
     rcpt = out_sealed["receipt"]
-    print(f"Sealed v0.3.0 artifact written successfully!")
+    print("Sealed v0.3.0 artifact written successfully!")
     print(f"  Merkle Root : {rcpt['merkle_root_hex']}")
     print(f"  Payload SHA : {rcpt['payload_sha256']}")
     print(f"  Public Key  : {rcpt['public_key_hex']}")

@@ -24,7 +24,6 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
 from seamforge.firewall.junk_linter import strip_lean_comments
 
@@ -313,7 +312,7 @@ def verify_lean_source(
     *,
     frozen_spec: FrozenSpec | None = None,
     theorem_names: list[str] | None = None,
-    timeout_s: float = 90.0,
+    timeout_s: float = 180.0,
     run_lean: bool = True,
 ) -> ComparatorResult:
     """Verify a Lean 4 source string against frozen signatures + isolated `lake env lean`
@@ -465,7 +464,7 @@ def verify_lean_file(
     *,
     frozen_spec: FrozenSpec | None = None,
     theorem_names: list[str] | None = None,
-    timeout_s: float = 90.0,
+    timeout_s: float = 180.0,
     run_lean: bool = True,
 ) -> ComparatorResult:
     """Verify a `.lean` file on disk through the Frozen-Specification Lean Comparator."""
