@@ -79,11 +79,16 @@ from seamforge.receipts.merkle_ed25519 import (  # noqa: E402
     sha256_hex,
     verify_file,
 )
-from pinforge.native import (  # noqa: E402
-    cpp_available,
-    native_info,
-    relay_bp_ensemble_osd_v13_batch,
-)
+try:
+    from pinforge.native import (  # noqa: E402
+        cpp_available,
+        native_info,
+        relay_bp_ensemble_osd_v13_batch,
+    )
+except ImportError:
+    cpp_available = lambda: False  # noqa: E731
+    native_info = lambda: {"available": False, "error": "pinforge not installed"}  # noqa: E731
+    relay_bp_ensemble_osd_v13_batch = None
 
 # ---------------------------------------------------------------------------
 # Canonical Depth-7 BB Schedules
