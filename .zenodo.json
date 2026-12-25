@@ -1,0 +1,31 @@
+{
+  "title": "SeamForge: Formal-to-Physical Counterexample-Guided Scientific Compiler & Universal Audit CLI",
+  "upload_type": "software",
+  "description": "Formal-to-physical counterexample-guided scientific discovery compiler and five standalone drop-in scientific audit CLI tools (audit-lean, audit-stim, wrap-ccx, wrap-openfoam, audit-abaqus) emitting offline-verifiable RFC 8032 Ed25519 + RFC 6962 SHA-256 Merkle receipts across Lean 4.12 + Mathlib (73 static + 25 dynamic theorems, 0 sorry), Z3, SymPy dimensional nullspace discovery, CalculiX, OpenFOAM, Abaqus, and Stim 1.35M-shot qLDPC benchmarks.",
+  "creators": [
+    {
+      "name": "Angelo, Dico",
+      "affiliation": "Independent Researcher, Metaventions AI",
+      "orcid": "0009-0001-6291-7311"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "formal verification",
+    "Lean 4",
+    "Z3",
+    "continuum mechanics",
+    "quantum LDPC codes",
+    "Stim",
+    "Ed25519",
+    "Merkle tree",
+    "scientific computing"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://horizon.metaventionsai.com/horizon/2026-12-25-seamforge-v03-closing-formal-physical-seam",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
