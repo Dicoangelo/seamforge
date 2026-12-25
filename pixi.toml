@@ -1,0 +1,11 @@
+[workspace]
+authors = ["Dico Angelo <120275062+Dicoangelo@users.noreply.github.com>"]
+channels = ['conda-forge']
+name = "seamforge"
+platforms = ['osx-arm64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+calculix = "2.23.*"

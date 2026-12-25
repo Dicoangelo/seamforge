@@ -1,0 +1,186 @@
+{
+  "payload": {
+    "bounds": {
+      "C_film": {
+        "denominator": 43,
+        "description": "Graetz-Leveque developing wall-film thermal superheat multiplier",
+        "name": "C_film",
+        "numerator": 59,
+        "value": 1.372093023255814
+      },
+      "K_entry": {
+        "denominator": 98,
+        "description": "Shah-London dimensionless developing inertial entry-loss coefficient",
+        "name": "K_entry",
+        "numerator": 87,
+        "value": 0.8877551020408163
+      }
+    },
+    "domain": "thermo_fluids",
+    "lean_sha256": "22c48803edde39e83f6ac83d4c182f645388e6958661067cd76e68fa3ace5425",
+    "obstruction_id": "obs_thermo_fluids_developing_ns_energy_22c48803ed",
+    "points": [
+      {
+        "actual_severity": 0.449979,
+        "domain": "thermo_fluids",
+        "params": {
+          "H_m": 0.0011,
+          "L_m": 0.022,
+          "T_in_K": 300.0,
+          "fluid": "Glycol50",
+          "q_w_W_m2": 30000.0,
+          "u_m_s": 0.3981
+        },
+        "pi_groups": {
+          "Br": 1.825e-05,
+          "Br_wall": 3.432e-05,
+          "Gz": 789.24856154,
+          "Pe": 7892.48561538,
+          "Pi_T_bulk": 0.01905957,
+          "Pi_T_film": 0.23372521,
+          "Pi_T_film_fd": 0.45667077,
+          "Pi_dp_inert": 0.09376947,
+          "Pi_dp_visc": 0.36673455,
+          "Pi_entry_ratio": 0.14807293,
+          "Pi_thermal_ratio": 0.23826647,
+          "Pr": 32.15384615,
+          "Re": 245.46007895,
+          "x_star": 0.00126703
+        },
+        "point_id": "prosp_developing_ns_energy_inside_safe_0",
+        "predicted_safe": true,
+        "side": "inside_safe",
+        "target_severity": 0.45,
+        "targets": {
+          "T_max_K": 345.0,
+          "dP_max_Pa": 900.0
+        }
+      },
+      {
+        "actual_severity": 0.720001,
+        "domain": "thermo_fluids",
+        "params": {
+          "H_m": 0.0008,
+          "L_m": 0.035,
+          "T_in_K": 300.0,
+          "fluid": "PAO2_Oil",
+          "q_w_W_m2": 27742.3,
+          "u_m_s": 0.45
+        },
+        "pi_groups": {
+          "Br": 5.018e-05,
+          "Br_wall": 0.00017069,
+          "Gz": 380.39834483,
+          "Pe": 8321.2137931,
+          "Pi_T_bulk": 0.07153248,
+          "Pi_T_film": 0.47261277,
+          "Pi_T_film_fd": 0.82607281,
+          "Pi_dp_inert": 0.01346625,
+          "Pi_dp_visc": 0.27070313,
+          "Pi_entry_ratio": 0.0184647,
+          "Pi_thermal_ratio": 0.50902456,
+          "Pr": 79.65517241,
+          "Re": 104.46545455,
+          "x_star": 0.00262882
+        },
+        "point_id": "prosp_developing_ns_energy_inside_safe_1",
+        "predicted_safe": true,
+        "side": "inside_safe",
+        "target_severity": 0.72,
+        "targets": {
+          "T_max_K": 345.0,
+          "dP_max_Pa": 6000.0
+        }
+      },
+      {
+        "actual_severity": 1.54997,
+        "domain": "thermo_fluids",
+        "params": {
+          "H_m": 0.0011,
+          "L_m": 0.022,
+          "T_in_K": 300.0,
+          "fluid": "Glycol50",
+          "q_w_W_m2": 30000.0,
+          "u_m_s": 1.4756
+        },
+        "pi_groups": {
+          "Br": 0.00025073,
+          "Br_wall": 0.00047146,
+          "Gz": 2925.43375385,
+          "Pe": 29254.33753846,
+          "Pi_T_bulk": 0.00514205,
+          "Pi_T_film": 0.18442228,
+          "Pi_T_film_fd": 0.45667077,
+          "Pi_dp_inert": 0.79775907,
+          "Pi_dp_visc": 0.84175488,
+          "Pi_entry_ratio": 5.04128707,
+          "Pi_thermal_ratio": 0.18537549,
+          "Pr": 32.15384615,
+          "Re": 909.82389474,
+          "x_star": 0.00034183
+        },
+        "point_id": "prosp_developing_ns_energy_outside_fail_0",
+        "predicted_safe": false,
+        "side": "outside_fail",
+        "target_severity": 1.55,
+        "targets": {
+          "T_max_K": 345.0,
+          "dP_max_Pa": 1453.4
+        }
+      },
+      {
+        "actual_severity": 2.2,
+        "domain": "thermo_fluids",
+        "params": {
+          "H_m": 0.0008,
+          "L_m": 0.035,
+          "T_in_K": 300.0,
+          "fluid": "PAO2_Oil",
+          "q_w_W_m2": 84768.0,
+          "u_m_s": 0.45
+        },
+        "pi_groups": {
+          "Br": 1.642e-05,
+          "Br_wall": 0.00017069,
+          "Gz": 380.39834483,
+          "Pe": 8321.2137931,
+          "Pi_T_bulk": 0.21857112,
+          "Pi_T_film": 1.44409222,
+          "Pi_T_film_fd": 2.52410722,
+          "Pi_dp_inert": 0.01346625,
+          "Pi_dp_visc": 0.27070313,
+          "Pi_entry_ratio": 0.0184647,
+          "Pi_thermal_ratio": 1.8480149,
+          "Pr": 79.65517241,
+          "Re": 104.46545455,
+          "x_star": 0.00262882
+        },
+        "point_id": "prosp_developing_ns_energy_outside_fail_1",
+        "predicted_safe": false,
+        "side": "outside_fail",
+        "target_severity": 2.2,
+        "targets": {
+          "T_max_K": 345.0,
+          "dP_max_Pa": 6000.0
+        }
+      }
+    ],
+    "precommit_timestamp_utc": "2026-12-25T05:53:10Z",
+    "schema": "seamforge.prospective_precommit.v1",
+    "sub_regime": "developing_ns_energy"
+  },
+  "receipt": {
+    "artifact_type": "prospective_precommit",
+    "external_leaves": true,
+    "key_id": "seamforge-arena-v0.2.0",
+    "leaf_count": 4,
+    "merkle_root_hex": "ca656fca76cd5efc6b1f8a619b806c6dafe6481cea8fadf27bc2d32308fe7cf6",
+    "payload_sha256": "96ed26ac81ccc61e4d6caf24d717f8902dc288a64a8944e492f69039ffa3e973",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "74df66643d98ceac38a71fa93b50ed614161bce81ca47b4af13f01be3f6a47c9ed05b13f0ffdf096ef8a975ba0f879528c457def7d8823cf20daa3f4cad05b04",
+    "timestamp_utc": "2026-12-25T05:53:10Z"
+  }
+}

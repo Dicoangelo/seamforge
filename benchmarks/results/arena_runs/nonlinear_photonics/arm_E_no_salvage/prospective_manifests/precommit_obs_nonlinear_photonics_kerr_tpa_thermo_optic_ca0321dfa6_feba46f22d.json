@@ -1,0 +1,178 @@
+{
+  "payload": {
+    "bounds": {
+      "tau_bd": {
+        "denominator": 25,
+        "description": "Dimensionless dielectric breakdown field-squared ceiling",
+        "name": "tau_bd",
+        "numerator": 9,
+        "value": 0.36
+      },
+      "tau_phot_sq": {
+        "denominator": 153,
+        "description": "Dimensionless Lorentzian detuning+absorption ceiling (1 + Xi_crit)^2",
+        "name": "tau_phot_sq",
+        "numerator": 172,
+        "value": 1.1241830065359477
+      }
+    },
+    "domain": "nonlinear_photonics",
+    "lean_sha256": "ca0321dfa6c3bd9eff237717fc7addc7b6bfec5f119e9c1dede27aa7827d3d54",
+    "obstruction_id": "obs_nonlinear_photonics_kerr_tpa_thermo_optic_ca0321dfa6",
+    "points": [
+      {
+        "actual_severity": 0.449991,
+        "domain": "nonlinear_photonics",
+        "params": {
+          "I_in_W_m2": 13998000000.0,
+          "N_pairs": 9,
+          "lam0_m": 1.31e-06,
+          "m_cav": 1,
+          "mat_H": "Si3N4",
+          "mat_L": "SiO2"
+        },
+        "pi_groups": {
+          "Finesse": 128.22109272,
+          "Pi_Kerr": 0.00097819,
+          "Pi_TPA": 0.0,
+          "Pi_abs": 0.00148739,
+          "Pi_abs_lin": 0.00148739,
+          "Pi_bd": 0.00538099,
+          "Pi_det": 0.23322363,
+          "Pi_photonics": 0.05588121,
+          "Pi_th": 0.23224545,
+          "Q_lin": 594.4796117,
+          "rho_dbr": 326.52458167
+        },
+        "point_id": "prosp_kerr_tpa_thermo_optic_inside_safe_0",
+        "predicted_safe": true,
+        "side": "inside_safe",
+        "target_severity": 0.45,
+        "targets": {
+          "Q_min": 50.0,
+          "T_min": 0.7,
+          "bd_ratio_max": 1.0
+        }
+      },
+      {
+        "actual_severity": 0.720026,
+        "domain": "nonlinear_photonics",
+        "params": {
+          "I_in_W_m2": 26196000000.0,
+          "N_pairs": 8,
+          "lam0_m": 1.31e-06,
+          "m_cav": 1,
+          "mat_H": "AlN",
+          "mat_L": "SiO2"
+        },
+        "pi_groups": {
+          "Finesse": 161.52118474,
+          "Pi_Kerr": 0.00265032,
+          "Pi_TPA": 0.0,
+          "Pi_abs": 0.0011892,
+          "Pi_abs_lin": 0.0011892,
+          "Pi_bd": 0.0106242,
+          "Pi_det": 0.29702757,
+          "Pi_photonics": 0.08941494,
+          "Pi_th": 0.29437725,
+          "Q_lin": 672.60314242,
+          "rho_dbr": 435.99924689
+        },
+        "point_id": "prosp_kerr_tpa_thermo_optic_inside_safe_1",
+        "predicted_safe": true,
+        "side": "inside_safe",
+        "target_severity": 0.72,
+        "targets": {
+          "Q_min": 50.0,
+          "T_min": 0.7,
+          "bd_ratio_max": 1.0
+        }
+      },
+      {
+        "actual_severity": 1.549951,
+        "domain": "nonlinear_photonics",
+        "params": {
+          "I_in_W_m2": 26230000000.0,
+          "N_pairs": 9,
+          "lam0_m": 1.31e-06,
+          "m_cav": 1,
+          "mat_H": "Si3N4",
+          "mat_L": "SiO2"
+        },
+        "pi_groups": {
+          "Finesse": 128.22109272,
+          "Pi_Kerr": 0.00183296,
+          "Pi_TPA": 0.0,
+          "Pi_abs": 0.00148739,
+          "Pi_abs_lin": 0.00148739,
+          "Pi_bd": 0.01008312,
+          "Pi_det": 0.43702356,
+          "Pi_photonics": 0.19247754,
+          "Pi_th": 0.4351906,
+          "Q_lin": 594.4796117,
+          "rho_dbr": 326.52458167
+        },
+        "point_id": "prosp_kerr_tpa_thermo_optic_outside_fail_0",
+        "predicted_safe": false,
+        "side": "outside_fail",
+        "target_severity": 1.55,
+        "targets": {
+          "Q_min": 50.0,
+          "T_min": 0.7,
+          "bd_ratio_max": 1.0
+        }
+      },
+      {
+        "actual_severity": 2.199964,
+        "domain": "nonlinear_photonics",
+        "params": {
+          "I_in_W_m2": 45997000000.0,
+          "N_pairs": 8,
+          "lam0_m": 1.31e-06,
+          "m_cav": 1,
+          "mat_H": "AlN",
+          "mat_L": "SiO2"
+        },
+        "pi_groups": {
+          "Finesse": 161.52118474,
+          "Pi_Kerr": 0.00465364,
+          "Pi_TPA": 0.0,
+          "Pi_abs": 0.0011892,
+          "Pi_abs_lin": 0.0011892,
+          "Pi_bd": 0.01865481,
+          "Pi_det": 0.52154441,
+          "Pi_photonics": 0.27319813,
+          "Pi_th": 0.51689076,
+          "Q_lin": 672.60314242,
+          "rho_dbr": 435.99924689
+        },
+        "point_id": "prosp_kerr_tpa_thermo_optic_outside_fail_1",
+        "predicted_safe": false,
+        "side": "outside_fail",
+        "target_severity": 2.2,
+        "targets": {
+          "Q_min": 50.0,
+          "T_min": 0.7,
+          "bd_ratio_max": 1.0
+        }
+      }
+    ],
+    "precommit_timestamp_utc": "2026-12-25T04:43:31Z",
+    "schema": "seamforge.prospective_precommit.v1",
+    "sub_regime": "kerr_tpa_thermo_optic"
+  },
+  "receipt": {
+    "artifact_type": "prospective_precommit",
+    "external_leaves": true,
+    "key_id": "seamforge-arena-v0.1.0",
+    "leaf_count": 4,
+    "merkle_root_hex": "2dabf3383ef4a5441332f25eeda9f9e2c9a60413b3385a17eb87d55f0860b24c",
+    "payload_sha256": "feba46f22d8c6513630d43d9332fe2c7314cbf65ff38e5761e1d744d21087e4c",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "73aa9b9771ced35f2ea52cf628b0c8c5661173fb7d111b5c050b2165546b2cfb5257b6c5189714c7ff9e84a9de48cab1f63015bd468052cf9c22a65e73607f0d",
+    "timestamp_utc": "2026-12-25T04:43:31Z"
+  }
+}

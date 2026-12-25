@@ -1,0 +1,263 @@
+{
+  "payload": {
+    "elapsed_s": 178.32,
+    "f1_calculix_reference": {
+      "B_g_A_Nm2": 14882.378899,
+      "B_g_D_Nm2": 6049.030815,
+      "E_L_MPa": 20000.0,
+      "E_T_MPa": 4000.0,
+      "E_m_MPa": 1500.0,
+      "G_MPa": 2887.87926262468,
+      "L200_aligned_S_ratio": 0.72518,
+      "L200_aligned_chi_fem": 0.957488,
+      "L400_aligned_S_ratio": 0.911929,
+      "L800_aligned_S_ratio": 0.975402,
+      "V_o": 0.5,
+      "chi_A_law": 1.16668,
+      "chi_D_law": 1.103673,
+      "nu_12": 0.3,
+      "r_i_mm": 20.0,
+      "r_o_mm": 40.0,
+      "r_w_mm": 30.0
+    },
+    "f1_calculix_sweep": [
+      {
+        "L_mm": 200.0,
+        "S_ratio_eb": 0.72521,
+        "S_ratio_timo": 1.005548,
+        "aspect_ratio": 5.0,
+        "chi_fem": 0.957471,
+        "chi_law": 1.166682,
+        "conservation_error": 0.0,
+        "continuum_passed": false,
+        "evidence_tier": "C",
+        "linear_passed": true,
+        "mesh_convergence_error": 0.002651,
+        "qualified": true,
+        "spec_id": "train_bamboo_L200_aligned",
+        "wall_ms": 5889.8
+      },
+      {
+        "L_mm": 400.0,
+        "S_ratio_eb": 0.911945,
+        "S_ratio_timo": 1.000076,
+        "aspect_ratio": 10.0,
+        "chi_fem": 1.093606,
+        "chi_law": 1.166682,
+        "conservation_error": 0.0,
+        "continuum_passed": false,
+        "evidence_tier": "C",
+        "linear_passed": true,
+        "mesh_convergence_error": 0.003047,
+        "qualified": true,
+        "spec_id": "train_bamboo_L400_aligned",
+        "wall_ms": 7399.5
+      },
+      {
+        "L_mm": 800.0,
+        "S_ratio_eb": 0.975399,
+        "S_ratio_timo": 0.998964,
+        "aspect_ratio": 20.0,
+        "chi_fem": 1.142769,
+        "chi_law": 1.166682,
+        "conservation_error": 0.0,
+        "continuum_passed": true,
+        "evidence_tier": "C",
+        "linear_passed": true,
+        "mesh_convergence_error": 0.003181,
+        "qualified": true,
+        "spec_id": "train_bamboo_L800_aligned",
+        "wall_ms": 11656.0
+      }
+    ],
+    "f1_timoshenko_redesign": {
+      "L_mm": 200.0,
+      "S_ratio_timo": 1.005548,
+      "conservation_error": 0.0,
+      "continuum_passed": true,
+      "evidence_tier": "C",
+      "law_mode": "timoshenko",
+      "linear_passed": true,
+      "mesh_convergence_error": 0.002651,
+      "qualified": true,
+      "rel_error_pct": 0.555,
+      "spec_id": "formalgen_f1_L200_timoshenko",
+      "wall_ms": 5631.6
+    },
+    "f3_neohookean_original": {
+      "E_m_MPa": 44.7,
+      "conservation_error": 2.3124162738482556e-08,
+      "continuum_passed": false,
+      "evidence_tier": "C",
+      "final_angle_max_deg": 21.5,
+      "final_angle_min_deg": 16.836,
+      "first_fail_c": 0.6599999999999999,
+      "formalgen_reference": {
+        "E_f_MPa": 20000.0,
+        "E_m_MPa": 44.7,
+        "final_angle_max_deg": 18.0821,
+        "final_angle_min_deg": 16.1685,
+        "final_lam1": 2.7234,
+        "final_sigma1_MPa": 107.9023,
+        "first_failure_cosine": 0.66,
+        "lam1_at_c066": 1.187,
+        "peak_force_per_unit_N": 642.5981,
+        "sigma1_at_c066_MPa": 8.6606,
+        "sigma_ult_MPa": 7.9
+      },
+      "linear_passed": true,
+      "mesh_convergence_error": 0.032049,
+      "parity_elements": 12650,
+      "parity_h_mm": 0.2,
+      "peak_force_N": 650.7,
+      "peak_lam1_parity": 2.6676,
+      "peak_sigma1_MPa_parity": 100.8796,
+      "qualified": true,
+      "residual": 9.971920816822875e-08,
+      "sigma_ult_MPa": 7.9,
+      "spec_id": "formalgen_smp_orig",
+      "wall_ms_parity": 40468.4
+    },
+    "f3_neohookean_redesigns": [
+      {
+        "E_m_MPa": 1.8,
+        "continuum_passed": true,
+        "evidence_tier": "C",
+        "final_angle_max_deg": 17.094,
+        "linear_passed": true,
+        "max_angle_target_deg": 22.0,
+        "mesh_convergence_error": 0.106792,
+        "mode": "bonded",
+        "peak_force_N": 32.44,
+        "peak_sigma1_MPa": 4.0032,
+        "qualified": true,
+        "residual": 7.9496006567296e-08,
+        "sheath_E_MPa": null,
+        "sigma_ult_MPa": 15.0,
+        "spec_id": "formalgen_redesign_compliant_elastomer",
+        "wall_ms": 12574.4
+      },
+      {
+        "E_m_MPa": 44.7,
+        "continuum_passed": true,
+        "evidence_tier": "C",
+        "final_angle_max_deg": 0.426,
+        "linear_passed": true,
+        "max_angle_target_deg": 2.0,
+        "mesh_convergence_error": 0.084649,
+        "mode": "staged_release",
+        "peak_force_N": 86.36,
+        "peak_sigma1_MPa": 4.2092,
+        "qualified": true,
+        "residual": 7.969584681672026e-08,
+        "sheath_E_MPa": 0.8,
+        "sigma_ult_MPa": 7.9,
+        "spec_id": "formalgen_redesign_staged_release",
+        "wall_ms": 38528.9
+      }
+    ],
+    "lean_solid_mechanics_audit": {
+      "axioms_by_theorem": {
+        "SeamForge.SolidMechanics.biaxial_tension_neohookean_lower_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.bonded_laminate_matched_coupling_affine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.graded_tube_stiffening_monotone": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.neohookean_chord_poly_iff_of_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.neohookean_chord_polynomial_certificate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.neohookean_formalgen_smp_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.neohookean_radical_to_chord_polynomial_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.neohookean_redesign_safe_regime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.neohookean_rupture_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.neohookean_stretch_factor_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.pass3_bonded_sign_inversion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.solid_mechanics_coupled_safe_certificate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.timoshenko_grading_inversion_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.timoshenko_shortfall_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.timoshenko_slenderness_safe_regime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SeamForge.SolidMechanics.timoshenko_stiffness_ratio_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile_time_s": 23.218,
+      "forbidden_axioms": {},
+      "passed": true,
+      "theorem_count": 16
+    },
+    "schema": "seamforge.formalgen_seam_closure.v1"
+  },
+  "receipt": {
+    "artifact_type": "formalgen_seam_closure",
+    "external_leaves": false,
+    "key_id": "seamforge-arena-v0.1.0",
+    "leaf_count": 8,
+    "merkle_root_hex": "f5ddaf9ab1a4725ecde0a640bab538f87bf1aaf090d458f9ba7aa1114e01d7d8",
+    "payload_sha256": "07a3494112e6d7c433fee507e9da63ef9aa063fcdb3e31407379bcf86140ffea",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "0d826e660b488c795c22a522a7ff12aa6ac538739403ec7f18a4bcfdd2f34c563783ea16a15117ebb80a1e5a3ace010f2b1a41267ac1ad46a94b2fd2353f2207",
+    "timestamp_utc": "2026-12-25T03:49:43Z"
+  }
+}

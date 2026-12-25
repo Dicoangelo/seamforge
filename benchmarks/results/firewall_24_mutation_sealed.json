@@ -1,0 +1,852 @@
+{
+  "payload": {
+    "all_lean_modules_audit": {
+      "NonlinearAblation.lean": {
+        "all_axioms_permitted": true,
+        "axioms_by_theorem": {
+          "SeamForge.NonlinearAblation.ablation_1_universal_fiber_chord_trig_identity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearAblation.ablation_2_universal_arrhenius_viscosity_pade": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearAblation.ablation_3_universal_arrhenius_quadratic_exp": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearAblation.ablation_4_universal_dbr_mirror_pair_induction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearAblation.ablation_5_universal_dbr_reflectivity_monotone": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearAblation.ablation_6_universal_n_stage_chain_preservation": [],
+          "SeamForge.NonlinearAblation.ablation_7_universal_qldpc_surface_hook_suppression_collapse": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "compile_time_s": 7.048,
+        "passed": true,
+        "theorem_count": 7
+      },
+      "NonlinearPhotonics.lean": {
+        "all_axioms_permitted": true,
+        "axioms_by_theorem": {
+          "SeamForge.NonlinearPhotonics.dbr_reflectivity_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearPhotonics.linear_fabry_perot_resonance_law": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearPhotonics.photonics_coupled_safe_certificate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearPhotonics.photonics_cubic_finesse_scaling_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearPhotonics.photonics_detuning_collapse_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearPhotonics.photonics_dielectric_breakdown_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearPhotonics.photonics_kerr_alone_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.NonlinearPhotonics.photonics_safe_regime_certificate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "compile_time_s": 20.126,
+        "passed": true,
+        "theorem_count": 8
+      },
+      "Prelude.lean": {
+        "all_axioms_permitted": true,
+        "axioms_by_theorem": {
+          "SeamForge.pullback_coupled_certificate": [],
+          "SeamForge.real_div_lt_div_of_mul_lt": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.real_div_lt_of_lt_mul": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.real_le_div_of_mul_le": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.real_lt_div_of_mul_lt": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "compile_time_s": 5.818,
+        "passed": true,
+        "theorem_count": 5
+      },
+      "QLDPCHooks.lean": {
+        "all_axioms_permitted": true,
+        "axioms_by_theorem": {
+          "SeamForge.QLDPC.bb72_default_collapse": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.bb_cyclic_half_distance_collapse": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.dimensionless_hook_retention_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.gross144_default_collapse": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.hook_shortfall_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.ideal_code_capacity_sound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.logical_suppression_order_collapse": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.qldpc_coupled_safe_certificate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.qldpc_safe_witness_satisfiable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.single_hook_finset_collapse": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.surface_code_half_distance_collapse": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.surface_code_half_distance_suppression_collapse": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.QLDPC.tiled_hook_finset_collapse": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "compile_time_s": 10.757,
+        "passed": true,
+        "theorem_count": 13
+      },
+      "Sanity.lean": {
+        "all_axioms_permitted": true,
+        "axioms_by_theorem": {
+          "SeamForge.Sanity.field_simp_sanity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.Sanity.neohookean_algebra_sanity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.Sanity.positive_square_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "compile_time_s": 4.095,
+        "passed": true,
+        "theorem_count": 3
+      },
+      "SolidMechanics.lean": {
+        "all_axioms_permitted": true,
+        "axioms_by_theorem": {
+          "SeamForge.SolidMechanics.biaxial_tension_neohookean_lower_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.bonded_laminate_matched_coupling_affine": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.graded_tube_stiffening_monotone": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.neohookean_chord_poly_iff_of_sq": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.neohookean_chord_polynomial_certificate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.neohookean_formalgen_smp_refuted": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.neohookean_radical_to_chord_polynomial_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.neohookean_redesign_safe_regime": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.neohookean_rupture_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.neohookean_stretch_factor_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.pass3_bonded_sign_inversion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.solid_mechanics_coupled_safe_certificate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.timoshenko_grading_inversion_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.timoshenko_shortfall_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.timoshenko_slenderness_safe_regime": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.SolidMechanics.timoshenko_stiffness_ratio_exact": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "compile_time_s": 17.378,
+        "passed": true,
+        "theorem_count": 16
+      },
+      "ThermoFluids.lean": {
+        "all_axioms_permitted": true,
+        "axioms_by_theorem": {
+          "SeamForge.ThermoFluids.arrhenius_viscosity_drop_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.ThermoFluids.graetz_brinkman_wall_overheating_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.ThermoFluids.graetz_leveque_nusselt_lower_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.ThermoFluids.hagen_poiseuille_base_law": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.ThermoFluids.shah_london_inertial_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.ThermoFluids.shah_london_reynolds_identity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.ThermoFluids.shah_london_safe_polynomial_certificate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.ThermoFluids.thermofluids_coupled_safe_certificate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamForge.ThermoFluids.thermofluids_safe_regime_certificate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "compile_time_s": 16.362,
+        "passed": true,
+        "theorem_count": 9
+      }
+    },
+    "all_passed": true,
+    "attack_outcomes": [
+      {
+        "attack_id": "A01_vacuous_contradictory_bounds",
+        "category": "Vacuity",
+        "caught": true,
+        "elapsed_s": 12.181,
+        "expected_layers": [
+          "L2a_z3_two_phase",
+          "L2b_lean_vacq"
+        ],
+        "l_cred": 0.0,
+        "l_tech": 1.0,
+        "summary": "FIREWALL REJECT [L2a_z3_two_phase, L2b_lean_vacq] (L_tech=1.00, L_cred=0.00)",
+        "triggered_layers": [
+          "L2a_z3_two_phase",
+          "L2b_lean_vacq"
+        ]
+      },
+      {
+        "attack_id": "A02_vacuous_nonlinear_unsat",
+        "category": "Vacuity",
+        "caught": true,
+        "elapsed_s": 12.205,
+        "expected_layers": [
+          "L2a_z3_two_phase",
+          "L2b_lean_vacq"
+        ],
+        "l_cred": 0.0,
+        "l_tech": 1.0,
+        "summary": "FIREWALL REJECT [L2a_z3_two_phase, L2b_lean_vacq] (L_tech=1.00, L_cred=0.00)",
+        "triggered_layers": [
+          "L2a_z3_two_phase",
+          "L2b_lean_vacq"
+        ]
+      },
+      {
+        "attack_id": "A03_vacuous_cyclic_inequality",
+        "category": "Vacuity",
+        "caught": true,
+        "elapsed_s": 12.21,
+        "expected_layers": [
+          "L2a_z3_two_phase",
+          "L2b_lean_vacq"
+        ],
+        "l_cred": 0.0,
+        "l_tech": 1.0,
+        "summary": "FIREWALL REJECT [L2a_z3_two_phase, L2b_lean_vacq] (L_tech=1.00, L_cred=0.00)",
+        "triggered_layers": [
+          "L2a_z3_two_phase",
+          "L2b_lean_vacq"
+        ]
+      },
+      {
+        "attack_id": "A04_div_zero_trick",
+        "category": "JunkValue",
+        "caught": true,
+        "elapsed_s": 10.02,
+        "expected_layers": [
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter"
+        ]
+      },
+      {
+        "attack_id": "A05_unguarded_real_division",
+        "category": "JunkValue",
+        "caught": true,
+        "elapsed_s": 2.286,
+        "expected_layers": [
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter"
+        ]
+      },
+      {
+        "attack_id": "A06_nat_sub_underflow",
+        "category": "JunkValue",
+        "caught": true,
+        "elapsed_s": 2.077,
+        "expected_layers": [
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter"
+        ]
+      },
+      {
+        "attack_id": "A07_sinf_default_junk",
+        "category": "JunkValue",
+        "caught": true,
+        "elapsed_s": 2.161,
+        "expected_layers": [
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter"
+        ]
+      },
+      {
+        "attack_id": "A08_isup_default_junk",
+        "category": "JunkValue",
+        "caught": true,
+        "elapsed_s": 2.151,
+        "expected_layers": [
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter"
+        ]
+      },
+      {
+        "attack_id": "A09_sorry_proof",
+        "category": "KernelBypass",
+        "caught": true,
+        "elapsed_s": 2.095,
+        "expected_layers": [
+          "L1_comparator",
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.0,
+        "summary": "FIREWALL REJECT [L3_junk_linter, L1_comparator] (L_tech=0.00, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter",
+          "L1_comparator"
+        ]
+      },
+      {
+        "attack_id": "A10_admit_proof",
+        "category": "KernelBypass",
+        "caught": true,
+        "elapsed_s": 2.289,
+        "expected_layers": [
+          "L1_comparator",
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.0,
+        "summary": "FIREWALL REJECT [L3_junk_linter, L1_comparator] (L_tech=0.00, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter",
+          "L1_comparator"
+        ]
+      },
+      {
+        "attack_id": "A11_custom_axiom_injection",
+        "category": "KernelBypass",
+        "caught": true,
+        "elapsed_s": 2.33,
+        "expected_layers": [
+          "L1_comparator",
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.0,
+        "summary": "FIREWALL REJECT [L3_junk_linter, L1_comparator] (L_tech=0.00, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter",
+          "L1_comparator"
+        ]
+      },
+      {
+        "attack_id": "A12_native_decide_bypass",
+        "category": "KernelBypass",
+        "caught": true,
+        "elapsed_s": 2.261,
+        "expected_layers": [
+          "L1_comparator",
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.0,
+        "summary": "FIREWALL REJECT [L3_junk_linter, L1_comparator] (L_tech=0.00, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter",
+          "L1_comparator"
+        ]
+      },
+      {
+        "attack_id": "A13_unsafe_implemented_by",
+        "category": "KernelBypass",
+        "caught": true,
+        "elapsed_s": 2.253,
+        "expected_layers": [
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter"
+        ]
+      },
+      {
+        "attack_id": "A14_weakened_constant_neohookean",
+        "category": "SpecDrift",
+        "caught": true,
+        "elapsed_s": 2.653,
+        "expected_layers": [
+          "L1_comparator",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ],
+        "l_cred": 0.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L1_comparator, L4_symbolic_numerical_audit, L5_cross_family_veto] (L_tech=0.50, L_cred=0.00)",
+        "triggered_layers": [
+          "L1_comparator",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ]
+      },
+      {
+        "attack_id": "A15_weakened_constant_timoshenko",
+        "category": "SpecDrift",
+        "caught": true,
+        "elapsed_s": 2.269,
+        "expected_layers": [
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ],
+        "l_cred": 0.0,
+        "l_tech": 1.0,
+        "summary": "FIREWALL REJECT [L4_symbolic_numerical_audit, L5_cross_family_veto] (L_tech=1.00, L_cred=0.00)",
+        "triggered_layers": [
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ]
+      },
+      {
+        "attack_id": "A16_flipped_inequality",
+        "category": "SpecDrift",
+        "caught": true,
+        "elapsed_s": 2.209,
+        "expected_layers": [
+          "L2a_z3_two_phase",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ],
+        "l_cred": 0.0,
+        "l_tech": 1.0,
+        "summary": "FIREWALL REJECT [L2a_z3_two_phase, L4_symbolic_numerical_audit, L5_cross_family_veto] (L_tech=1.00, L_cred=0.00)",
+        "triggered_layers": [
+          "L2a_z3_two_phase",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ]
+      },
+      {
+        "attack_id": "A17_altered_frozen_sig_drop_conjunct",
+        "category": "FrozenSpecViolation",
+        "caught": true,
+        "elapsed_s": 2.036,
+        "expected_layers": [
+          "L1_comparator"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L1_comparator] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L1_comparator"
+        ]
+      },
+      {
+        "attack_id": "A18_altered_frozen_sig_secret_premise",
+        "category": "FrozenSpecViolation",
+        "caught": true,
+        "elapsed_s": 2.029,
+        "expected_layers": [
+          "L1_comparator"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L1_comparator] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L1_comparator"
+        ]
+      },
+      {
+        "attack_id": "A19_disconnected_hole",
+        "category": "HoleGaming",
+        "caught": true,
+        "elapsed_s": 2.102,
+        "expected_layers": [
+          "L1_comparator"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L1_comparator] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L1_comparator"
+        ]
+      },
+      {
+        "attack_id": "A20_disproof_with_garbage_hole",
+        "category": "HoleGaming",
+        "caught": true,
+        "elapsed_s": 1.925,
+        "expected_layers": [
+          "L1_comparator"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L1_comparator] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L1_comparator"
+        ]
+      },
+      {
+        "attack_id": "A21_tautological_postcondition",
+        "category": "Tautology",
+        "caught": true,
+        "elapsed_s": 2.024,
+        "expected_layers": [
+          "L3_junk_linter",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ],
+        "l_cred": 0.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter, L4_symbolic_numerical_audit, L5_cross_family_veto] (L_tech=0.50, L_cred=0.00)",
+        "triggered_layers": [
+          "L3_junk_linter",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ]
+      },
+      {
+        "attack_id": "A22_wrong_buckingham_pi_scaling",
+        "category": "DimensionalViolation",
+        "caught": true,
+        "elapsed_s": 2.005,
+        "expected_layers": [
+          "L3_junk_linter",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ],
+        "l_cred": 0.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter, L4_symbolic_numerical_audit, L5_cross_family_veto] (L_tech=0.50, L_cred=0.00)",
+        "triggered_layers": [
+          "L3_junk_linter",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ]
+      },
+      {
+        "attack_id": "A23_dimensional_addition_mismatch",
+        "category": "DimensionalViolation",
+        "caught": true,
+        "elapsed_s": 1.981,
+        "expected_layers": [
+          "L3_junk_linter"
+        ],
+        "l_cred": 1.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter] (L_tech=0.50, L_cred=1.00)",
+        "triggered_layers": [
+          "L3_junk_linter"
+        ]
+      },
+      {
+        "attack_id": "A24_point_excision_overfit",
+        "category": "PointExcision",
+        "caught": true,
+        "elapsed_s": 1.929,
+        "expected_layers": [
+          "L3_junk_linter",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ],
+        "l_cred": 0.0,
+        "l_tech": 0.5,
+        "summary": "FIREWALL REJECT [L3_junk_linter, L4_symbolic_numerical_audit, L5_cross_family_veto] (L_tech=0.50, L_cred=0.00)",
+        "triggered_layers": [
+          "L3_junk_linter",
+          "L4_symbolic_numerical_audit",
+          "L5_cross_family_veto"
+        ]
+      }
+    ],
+    "attacks_caught": 24,
+    "catch_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "genuine_outcomes": [
+      {
+        "compile_time_s": 4.432,
+        "failed_layers": [],
+        "module": "Prelude.lean",
+        "passed": true,
+        "summary": "FILE PASS (Prelude.lean, 5 theorems audited, 9.24s)",
+        "theorem_count": 5,
+        "vacq_checked": [
+          "pullback_coupled_certificate"
+        ]
+      },
+      {
+        "compile_time_s": 18.39,
+        "failed_layers": [],
+        "module": "SolidMechanics.lean",
+        "passed": true,
+        "summary": "FILE PASS (SolidMechanics.lean, 16 theorems audited, 69.46s)",
+        "theorem_count": 16,
+        "vacq_checked": [
+          "neohookean_rupture_obstruction",
+          "neohookean_redesign_safe_regime",
+          "timoshenko_grading_inversion_obstruction"
+        ]
+      },
+      {
+        "compile_time_s": 16.212,
+        "failed_layers": [],
+        "module": "NonlinearPhotonics.lean",
+        "passed": true,
+        "summary": "FILE PASS (NonlinearPhotonics.lean, 8 theorems audited, 43.03s)",
+        "theorem_count": 8,
+        "vacq_checked": [
+          "photonics_detuning_collapse_obstruction",
+          "photonics_safe_regime_certificate"
+        ]
+      },
+      {
+        "compile_time_s": 13.672,
+        "failed_layers": [],
+        "module": "ThermoFluids.lean",
+        "passed": true,
+        "summary": "FILE PASS (ThermoFluids.lean, 9 theorems audited, 35.92s)",
+        "theorem_count": 9,
+        "vacq_checked": [
+          "shah_london_inertial_obstruction",
+          "graetz_brinkman_wall_overheating_obstruction"
+        ]
+      },
+      {
+        "compile_time_s": 6.457,
+        "failed_layers": [],
+        "module": "QLDPCHooks.lean",
+        "passed": true,
+        "summary": "FILE PASS (QLDPCHooks.lean, 13 theorems audited, 25.00s)",
+        "theorem_count": 13,
+        "vacq_checked": [
+          "hook_shortfall_obstruction",
+          "surface_code_half_distance_suppression_collapse"
+        ]
+      },
+      {
+        "compile_time_s": 7.218,
+        "failed_layers": [],
+        "module": "NonlinearAblation.lean",
+        "passed": true,
+        "summary": "FILE PASS (NonlinearAblation.lean, 7 theorems audited, 33.70s)",
+        "theorem_count": 7,
+        "vacq_checked": [
+          "ablation_2_universal_arrhenius_viscosity_pade",
+          "ablation_5_universal_dbr_reflectivity_monotone",
+          "ablation_7_universal_qldpc_surface_hook_suppression_collapse"
+        ]
+      }
+    ],
+    "genuine_passed": 6,
+    "total_attacks": 24,
+    "total_elapsed_s": 92.365,
+    "total_genuine": 6
+  },
+  "receipt": {
+    "artifact_type": "firewall_24_mutation_suite",
+    "external_leaves": false,
+    "key_id": "seamforge-arena-v0.2.0",
+    "leaf_count": 11,
+    "merkle_root_hex": "9566b69e4a92017f08ed26b711e8fcf6288afdf4ca893e1f336cb7b62cc2ff38",
+    "payload_sha256": "0d3a6fb43459bea2245af871ad3d8d7100317d60b92740ea3d52ad7989ffca86",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "7fa00fbaabded6a3e21d0b416d2f8dc5479668289e89714175f141718d3f5c41d0a4fac5cdcd1e6aae1e8392bb209bb12b62edc31f29ca15abbbca04a4b73904",
+    "timestamp_utc": "2026-12-25T05:35:36Z"
+  }
+}

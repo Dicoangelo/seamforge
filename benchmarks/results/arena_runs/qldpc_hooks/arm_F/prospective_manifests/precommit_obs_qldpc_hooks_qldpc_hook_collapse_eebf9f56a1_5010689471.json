@@ -1,0 +1,247 @@
+{
+  "payload": {
+    "bounds": {
+      "tau_hook": {
+        "denominator": 50,
+        "description": "Dimensionless CSS/qLDPC Hook-Compression ceiling Pi_hook = r*(k_hook-1)/d_code",
+        "name": "tau_hook",
+        "numerator": 1,
+        "value": 0.02
+      }
+    },
+    "domain": "qldpc_hooks",
+    "lean_sha256": "eebf9f56a14b41942767fb5fea996cc04af990332b8c23a858f3f72340190177",
+    "obstruction_id": "obs_qldpc_hooks_qldpc_hook_collapse_eebf9f56a1",
+    "points": [
+      {
+        "actual_severity": 0.0,
+        "domain": "qldpc_hooks",
+        "params": {
+          "code_name": "bb_72",
+          "d_code": 6,
+          "family": "bivariate_bicycle",
+          "p_noise": 0.001,
+          "schedule": [
+            [
+              2,
+              6,
+              4
+            ],
+            [
+              3,
+              5,
+              7
+            ],
+            [
+              5,
+              3,
+              1
+            ],
+            [
+              6,
+              2,
+              4
+            ]
+          ],
+          "schedule_name": "TWO_GROSS_KILLER",
+          "w_c": 6
+        },
+        "pi_groups": {
+          "Pi_hook": 0.0,
+          "algebraic_kernel_collapsed": 0.0,
+          "bb72_pair_flagged": 0.0,
+          "d_circ": 6.0,
+          "d_code": 6.0,
+          "d_retention": 1.0,
+          "eps_tol": 0.0,
+          "k_hook": 1.0,
+          "r_hooks": 0.0,
+          "t_circ": 2.0,
+          "t_ideal": 2.0,
+          "t_retention": 1.0,
+          "w_c": 6.0
+        },
+        "point_id": "prosp_qldpc_hook_collapse_inside_safe_0",
+        "predicted_safe": true,
+        "side": "inside_safe",
+        "target_severity": 0.0,
+        "targets": {
+          "d_target": 6.0,
+          "eps_tol": 0.0
+        }
+      },
+      {
+        "actual_severity": 0.0,
+        "domain": "qldpc_hooks",
+        "params": {
+          "code_name": "surface_d5",
+          "d_code": 5,
+          "family": "rotated_surface",
+          "p_noise": 0.001,
+          "schedule_name": "PROSP_CERT_REV",
+          "w_c": 4,
+          "x_order": [
+            "SE",
+            "NE",
+            "SW",
+            "NW"
+          ],
+          "z_order": [
+            "SE",
+            "SW",
+            "NE",
+            "NW"
+          ]
+        },
+        "pi_groups": {
+          "Pi_hook": 0.0,
+          "algebraic_kernel_collapsed": 0.0,
+          "bb72_pair_flagged": 0.0,
+          "d_circ": 5.0,
+          "d_code": 5.0,
+          "d_retention": 1.0,
+          "eps_tol": 0.0,
+          "k_hook": 1.0,
+          "k_hook_X": 1.0,
+          "k_hook_Z": 1.0,
+          "r_hooks": 0.0,
+          "t_circ": 2.0,
+          "t_ideal": 2.0,
+          "t_retention": 1.0,
+          "w_c": 4.0
+        },
+        "point_id": "prosp_qldpc_hook_collapse_inside_safe_1",
+        "predicted_safe": true,
+        "side": "inside_safe",
+        "target_severity": 0.0,
+        "targets": {
+          "d_target": 5.0,
+          "eps_tol": 0.0
+        }
+      },
+      {
+        "actual_severity": 0.0,
+        "domain": "qldpc_hooks",
+        "params": {
+          "code_name": "bb_72",
+          "d_code": 6,
+          "family": "bivariate_bicycle",
+          "p_noise": 0.001,
+          "schedule": [
+            [
+              2,
+              4,
+              6
+            ],
+            [
+              3,
+              7,
+              5
+            ],
+            [
+              5,
+              1,
+              3
+            ],
+            [
+              6,
+              4,
+              2
+            ]
+          ],
+          "schedule_name": "BB108_ESCAPE",
+          "w_c": 6
+        },
+        "pi_groups": {
+          "Pi_hook": 0.0,
+          "algebraic_kernel_collapsed": 0.0,
+          "bb72_pair_flagged": 0.0,
+          "d_circ": 6.0,
+          "d_code": 6.0,
+          "d_retention": 1.0,
+          "eps_tol": 0.0,
+          "k_hook": 1.0,
+          "r_hooks": 0.0,
+          "t_circ": 2.0,
+          "t_ideal": 2.0,
+          "t_retention": 1.0,
+          "w_c": 6.0
+        },
+        "point_id": "prosp_qldpc_hook_collapse_outside_fail_0",
+        "predicted_safe": true,
+        "side": "outside_fail",
+        "target_severity": 2.0,
+        "targets": {
+          "d_target": 6.0,
+          "eps_tol": 0.0
+        }
+      },
+      {
+        "actual_severity": 20.0,
+        "domain": "qldpc_hooks",
+        "params": {
+          "code_name": "surface_d5",
+          "d_code": 5,
+          "family": "rotated_surface",
+          "p_noise": 0.001,
+          "schedule_name": "BAD_Z_COLLAPSE",
+          "w_c": 4,
+          "x_order": [
+            "NW",
+            "SW",
+            "NE",
+            "SE"
+          ],
+          "z_order": [
+            "NW",
+            "SW",
+            "NE",
+            "SE"
+          ]
+        },
+        "pi_groups": {
+          "Pi_hook": 0.4,
+          "algebraic_kernel_collapsed": 1.0,
+          "bb72_pair_flagged": 1.0,
+          "d_circ": 3.0,
+          "d_code": 5.0,
+          "d_retention": 0.6,
+          "eps_tol": 0.0,
+          "k_hook": 2.0,
+          "k_hook_X": 1.0,
+          "k_hook_Z": 2.0,
+          "r_hooks": 2.0,
+          "t_circ": 1.0,
+          "t_ideal": 2.0,
+          "t_retention": 0.5,
+          "w_c": 4.0
+        },
+        "point_id": "prosp_qldpc_hook_collapse_outside_fail_1",
+        "predicted_safe": false,
+        "side": "outside_fail",
+        "target_severity": 2.0,
+        "targets": {
+          "d_target": 5.0,
+          "eps_tol": 0.0
+        }
+      }
+    ],
+    "precommit_timestamp_utc": "2026-12-25T06:09:09Z",
+    "schema": "seamforge.prospective_precommit.v1",
+    "sub_regime": "qldpc_hook_collapse"
+  },
+  "receipt": {
+    "artifact_type": "prospective_precommit",
+    "external_leaves": true,
+    "key_id": "seamforge-arena-v0.2.0",
+    "leaf_count": 4,
+    "merkle_root_hex": "5195974c2a5767160a9cdce1b7cd1ee8eb0c5a76784dd3e67e7c4efcff33c0f3",
+    "payload_sha256": "501068947168df0d1898734f2229f652c76a9940c7aad90e6b927541408a95f0",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "9d0a7290c51264d0479eb02747304fbb9b7d43ef2c9faee0b9403b18906606064d26361791722a96b92145dd107144bed9ce36a527e65a53ad09eb76d9854109",
+    "timestamp_utc": "2026-12-25T06:09:09Z"
+  }
+}

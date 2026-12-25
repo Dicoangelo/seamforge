@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use SeamForge or its Lean 4 formal library, automated dimensional-nullspace discoverer, qLDPC showdown, or anti-gaming firewall in your research, please cite it using this metadata."
+title: "SeamForge: A Formal-to-Physical Counterexample-Guided Scientific Compiler"
+version: "0.3.0"
+date-released: "2026-12-25"
+license: Apache-2.0
+type: software
+authors:
+  - family-names: "Angelo"
+    given-names: "Dico"
+    orcid: "https://orcid.org/0009-0001-6291-7311"
+    affiliation: "Independent Researcher, Metaventions AI"
+keywords:
+  - "formal verification"
+  - "Lean 4"
+  - "Z3"
+  - "continuum mechanics"
+  - "finite element method"
+  - "quantum LDPC codes"
+  - "Stim"
+  - "counterexample-guided synthesis"
+  - "Buckingham Pi theorem"
+  - "dimensional analysis"
+  - "scientific computing"
+  - "autoformalization faithfulness"
+preferred-citation:
+  type: article
+  title: "SeamForge: Closing the Formal-to-Physical Seam via Automated Dimensional-Nullspace Obstruction Synthesis, Symmetry-Breaking Retraction, and Anti-Gaming Verification"
+  authors:
+    - family-names: "Angelo"
+      given-names: "Dico"
+      orcid: "https://orcid.org/0009-0001-6291-7311"
+      affiliation: "Independent Researcher, Metaventions AI"
+  year: 2026
+  month: 12
+  notes: "Preprint manuscript included at paper/seamforge_paper.tex and compiled at paper/seamforge_v03_paper.pdf"

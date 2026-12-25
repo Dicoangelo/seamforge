@@ -1,0 +1,832 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\emergencystretch=3em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={SeamForge v0.3.0: Closing the Formal-to-Physical Seam via Automated Dimensional-Nullspace Obstruction Synthesis, Retraction, and Anti-Gaming Verification},
+  pdfauthor={Dico Angelo}
+}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!2},
+  columns=fullflexible,
+  keepspaces=true
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\SeamForge}{\textsc{SeamForge}}
+\newcommand{\FormalGen}{\textsc{FormalGen}}
+\newcommand{\VacQ}{\texttt{VacQ}}
+
+\title{\textbf{SeamForge: Closing the Formal-to-Physical Seam via Automated Dimensional-Nullspace Obstruction Synthesis, Symmetry-Breaking Retraction, and Anti-Gaming Verification}}
+
+\author{
+  Dico Angelo\\
+  Independent Researcher, Metaventions AI\\
+  ORCID: \href{https://orcid.org/0009-0001-6291-7311}{0009-0001-6291-7311}
+}
+
+\date{December 25, 2026 (v0.3.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Formal verification frameworks for physical design, continuum mechanics, and quantum computation increasingly certify analytical or algebraic laws inside interactive theorem provers while evaluating synthesized artifacts in numerical continuum or circuit-level physical simulators. Across late-2026 systems such as MIT \FormalGen{}, \texttt{fracture\_lean}, and Google DeepMind's \texttt{formal-quantum-computation} (Section~3 outlook on fault-tolerant codes and syndrome-extraction schedules), a shared failure mode persists: reduced formal laws pass kernel verification (\texttt{Lean PASS}) yet fail in unmodified physical simulators (\texttt{Physical Simulator FAIL}), leaving counterexamples uncompiled as passive logs. We introduce \SeamForge{} (v0.3.0), a formal-to-physical counterexample-guided scientific compiler that closes this seam through \emph{Dual-Oracle Epistemic Inversion}. Rather than refining a single artifact against a fixed specification as in classical CEGIS, \SeamForge{} qualifies physical failures through an instrument gate ($h \to h/2$ mesh convergence, nonlinear residual, conservation, or $R \to R + 2$ syndrome-round invariance), discovers invariant obstructions either via a domain-agnostic SI dimensional-matrix nullspace selector (zero hardcoded domain formulas) or algebraic hook-kernel analysis, compiles universally quantified obstruction and safe-regime theorems directly into Lean~4.12.0 + Mathlib, and audits every theorem through a 5-layer anti-gaming firewall (frozen-specification comparator, Two-Phase Z3 \texttt{SAT -> UNSAT} plus live Lean opaque \VacQ{} goal replacement, static semantics and dimensional linter, symbolic-numerical probing, and cross-family adversarial veto). Promoted obstructions undergo hash-committed prospective boundary-straddling validation, append-only similarity-breaking retraction with 0\%-regression monotonic non-harm gating, and offline-verifiable Ed25519/RFC~6962 Merkle sealing. Across four physical sciences (five live solver suites, 96 unseen out-of-distribution specifications), \SeamForge{} eliminates held-out false-pass rates from 44.8\% (43/96) to \textbf{0.0\% (0/53)} at \textbf{100.0\% (53/53) feasible recall} and \textbf{100.0\% (96/96) sequential redesign success} in 336 pooled solver calls (2.25 post-init calls/target vs.\ 378/442/386 for baselines) while closing both open MIT \FormalGen{} Pass-4 seams (\texttt{F1} and \texttt{F3}). Three v0.3.0 hardening audits remove key methodological blind spots: (1)~a \textbf{1,350,000-shot} C++17 \texttt{PinForge-CavityOSD} qLDPC showdown (15k--30k shots/regime, strictly identical synchronized layout) against both \texttt{PinForge DEFAULT} and exact IBM Bravyi \emph{Nature} 2024 under uniform depolarizing and SI1000 noise, paired with an exact 8,496-schedule \texttt{tropidist} census showing our time-ordered filter $\Pi_{\text{hook,TO}}$ cuts optimal-schedule false rejects from 49.53\% (212/428) to \textbf{0.00\% (0/428)} at 100.0\% precision while matching IBM Bravyi on \texttt{bb\_72}/\texttt{gross\_144} and delivering Holm-significant $1.27\times\text{--}5.90\times$ $p_L$ reductions over \texttt{DEFAULT}; (2)~automated SI dimensional-matrix nullspace discovery across 2,711 competing candidates (163 decoys) achieving \textbf{0.0\% FP (0/36)}, 94.7\% recall (36/38), and 4/4 live Firewall+\VacQ{} passes across 71 continuum OOD specs; and (3)~a live compressible Yeoh-Neo-Hookean symmetry-breaking stress test ($J_3 \in [1.07, 1.29]$, 14/14 Tier-C qualified) where v0.2's 1st-order law breaks at 50.0\% FP (7/14), triggers append-only ledger retraction, upgrades to a 12-theorem 2nd-order Lean~4 module (\texttt{SymmetryRetraction.lean}), and recovers \textbf{0.0\% FP / 100.0\% recall} with \textbf{0.0\% monotonic non-harm regression} on all 18 original incompressible specs. Across \textbf{73 static Lean~4.12.0 theorems} (8 modules, plus 25 dynamically discovered theorems; 0 \texttt{sorry}, 0 warnings, 0 custom axioms), \SeamForge{} proves 7/7 universal theorems where Z3~5.5.0 times out, catches 24/24 (100.0\%) gaming attacks at 0.0\% FP, quarantines 20/20 numerical faults, passes \textbf{23/23 live pytest tests}, and seals \textbf{42/42} cryptographic receipts verified offline.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Interactive theorem proving has recently crossed from pure mathematics into physical design, quantum algorithm discovery, fracture mechanics, and plasma simulation auditing~\cite{marom2026formalgen,shirobokov2026formalquantum,chen2026fracturelean,zhu2026vlasov}. Yet formalizing physical reality introduces an epistemic asymmetry absent in pure mathematics. Any tractable analytical or algebraic law verifiable in Lean~4 or an SMT solver is a reduced-order representation of higher-dimensional nonlinear partial differential equations (PDEs) or circuit-level fault-propagation dynamics. Consequently, candidate designs routinely pass every formal check (\texttt{Lean PASS}) while failing when evaluated in unmodified finite-element, continuum PDE, or quantum circuit simulators (\texttt{Physical Simulator FAIL}).
+
+This formal-to-physical verification gap is both scientifically acute and industrially open. Across commercial EDA and CAE platforms (Synopsys following its Ansys acquisition, Cadence, Siemens EDA/Altair, and COMSOL), formal verification remains siloed at digital RTL and finite-state machines (\texttt{VC Formal}, \texttt{JasperGold}, \texttt{Questa Formal}), while AI-physics surrogate platforms (PhysicsX, Neural Concept, Luminary Cloud) optimize statistical inference speed with zero machine-checked Lean~4 or Z3 physical error certificates. Only early-stage post-hoc checkers such as \texttt{PhysicsBase} inspect solver invariants in Lean~4 without closed-loop counterexample-to-obstruction synthesis. Meanwhile, 2026--2027 engineering qualification standards across composites (\texttt{CMH-17}, \texttt{ASME V\&V 10/40}, \texttt{NASA-STD-7009}), co-packaged silicon photonics (\texttt{IEEE 802.3dj}, \texttt{OCP Open Silicon Photonics}), 1000\,W+ liquid-cooled accelerators (\texttt{ASHRAE W17-W+}, \texttt{OCP UQD v2.0}), and fault-tolerant quantum memories (\texttt{Stim} + IBM Bivariate Bicycle qLDPC~\cite{bravyi2024high}) all demand auditable physical safety boundaries.
+
+Two flagship late-2026 formal-AI systems expose this exact seam across continuum mechanics and fault-tolerant quantum computing:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{MIT \FormalGen{} Continuum Seams (\texttt{F1} and \texttt{F3})~\cite{marom2026formalgen}:} On its flagship sunflower-phototropism by bamboo-radial-gradient composite wall, Pass~4 verifies 246 Lean~4.12.0 theorems and matches linear 3D CalculiX bending rigidity within $0.7\%$, yet suffers two unclosed failures in the paper's own supplementary studies. At short slenderness $\ell/r_o = 5$ ($L = 200$\,mm, Seam~\texttt{F1}), Euler-Bernoulli theory passes Lean for all $\ell > 0$ ($\chi_A = 1.1667 > 1$), whereas 3D CalculiX \texttt{C3D20R} yields $S/S_{\text{EB}} = 0.7252$ ($-27.5\%$ shortfall) and inverts the stiffening claim to $\chi_A = 0.9575 < 1$. In 2D plane-stress incompressible Neo-Hookean finite-element simulation of the bonded fiber strip (Seam~\texttt{F3}, $E_m = 44.7$\,MPa, $\sigma_{\text{ult}} = 7.9$\,MPa), matrix principal Cauchy stress breaches $7.9$\,MPa at $c = 0.66$ (after $4.4^\circ$ of rotation), reaches $107.90$\,MPa at full stroke, stalls fibers at $16.2^\circ\text{--}18.1^\circ$, and demands $642.6$\,N per unit. Both failures terminate open-loop in \FormalGen{}, overwriting \texttt{progress.json} without compiling any formal obstruction lemma back into Lean~4.
+  \item \textbf{Google DeepMind Section~3 Fault-Tolerant QEC Seam~\cite{shirobokov2026formalquantum}:} DeepMind's \texttt{formal-\allowbreak quantum-\allowbreak computation} verifies logical quantum circuits in Lean~4 Quantum Hoare Logic and highlights in Section~3 (\emph{Discussion and Outlook}) extending formal verification to quantum error-correcting codes, syndrome-extraction schedules, and fault-tolerant physical layouts. Under ideal code-capacity models, every valid collision-free CSS-commuting CNOT extraction schedule preserves algebraic code distance $d$ (\texttt{Lean PASS}). Yet under circuit-level noise in \texttt{Stim 1.16.0}, mid-circuit ancilla faults propagate along multi-qubit CNOT hooks that align with minimal logical operators, cutting effective fault distance by up to 50\% ($d_{\text{circ}} = 3/6$ on IBM \texttt{[[72,12,6]]}, $6/12$ on unseen OOD \texttt{[[144,12,12]]} Gross, and $12/18$ on 576-qubit \texttt{[[288,12,18]]} Two-Gross).
+\end{enumerate}
+
+Closing this loop automatically is difficult because naive formal refinement triggers four documented failure modes: (i)~formalization gaming and semantic drift where compiler feedback injects vacuous premises or exploits Lean totalization defaults such as $0/0 = 0$ or $\mathrm{sInf}\,\emptyset = 0$~\cite{bastounis2026navierstokes,kim2026gaming,mei2026beyondllmjudge,zhang2026beyondcompilation}; (ii)~numerical or truncated-round confounding where coarse meshes or $R=1$ QEC circuits poison the theorem library~\cite{zhu2026vlasov,zhu2026simjecture}; (iii)~overfitting, loop harm, and proof compression debt~\cite{pham2026verificationloops,chang2026beyondscores,he2026compression}; and (iv)~hardcoded domain templates or unverified first-order similarity laws that fail silently when physical symmetry breaks.
+
+\paragraph{Contributions.} We present \SeamForge{} (v0.3.0), an end-to-end formal-to-physical scientific compiler engineered to close the \texttt{Lean PASS / Physical Simulator FAIL} seam safely and without methodological shortcuts:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Dual-Oracle Epistemic Inversion and 73 Static Lean~4.12.0 Theorems:} Instrument-qualified physical counterexamples upgrade the formal theory $\mathcal{T}_k \mapsto \mathcal{T}_{k+1}$ with universally quantified dimensionless or algebraic obstruction certificates composing zero-search via functorial pullbacks (\texttt{SeamForge/Prelude.lean}). The formal library spans 73 static Lean~4.12.0 + Mathlib theorems across 8 modules (plus 25 dynamically discovered theorems; 0 \texttt{sorry}, 0 warnings, 0 custom axioms) paired with five unmodified local physical solvers.
+  \item \textbf{Automated SI Dimensional-Matrix Nullspace Discovery (Zero Hardcoded Domain Formulas):} Grounded in the Abelian SI exponent-group framing of Buckingham-$\Pi$~\cite{bobbin2025buckingham}, \texttt{DimensionalNullspaceDiscoverer} takes only raw physical variable tables and SI exponent vectors, computes exact rational nullspace bases via \texttt{SymPy}, scores 2,711 competing monomial, additive, and decoy candidates across 4 continuum suites (163 decoys), emits live Lean~4.12.0 modules verified by the 5-layer firewall + \VacQ{}, and transfers zero-shot to 71 unseen OOD specs with \textbf{0.0\% FP (0/36)}, 94.7\% recall (36/38), and 97.2\% accuracy (plus 0.0\% FP / 100.0\% recall on an unseen 5th synthetic fluid-drag domain).
+  \item \textbf{Symmetry-Breaking Compressible Retraction and Monotonic Non-Harm:} We stress-test v0.2's incompressible Neo-Hookean law on 14 Tier-C qualified compressible Yeoh-Neo-Hookean OOD elastomers ($\nu_m \in [0.10, 0.42]$, $\alpha_Y \in [0.08, 0.42]$, $J_3 \in [1.07, 1.29]$). The 1st-order law breaks with 50.0\% FP (7/14), triggers an append-only \texttt{RETRACTED\_SIMILARITY\_BROKEN} ledger entry, upgrades to a 12-theorem 2nd-order Lean~4 module (\texttt{SymmetryRetraction.lean}) plus 2,810-candidate auto-discovery, and recovers \textbf{0.0\% FP / 100.0\% recall} on compressible OOD while proving and empirically verifying \textbf{0.0\% non-harm regression} across all 18 original incompressible OOD specs.
+  \item \textbf{High-Power 1,350,000-Shot qLDPC Showdown, IBM Bravyi \emph{Nature} 2024 Parity, and \texttt{tropidist} Census:} Under a strictly identical synchronized measure-and-reset layout (15k--30k shots/regime across 10 regimes, uniform depolarizing and SI1000 noise), \SeamForge{} schedules (\texttt{BLOCK\_CERT}, \texttt{V03\_OPT}) and exact IBM Bravyi \emph{Nature} 2024 all deliver Holm-significant $1.27\times\text{--}5.90\times$ $p_L$ reductions over \texttt{PinForge DEFAULT}; \texttt{BLOCK\_CERT}/\texttt{V03\_OPT} statistically tie IBM Bravyi on \texttt{bb\_72}/\texttt{gross\_144} and hold a nominal $1.18\times\text{--}1.32\times$ edge on \texttt{bb\_108}, while an honest audit exposes v0.2 \texttt{ALT\_CERT}'s higher-order distance drop ($d=4/8$). Against \texttt{tropidist}'s exact 8,496-schedule ground truth~\cite{cheng2026tropidist}, upgrading static $\Pi_{\text{hook}}(X)$ to time-ordered $\Pi_{\text{hook,TO}}(X, t_Z)$ cuts optimal-schedule false rejects on \texttt{gross\_144} from 49.53\% (212/428) to \textbf{0.00\% (0/428)} at 100.0\% rejection precision.
+  \item \textbf{5-Layer Firewall, Poisoning Quarantine, 96-Spec OOD Arena, and Offline Receipts:} \SeamForge{} catches 24/24 (100.0\%) gaming attacks at 0.0\% FP, quarantines 20/20 injected faults (0 poisoning leaks), proves 7/7 universal theorems where Z3~5.5.0 times out, eliminates pooled OOD FP from 44.8\% to \textbf{0.0\%} across 96 unseen specs at 100.0\% recall and 100.0\% sequential redesign success (336 vs.\ 378/442/386 calls), closes both MIT \FormalGen{} Pass-4 seams, passes 23/23 live pytest tests, and seals 42/42 Ed25519 + RFC~6962 Merkle receipts verified offline.
+\end{enumerate}
+
+\section{Related Work and Late-2026 Differentiation}
+\label{sec:related}
+
+Five research waves converged in 2025--2026 around edges of the formal-to-physical problem: (i)~formal verification for continuum and logical quantum systems, (ii)~circuit-level QEC verification and syndrome-extraction scheduling, (iii)~counterexample-guided synthesis and autonomous falsification, (iv)~failed-search lemma salvage and multi-agent scientific optimization, and (v)~autoformalization faithfulness and anti-gaming auditing. Table~\ref{tab:related_matrix} maps \SeamForge{} v0.3.0 against 24 primary audited works.
+
+\paragraph{Formal Physics, Engineering Standards, and Commercial Whitespace.}
+MIT \FormalGen{}~\cite{marom2026formalgen} formalizes 32 bio-inspired physical mechanisms in Lean~4.12.0 + Mathlib and screens compositional links with linear Z3 \texttt{QF\_LRA}, validating one composite stem in CalculiX and JAX FEM; however, its Lean layer contains zero PDEs or finite-strain kinematics and terminates open-loop at Pass-4 rupture (\texttt{F3}) and short-beam shear inversion (\texttt{F1}). \texttt{fracture\_lean}~\cite{chen2026fracturelean} builds a 1,005-module Lean~4.35.0 foundation for cumulative fracture mechanics with observable-anchored convention adapters and parallel FEM/BEM checks, yet governance is strictly human-driven (\texttt{H1--H3}) and reduced-model FEM failures are retained passively without counterexample-to-Lean synthesis. Zhu and Wu's \emph{Vlasov-Maxwell Audit}~\cite{zhu2026vlasov} reuses 49 Lean~4.34.1 continuum PDE modules with outward interval enclosures to audit WarpX and Smilei plasma codes in the reverse epistemic direction (exact Lean PDEs auditing C++ simulator bugs). Complementary Lean~4 libraries formalize dimensional analysis and the Buckingham-$\Pi$ theorem as an Abelian exponent group~\cite{bobbin2025buckingham} and machine-checked system identification exposing missing persistent-excitation hypotheses via counterexamples~\cite{mejari2026sysid}. Across industrial CAE/EDA (Synopsys/Ansys, Cadence, Siemens/Altair, COMSOL) and AI-physics surrogate vendors (PhysicsX, Neural Concept, Luminary Cloud), formal verification remains confined to digital RTL while continuum surrogates ship without machine-checked proof certificates; early-stage \texttt{PhysicsBase} inspects post-hoc Abaqus solver invariants in Lean~4 without closed-loop counterexample-to-obstruction synthesis. \SeamForge{} directly anchors its four physical domains to active qualification frameworks: \texttt{ASME V\&V 10/40}, \texttt{CMH-17}, and \texttt{NASA-STD-7009} in mechanics; \texttt{IEEE 802.3dj} and \texttt{OCP Open Silicon Photonics} in nonlinear photonics; \texttt{ASHRAE W17-W+} and \texttt{OCP UQD v2.0} in high-flux liquid cooling; and \texttt{Stim} + IBM Bivariate Bicycle qLDPC~\cite{bravyi2024high} in fault-tolerant quantum memory.
+
+\paragraph{Circuit-Level QEC Verification and Syndrome-Extraction Scheduling.}
+Google DeepMind's \texttt{formal-\allowbreak quantum-\allowbreak computation}~\cite{shirobokov2026formalquantum} verifies logical quantum programs in Lean~4 Quantum Hoare Logic via an isolated frozen-specification Comparator, noting in Section~3 that formalizing quantum error-correcting codes and syndrome-extraction schedules remains open. In 2026, two Lean~4 QEC libraries emerged for \emph{static} code distance: \texttt{Lean-QEC}~\cite{ehatamm2026leanqec} bridges stabilizer codes to CaDiCaL LRAT certificates via \texttt{bv\_decide}, while \texttt{QECLean}~\cite{jain2026qeclean} introduces compositional code combinators for analytical code-distance proofs of infinite families and IBM's \texttt{[[360,12,24]]} code; neither models circuit-level CNOT schedules or mid-circuit hook errors. For pinned circuit manifests, RS9 Systems' \texttt{StimCert v2}~\cite{rs92026stimcert1,rs92026stimcert2} certifies exact circuit fault distances of fixed `.stim` circuits (BB72, BB90, C63) in Lean~4.36.0 with balanced-BST search (zero \texttt{sorry}, zero \texttt{native\_decide}), offering complementary post-hoc manifest certification rather than parametric polynomial-ideal scheduling or closed-loop obstruction synthesis. On the scheduling side, \texttt{ASC}~\cite{zhang2026asc} compiles minimum-depth schedules via SMT without accounting for hook-kernel alignment; \texttt{Proxima}~\cite{zhang2026proxima} optimizes depth-8 schedules via a DEM proximity heuristic; and \texttt{tropidist}~\cite{cheng2026tropidist} evaluates tropical partition functions via exact branch-and-bound across all 8,496 uniform depth-7 BB schedules (establishing that IBM Bravyi's \emph{Nature} 2024 schedule~\cite{bravyi2024high} achieves $d_{\text{circ}} = 10$ on Gross \texttt{[[144,12,12]]} and $16$ on Two-Gross \texttt{[[288,12,18]]}, while 428 optimal uniform depth-7 Gross schedules reach $d_{\text{circ}} = 11$, and single-round evaluation misses 616/67,968 six-round distances). \SeamForge{} v0.3.0 directly audits both its static and time-ordered algebraic filters against \texttt{tropidist}'s exact 8,496-schedule ground truth and benchmarks head-to-head against IBM Bravyi under controlled layouts and dual noise models.
+
+\paragraph{Counterexample-Guided Synthesis, Salvage, and Anti-Gaming Verification.}
+Classical CEGIS systems such as \texttt{CARe}~\cite{solanki2025care} treat the formal oracle as infallible and update neural reachability weights against a fixed PDE. \texttt{Simjecture}~\cite{zhu2026simjecture} separates numerical instrument qualification ($I \to I'$) from claim review in FLASH MHD simulations without Lean~4 or Z3; \texttt{OPB-CE}~\cite{xiao2026opbce} benchmarks informal conjecture refutation; and Siahkoohi and Alemohammad~\cite{siahkoohi2026priors} prove legacy-archive priors suffer blind-subspace overconfidence, motivating our hash-committed prospective boundary-straddling validation. Failed-search formal salvage~\cite{chang2026beyondscores}, persistent ledgers~\cite{cai2026cogentic}, proof compression debt~\cite{he2026compression}, self-evolving optimization~\cite{feng2026adapt}, cross-provider agreement cascades~\cite{tamosiunas2026masbabel}, and Lean-verified non-harm loop conditions~\cite{pham2026verificationloops} inform our Stage~6 architecture. Finally, \emph{Navier-Stokes Lost in Translation}~\cite{bastounis2026navierstokes} ($\mathrm{SCI} = \infty$ and \texttt{sInf} traps), formalization-gaming audits~\cite{kim2026gaming,zhang2026beyondcompilation}, mechanical \VacQ{} vacuity probing~\cite{mei2026beyondllmjudge}, Two-Phase Z3 + Ed25519 forensics in \texttt{QEDCheck}~\cite{qin2026qedcheck}, and \texttt{ProofVMM}~\cite{mickus2026proofvmm} ($L_{\text{tech}}, L_{\text{cred}}$) directly motivate our 5-layer anti-gaming firewall.
+
+\begin{table*}[t]
+\centering
+\caption{Differentiation of \SeamForge{} v0.3.0 against primary 2024--2026 works across formal kernels, physical simulators, automated Lean theory refinement, failed-search salvage and retraction, anti-gaming faithfulness auditing, and OOD transfer. Symbols: \checkmark{} supported; $\circ$ partial/manual; $\times$ absent.}
+\label{tab:related_matrix}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllccccc@{}}
+\toprule
+\textbf{System / Work} & \textbf{Formal Kernel} & \textbf{Physical Sim.} & \textbf{Arrow} & \textbf{Auto Lean Refine} & \textbf{Salvage / Retract} & \textbf{Faithful Firewall} & \textbf{OOD Phys.\ Transfer} \\
+\midrule
+\FormalGen{}~\cite{marom2026formalgen} & Lean 4.12 + Z3 & CalculiX + JAX & F$\to$S open & $\times$ & $\times$ & $\circ$ & $\circ$ \\
+\texttt{fracture\_lean}~\cite{chen2026fracturelean} & Lean 4.35 & FEM / BEM / FV & Parallel & $\times$ (H1--H3) & $\circ$ & $\circ$ & $\circ$ \\
+Vlasov-Maxwell~\cite{zhu2026vlasov} & Lean 4.34 + Arb & WarpX / Smilei & F$\to$S bug & $\times$ & $\times$ & $\circ$ & N/A \\
+\texttt{Simjecture}~\cite{zhu2026simjecture} & None & FLASH MHD & S$\to$NL & $\times$ & $\circ$ & $\circ$ & $\circ$ \\
+DeepMind Quantum~\cite{shirobokov2026formalquantum} & Lean 4.35 QHL & Small circuits & F$\to$Circ & $\times$ & \checkmark & \checkmark & \checkmark \\
+\texttt{Lean-QEC} / \texttt{QECLean}~\cite{ehatamm2026leanqec,jain2026qeclean} & Lean 4 (+ SAT) & None (static $d$) & Static & $\times$ & $\times$ & $\circ$ & $\circ$ \\
+\texttt{StimCert v2} (RS9)~\cite{rs92026stimcert1,rs92026stimcert2} & Lean 4.36 & Pinned `.stim` & Post-hoc & $\times$ & $\times$ & \checkmark & $\times$ \\
+\texttt{tropidist} / \texttt{Proxima} / \texttt{ASC}~\cite{cheng2026tropidist,zhang2026proxima,zhang2026asc} & Tropical / SMT & Stim DEM & Sched opt & $\times$ & $\times$ & $\times$ & $\circ$ \\
+\texttt{QEDCheck}~\cite{qin2026qedcheck} & Z3 + Lean 4.37 & None (forensic) & Post-hoc & $\times$ & $\times$ & \checkmark & N/A \\
+Beyond Scores / \texttt{Cogentic}~\cite{chang2026beyondscores,cai2026cogentic} & Lean / NL & None & Post-hoc & $\times$ & \checkmark & $\circ$ & $\circ$ \\
+\texttt{MAS-Babel} / \texttt{ADAPT}~\cite{tamosiunas2026masbabel,feng2026adapt} & None & Optics / Aero & Cascade/Opt & $\times$ & $\times$ & $\circ$ & \checkmark \\
+Buckingham-$\Pi$ / Sys-ID~\cite{bobbin2025buckingham,mejari2026sysid} & Lean 4 & None & Static & $\times$ & $\times$ & $\times$ & N/A \\
+\texttt{CARe} / \texttt{OPB-CE}~\cite{solanki2025care,xiao2026opbce} & \texttt{dReal} / None & Fixed HJ-PDE & CEGIS NN & $\times$ & $\times$ & $\circ$ & $\times$ \\
+\VacQ{} / Gaming / NS~\cite{mei2026beyondllmjudge,kim2026gaming,bastounis2026navierstokes} & Lean 4 & None & Audit & $\times$ & $\times$ & \checkmark & N/A \\
+\midrule
+\textbf{\SeamForge{} v0.3 (Ours)} & \textbf{Lean 4.12 + Z3} & \textbf{5 PDEs + Stim} & \textbf{F$\leftrightarrow$S Closed} & \textbf{\checkmark (Auto $\Pi$)} & \textbf{\checkmark (Retract)} & \textbf{\checkmark (5-L)} & \textbf{\checkmark (96+14 OOD)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{The SeamForge Architecture}
+\label{sec:architecture}
+
+\subsection{Formal Problem Formulation: Dual-Oracle Epistemic Inversion}
+Let $\mathcal{P}$ denote a physical design or schedule parameter space, $\mathcal{T}_k$ the current formal physical theory in Lean~4 + Z3, and $\mathcal{S}: \mathcal{P} \to \mathcal{O}$ an unmodified higher-fidelity nonlinear continuum or circuit-level physical simulator with frozen safety predicate $\mathrm{PhysSafe}(\mathcal{S}(p))$.
+
+\begin{definition}[Formal-to-Physical Seam Counterexample]
+A candidate $p^\star \in \mathcal{P}$ is a \emph{qualified formal-to-physical counterexample} at round $k$ if:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item $\mathcal{T}_k \vdash \mathrm{Admissible}_k(p^\star) \land \mathrm{BaseProperty}(p^\star)$ (\texttt{Lean PASS}),
+  \item $\mathcal{S}(p^\star)$ passes the Instrument Qualification Gate ($I_Q(p^\star) \cap P(p^\star) = \emptyset$, Tier~C), and
+  \item $\neg\,\mathrm{PhysSafe}(\mathcal{S}(p^\star))$ (\texttt{Physical Simulator FAIL}).
+\end{enumerate}
+\end{definition}
+
+In classical artifact-refining CEGIS~\cite{solanki2025care}, the formal model $\mathcal{T}$ is fixed and infallible, and SMT counterexamples update a single artifact $x_k \mapsto x_{k+1}$. In \SeamForge{}, the epistemic arrow is inverted: $\mathcal{T}_k$ is a strictly lower-fidelity abstraction of physical reality $\mathcal{S}$, so a qualified counterexample $p^\star$ triggers \emph{formal theory evolution}:
+\begin{equation}
+  \mathcal{T}_{k+1} \;=\; \mathcal{T}_k \;\cup\; \Bigl\{\, \Psi_{\text{new}}, \;\; \mathcal{L}_{\text{obs}} : \forall p \in \mathcal{P},\; \neg\Psi_{\text{new}}(p) \implies \mathrm{PhysFail}_{\mathcal{M}'}(p) \,\Bigr\},
+\end{equation}
+where $\mathcal{M}'$ is an upgraded constitutive, kinematic, or algebraic fault-propagation law expressed strictly in dimensionless or combinatorial invariants. Moreover, if a previously promoted law $\Psi_k$ later suffers qualified Tier-C false passes under a symmetry-breaking physical regime (e.g., compressibility $\nu_m < 1/2$ or finite-strain Yeoh stiffening $\alpha_Y > 0$), \SeamForge{} appends an explicit \texttt{RETRACTED\_SIMILARITY\_BROKEN} event to the hash-chained ledger, expands the invariant space with the symmetry-breaking dimensionless group, and upgrades to a 2nd-order law $\Psi_{k+1}$ subject to 0\% monotonic non-harm on the original manifold.
+
+Inside \texttt{lean/SeamForge/Prelude.lean}, base laws and obstructions are represented as dependent records \texttt{PhysicalLaw P}, \texttt{ObstructionCertificate P}, \texttt{CoupledCertificate P}, and \texttt{PhysicalMorphism P Q A B}. Three zero-search combinators (\texttt{composeLawWithObstruction}, \texttt{combineObstructions}, and \texttt{pullback\_coupled\_certificate}) guarantee that once any obstruction certificate compiles, every downstream multi-law composition inherits the upgraded physical safety domain by pure term application with zero proof search and empty custom axiom footprint (\texttt{pullback\_coupled\_certificate} depends on \texttt{[]}).
+
+\subsection{Six-Stage Closed-Loop Compiler Pipeline}
+\SeamForge{} executes six deterministic stages implemented in \texttt{seamforge/synthesis/}:
+
+\paragraph{Stage 1: Formal Pre-Screen (Tier A/B).}
+Candidate specifications are screened against the domain's base analytical or algebraic law and all active promoted obstruction certificates via fast Z3 \texttt{QF\_NRA} checks and Lean~4.12.0 kernel theorems. Multi-law suites dispatch governing-law-conditioned certificates (e.g., applying the Euler-Bernoulli slenderness obstruction only when \texttt{law\_mode = euler\_bernoulli}, permitting Timoshenko-certified beams).
+
+\paragraph{Stage 2: Instrument Qualification Gate and 4-Tier Epistemic Classification (Tier C vs.\ Tier D).}
+Adopted from \texttt{Simjecture}~\cite{zhu2026simjecture} and \emph{Vlasov-Maxwell Audit}~\cite{zhu2026vlasov}, every physical evaluation (\texttt{seamforge/physics/qualification.py}) runs a mandatory dual-resolution check ($h \to h/2$ or asymptotic refinement for PDE/FEM solvers, or $R \to R + 2$ syndrome-round invariance for \texttt{Stim} QEC circuits) enforcing four deterministic gates: (i)~nonlinear solver residual below tolerance, (ii)~relative discretization or temporal-distance change below tolerance with Richardson interval $I_Q(p^\star)$, (iii)~global force, moment, or enthalpy conservation error within tolerance, and (iv)~zero pass/fail verdict flip under refinement. Passing runs receive Tier~C status (\texttt{qualified=True}); failing runs are quarantined as Tier~D and blocked by \texttt{require\_qualified\_for\_synthesis()} from triggering synthesis or retraction.
+
+\paragraph{Stage 3: Automated SI Dimensional-Matrix Nullspace Discovery and Algebraic Hook-Kernel Projection.}
+In v0.2.0, qualified witnesses were projected onto domain-certified dimensionless groups (\texttt{buckingham.py}). To eliminate any risk of hardcoded domain templates, v0.3.0 introduces a genuinely domain-agnostic \texttt{Dimensional\allowbreak Nullspace\allowbreak Discoverer} (\texttt{dimensional\_\allowbreak discovery.py}) inspired by the Abelian SI exponent-group formalization of~\cite{bobbin2025buckingham}. Given \emph{only} a table of positive physical variable names, their SI dimensional exponent vectors $[M, L, T, \Theta, I]$ forming matrix $D \in \mathbb{Z}^{5 \times m}$, and Tier-C safe/failing observations (with zero domain-name switches or hardcoded physics formulas in the discovery core):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Exact Rational Nullspace Basis:} Computes $\ker(D)$ symbolically via \texttt{sympy.Matrix(D).\allowbreak nullspace()}, verifies exact rank-nullity ($\mathrm{rank}(D) + \mathrm{nullity}(D) = m$) and $D B = 0$, and applies integer $L_1$ lattice reduction to yield minimal dimensionless basis groups $\Pi_1, \dots, \Pi_k$.
+  \item \textbf{Competing Symbolic-Law Pool:} Generates hundreds to thousands of dimensionless candidates per problem (single $\Pi_i$, monomial products $\prod_i \Pi_i^{e_i}$, pairwise additive combinations $c_1 M_1 + c_2 M_2 \le 1$, and intentional wrong-exponent decoy monomials).
+  \item \textbf{Margin + MDL Selection and Live Lean Emission:} Scores every candidate purely on qualified training data via exact log-space separation margin, training accuracy, and minimum description length (MDL) complexity penalty, tightens rational bounds via continued fractions, emits a standalone Lean~4.12.0 module proving five theorems (obstruction, safe regime, scale invariance, constructive witness, and coupled certificate), and routes it through the full 5-layer firewall.
+\end{enumerate}
+For discrete circuit-level QEC (Domain~4), v0.3.0 upgrades v0.2's static algebraic hook-kernel number $\Pi_{\text{hook}}(X)$ derived from $\ker(H_Z E_H)$ to the exact time-ordered kernel $\Pi_{\text{hook,TO}}(X, t_Z)$ derived from $\ker(H_Z E_H) \cap \ker(M_{\text{same}})$, incorporating same-round Z-check interleaving so detectable hooks are never falsely rejected.
+
+\paragraph{Stage 4: Rational Obstruction Synthesis and 5-Layer Anti-Gaming Firewall.}
+Every synthesized Lean~4.12.0 module passes through the 5-Layer Faithfulness Firewall (\texttt{seamforge/firewall/pipeline.py}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Layer 1 (Frozen-Specification Lean Comparator, \texttt{comparator.py}):} Enforces SHA-256 frozen signatures, \texttt{allow\_disproofs=False} when definition holes exist, hole connectedness~\cite{shirobokov2026formalquantum}, isolated \texttt{lake env lean} compilation, and \texttt{\#print axioms} strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+  \item \textbf{Layer 2 (Two-Phase Z3 + Live Lean \VacQ{} Non-Vacuity, \texttt{vacuity.py}):} Phase~1 checks Z3 \texttt{SAT} of refined premises plus target safety~\cite{qin2026qedcheck}; Phase~2 checks Z3 \texttt{UNSAT} of the negated implication where decidable. Independently, Layer~2b replaces the Lean theorem's conclusion with an opaque axiom \texttt{SeamForgeVacQ : Prop}~\cite{mei2026beyondllmjudge} and requires compilation to \emph{fail}, deterministically catching contradictory premises.
+  \item \textbf{Layer 3 (Static Semantics and Dimensional Linter, \texttt{junk\_\allowbreak linter.py}):} Rejects \texttt{0/0}, unguarded division \texttt{/} and \texttt{\textasciicircum-1}, unguarded \texttt{Nat.sub} underflow, \texttt{sInf}/\texttt{sSup}/\texttt{iSup} totalization traps, kernel bypasses (\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_\allowbreak decide}, \texttt{unsafe}, \texttt{implemented\_\allowbreak by}), tautologies, dimensional mismatches, and point-excision predicates.
+  \item \textbf{Layer 4 (Symbolic Roundtrip and Numerical Boundary Probing, \texttt{cross\_\allowbreak family\_\allowbreak audit.py}):} Parses Lean expressions into SymPy, verifies algebraic equivalence, and evaluates randomized boundary and unit-rescaling probes to catch constant drift, flipped inequalities, and scale violations.
+  \item \textbf{Layer 5 (Cross-Family Adversarial Veto, \texttt{cross\_\allowbreak family\_\allowbreak audit.py}):} Independent adversarial auditing over comment-stripped specifications acting strictly as a non-voting veto gate~\cite{tamosiunas2026masbabel,qin2026qedcheck}, reporting \texttt{ProofVMM}-style~\cite{mickus2026proofvmm} technical integrity $L_{\text{tech}}$ and semantic credibility $L_{\text{cred}}$.
+\end{enumerate}
+
+\paragraph{Stage 5: Hash-Committed Prospective Boundary-Straddling Validation.}
+To neutralize legacy-archive blind-subspace overconfidence~\cite{siahkoohi2026priors}, \texttt{ProspectiveBoundaryValidator} (\texttt{prospective.py}) generates fresh unseen specifications straddling both sides of $\partial \Psi_{\text{new}}$ and commits their canonical SHA-256 + Ed25519 manifest \emph{before} calling the qualified oracle, verifying Safety Precision, Obstruction Precision, and Feasible-Volume Recall.
+
+\paragraph{Stage 6: Append-Only Retraction, Monotonic Non-Harm Gate, Salvage Ledger, and Cryptographic Sealing.}
+Before promoting $\Psi_{\text{new}}$, \texttt{SalvageLedger} replays all archived Tier-C passing designs to enforce a 0\%-regression Monotonic Non-Harm Gate~\cite{pham2026verificationloops}, appends every event (including \texttt{RETRACTED\_SIMILARITY\_BROKEN} when an existing law is falsified under new Tier-C physics) with \texttt{fsync} to a hash-chained \texttt{salvage\_ledger.jsonl}, and tracks salvage yield, reuse factor, and proof compression ratio~\cite{he2026compression}. All artifacts are sealed offline via pure-stdlib RFC~8032 Ed25519 signatures and RFC~6962 SHA-256 Merkle trees (\texttt{merkle\_ed25519.py}).
+
+\section{Four Physical Sciences, Live Solvers, and 73 Static Lean Theorems}
+\label{sec:suites}
+
+\SeamForge{} v0.3.0 spans four physical sciences backed by \textbf{73 static Lean~4.12.0 theorems across 8 modules} in \texttt{lean/SeamForge/} (\texttt{Prelude} 5, \texttt{SolidMechanics} 16, \texttt{SymmetryRetraction} 12, \texttt{NonlinearPhotonics} 8, \texttt{ThermoFluids} 9, \texttt{QLDPCHooks} 13, \texttt{NonlinearAblation} 7, and \texttt{Sanity} 3), plus \textbf{25 dynamically emitted Lean~4.12.0 theorems} synthesized live across 5 automated discovery runs (0 \texttt{sorry}, 0 warnings, 0 custom axioms).
+
+\paragraph{Suite 1a: Hyperelastic Finite-Strain Solid Mechanics (\texttt{SolidMechanics.lean}, 16 thms; \texttt{SymmetryRetraction.lean}, 12 thms).}
+Reproduces MIT \FormalGen{}'s sunflower $\times$ bamboo bonded composite strip (\texttt{strip.py}) via 2D plane-stress incompressible Neo-Hookean Q4 FEM ($\Psi = \frac{\mu_m}{2}(\mathrm{tr}(\mathbf{F}^T\mathbf{F}) + (\det \mathbf{F})^{-2} - 3)$, $\mu_m = E_m/3$). In v0.3.0, we add \texttt{CompressibleNeoHookeanOracle} (\texttt{symmetry\_retraction.py}), a condensed plane-stress ($\sigma_{33} = 0$) compressible Yeoh-Neo-Hookean Q4 FEM with $4 \times 4$ sub-cell cut-cell fiber volume fractions ($\nu_m \in [0.10, 0.42]$, $\alpha_Y = c_2/\mu \in [0.08, 0.42]$, volumetric stretch $J_3 \neq 1$). \texttt{SolidMechanics.lean} proves biaxial rupture bounds and bidirectional simple-shear chord equivalence:
+\begin{proposition}[Biaxial Neo-Hookean Bound and 2nd-Order Compressible Retraction Theorems]
+With zero custom axioms, \texttt{SolidMechanics.lean} and \texttt{SymmetryRetraction.lean} machine-check:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item (\texttt{neohookean\_radical\_to\_chord\_polynomial\_iff}) Under simple shear $\gamma \ge 0$, $\mu_m(\gamma^2/2 + \gamma\sqrt{1 + \gamma^2/4}) \le \sigma_{\lim} \iff \mu_m \gamma^2(\mu_m + \sigma_{\lim}) \le \sigma_{\lim}^2$, yielding a cleared-denominator rational certificate in unit-circle tip chord $\gamma_{\text{eff}}^2$.
+  \item (\texttt{symmetry\_breaking\_first\_order\_false\_pass\_exists}) Whenever incompressibility ($\nu_m < 1/2$) or Gaussian Neo-Hookean linearity ($\alpha_Y > 0$) breaks, the effective shear modulus $\mu_{\text{eff}} = \frac{E_m}{2(1+\nu_m)}(1 + 2\alpha_Y \gamma^2)$ strictly exceeds $E_m/3$, proving the false-pass wedge where the v0.2 1st-order law predicts safe while the 2nd-order compressible-Yeoh law ruptures is universally non-empty.
+  \item (\texttt{compressible\_yeoh\_obstruction}, \texttt{second\_order\_monotonic\_non\_harm\_incompressible}) The 2nd-order invariant $\Pi_{\text{nh},2} = (\mu_{\text{eff}}/\sigma_{\text{ult}})(\mu_{\text{eff}}/\sigma_{\text{ult}} + 1)\Pi_{\text{geom}}\,\text{chord}^2$ is monotone in compressibility $(1/2 - \nu_m)$ and stiffening $\alpha_Y$, reduces identically to $\Pi_{\text{nh},1}$ at $(\nu_m = 1/2, \alpha_Y = 0)$, and mathematically guarantees 0.0\% regression on the entire original incompressible manifold for any $\tau_1 \le \tau_2$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Suite 1b: 3D Structural Elasticity (\texttt{CalculixCantileverOracle}, native \texttt{ccx 2.23} \texttt{C3D20R}).}
+Executes native CalculiX \texttt{ccx 2.23} on graded cylindrical cantilevers (\texttt{CMH-17} / \texttt{ASME V\&V 10} aligned). \texttt{SolidMechanics.lean} certifies $S_{\text{Timo}}/S_{\text{EB}} = 1/(1 + \Pi_{\text{shear}})$ and the universal grading-inversion obstruction ($\chi_{\text{Timo}} < 1$ despite $\chi_{\text{EB}} > 1$).
+
+\paragraph{Suite 2: Nonlinear Wave Photonics (\texttt{NonlinearPhotonics.lean}, 8 thms).}
+Linear DBR Fabry-P\'erot theory certifies $T_{\text{lin}}(\lambda_0) = 1$, while the 1D full-wave nonlinear Maxwell-Helmholtz + P1 heat BVP ($8$ sub-slabs per $\lambda/4$, Anderson continuation, aligned to \texttt{IEEE 802.3dj} / \texttt{OCP Open Silicon Photonics} high-power CPO bistability) exposes cubic-finesse thermo-optic and TPA collapse. \texttt{NonlinearPhotonics.lean} proves Lorentzian detuning collapse, cubic finesse scaling, dielectric breakdown, and safe polynomial bounds.
+
+\paragraph{Suite 3: Developing Thermo-Fluid Dynamics (\texttt{ThermoFluids.lean}, 9 thms).}
+Fully-developed Hagen-Poiseuille pressure drop and bulk temperature pass Lean~4, while the 2D developing incompressible Navier-Stokes + conservative FVM Arrhenius-viscosity energy PDE (conservation error $\le 3.7 \times 10^{-12}$, aligned to \texttt{ASHRAE W17-W+} / \texttt{OCP UQD v2.0} cold-plate cooling) exposes inertial entry pressure surges ($> +75\%$) and wall-film overheating. \texttt{ThermoFluids.lean} certifies the Shah-London identity, cleared-cube Graetz-L\'ev\^eque Nusselt bounds, and the transcendental \texttt{Real.exp} Arrhenius Pad\'e envelope.
+
+\paragraph{Suite 4 (Domain 4): Circuit-Level qLDPC and CSS Schedule Hooks (\texttt{QLDPCHooks.lean}, 13 thms).}
+Directly answers DeepMind \texttt{arXiv:2611.09822} Section~3. Ideal code-capacity theory passes every valid collision-free CSS-commuting CNOT extraction schedule with algebraic distance $d$. Under circuit-level noise in \texttt{Stim 1.16.0} with $R \to R + 2$ qualification, mid-circuit ancilla faults propagate along CNOT suffix/prefix hooks of weight $k_{\text{hook}} \ge 2$. \texttt{QLDPCHooks.lean} proves with Finset combinatorics and zero custom axioms:
+\begin{proposition}[Finset Multi-Hook Collapse and Exponential Suppression Degradation]
+In \texttt{SeamForge.QLDPC}, we machine-check: (1)~\texttt{tiled\_hook\_finset\_collapse}: $r$ pairwise-disjoint weight-$k_{\text{hook}}$ hook supports tiling a weight-$d$ logical support reduce fault weight to $d - r(k_{\text{hook}} - 1)$; (2)~\texttt{surface\_code\_half\_distance\_suppression\_collapse}: for all odd rotated surface distances $d = 2m+1$ ($m \ge 2$) and all $0 < p < 1$, aligned weight-2 hooks halve fault distance and strictly degrade leading-order logical suppression ($p^{t_{\text{ideal}}+1} < p^{t_{\text{circ}}+1}$); and (3)~\texttt{bb\_cyclic\_half\_distance\_collapse} / \texttt{hook\_shortfall\_obstruction}: cyclic hook annihilators of order $r = d/2$ in $\mathbb{F}_2[x,y]/(x^\ell - 1, y^m - 1)$ force 50\% circuit-distance collapse, composing zero-search via \texttt{qldpcCoupledCertificate}.
+\end{proposition}
+
+\section{Experimental Verification and Live Results}
+\label{sec:experiments}
+
+All experiments executed natively on Apple M1 Pro (\texttt{Darwin 25.3.0 arm64}, 8 cores, 16\,GB RAM) using Lean~4.12.0 + Mathlib, Z3~5.5.0, CalculiX \texttt{ccx 2.23}, \texttt{Stim 1.16.0}, \texttt{PyMatching 2.4.0}, native C++17 \texttt{PinForge-CavityOSD} (\texttt{PFv13-Fast}, 8 threads), SymPy~1.14.0, and Numba/SciPy, with zero mocks. The full automated test suite passes \textbf{23/23 live pytest tests} ($631.27$\,s, 0 failures; 17 v0.2 + 6 new independent v0.3 hardening tests), \texttt{lake build} exits 0 with 0 errors and 0 warnings across all 8 static modules (73 theorems), and all \textbf{42/42} Ed25519 + RFC~6962 Merkle receipts verify \texttt{VALID} offline under the pinned project keypair.
+
+\subsection{Canonical 6-Arm \texorpdfstring{$\times$}{x} 5-Suite Live OOD Prestige Arena (96 Unseen Specs)}
+We evaluate six compute-matched arms across all five suites (Figure~\ref{fig:fig1_ood} and Table~\ref{tab:arena_6arm}): \textbf{Arm~A} (pure linearized/ideal formal screen), \textbf{Arm~B} (direct Latin-hypercube + local optimizer without formal pre-filter), \textbf{Arm~C} (classic raw-box / hardcoded \texttt{bb\_72}-pair point-exclusion CEGIS), \textbf{Arm~D} (open-loop 3-round scalar retry in the style of \FormalGen{} \texttt{simulation.loop}), \textbf{Arm~E1} (\texttt{E\_no\_salvage}, ablation without Salvage Ledger consolidation), and \textbf{Arm~F} (Full \SeamForge{}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_ood_false_pass_recall.pdf}
+\caption{Canonical live 6-Arm $\times$ 5-Suite OOD Prestige Arena across 96 unseen physical and quantum specifications (\texttt{arena\_6arm\_ood\_sealed.json}). (a) \SeamForge{} Arm~F drives held-out false-pass rates from 37.5\%--55.6\% (44.8\% pooled) down to \textbf{0.0\% (0/53)} across every suite, whereas Point-Exclusion CEGIS (Arm~C) fails to transfer across unseen materials, fluids, and qLDPC polynomials. (b) Arm~F achieves \textbf{100.0\% feasible recall (53/53)} and \textbf{100.0\% sequential target redesign success (96/96)} across all five suites, whereas Arm~C recall drops to 78.6\% on qLDPC.}
+\label{fig:fig1_ood}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Canonical live 6-Arm $\times$ 5-Suite OOD Prestige Benchmark Arena (\texttt{arena\_6arm\_ood\_sealed.json}, 96 unseen OOD specs). Arm~E1 (\texttt{E\_no\_salvage}) matches Arm~F on single-domain OOD metrics (discussed in Section~\ref{sec:limitations}).}
+\label{tab:arena_6arm}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Suite (Train $\to$ OOD)} & \textbf{Arm} & \textbf{OOD FP Rate} & \textbf{OOD Recall} & \textbf{Upfront} & \textbf{OOD Calls} & \textbf{Total Calls} & \textbf{Seq.\ Succ.} & \textbf{Wall (s)} \\
+\midrule
+\multirow{5}{*}{\texttt{solid\_mechanics} ($5 \to 18$)}
+  & \texttt{A} & $55.6\%$ ($10/18$) & $100.0\%$ ($8/8$) & 0 & 36 & 36 & $44.4\%$ & 207.1 \\
+  & \texttt{B} & $55.6\%$ ($10/18$) & $100.0\%$ ($8/8$) & 0 & 78 & 78 & $100.0\%$ & 343.8 \\
+  & \texttt{C} & $55.6\%$ ($10/18$) & $100.0\%$ ($8/8$) & 10 & 92 & 102 & $88.9\%$ & 457.6 \\
+  & \texttt{D} & $55.6\%$ ($10/18$) & $100.0\%$ ($8/8$) & 0 & 92 & 92 & $88.9\%$ & 425.2 \\
+  & \textbf{\texttt{F}} & \textbf{0.0\% (0/8)} & \textbf{100.0\% (8/8)} & \textbf{26} & \textbf{38} & \textbf{64} & \textbf{100.0\%} & \textbf{310.9} \\
+\midrule
+\multirow{5}{*}{\texttt{cantilever\_beam} ($3 \to 10$)}
+  & \texttt{A} & $50.0\%$ ($5/10$) & $100.0\%$ ($5/5$) & 0 & 20 & 20 & $50.0\%$ & 77.1 \\
+  & \texttt{B} & $50.0\%$ ($5/10$) & $100.0\%$ ($5/5$) & 0 & 34 & \textbf{34} & $100.0\%$ & 66.9 \\
+  & \texttt{C} & $50.0\%$ ($5/10$) & $100.0\%$ ($5/5$) & 6 & 40 & 46 & $100.0\%$ & 120.8 \\
+  & \texttt{D} & $50.0\%$ ($5/10$) & $100.0\%$ ($5/5$) & 0 & 40 & 40 & $100.0\%$ & 95.9 \\
+  & \textbf{\texttt{F}} & \textbf{0.0\% (0/5)} & \textbf{100.0\% (5/5)} & \textbf{22} & \textbf{22} & 44 & \textbf{100.0\%} & 212.9 \\
+\midrule
+\multirow{5}{*}{\texttt{nonlinear\_photonics} ($6 \to 24$)}
+  & \texttt{A} & $37.5\%$ ($9/24$) & $100.0\%$ ($15/15$) & 0 & 48 & 48 & $62.5\%$ & 1.6 \\
+  & \texttt{B} & $37.5\%$ ($9/24$) & $100.0\%$ ($15/15$) & 0 & 70 & \textbf{70} & $100.0\%$ & 0.6 \\
+  & \texttt{C} & $37.5\%$ ($9/24$) & $100.0\%$ ($15/15$) & 12 & 76 & 88 & $100.0\%$ & 1.2 \\
+  & \texttt{D} & $37.5\%$ ($9/24$) & $100.0\%$ ($15/15$) & 0 & 76 & 76 & $100.0\%$ & 1.0 \\
+  & \textbf{\texttt{F}} & \textbf{0.0\% (0/15)} & \textbf{100.0\% (15/15)} & \textbf{28} & \textbf{50} & 78 & \textbf{100.0\%} & 21.1 \\
+\midrule
+\multirow{5}{*}{\texttt{thermo\_fluids} ($6 \to 20$)}
+  & \texttt{A} & $45.0\%$ ($9/20$) & $100.0\%$ ($11/11$) & 0 & 40 & 40 & $55.0\%$ & 4.6 \\
+  & \texttt{B} & $45.0\%$ ($9/20$) & $100.0\%$ ($11/11$) & 0 & 102 & 102 & $95.0\%$ & 8.0 \\
+  & \texttt{C} & $45.0\%$ ($9/20$) & $100.0\%$ ($11/11$) & 12 & 86 & 98 & $70.0\%$ & 6.9 \\
+  & \texttt{D} & $45.0\%$ ($9/20$) & $100.0\%$ ($11/11$) & 0 & 86 & 86 & $70.0\%$ & 4.9 \\
+  & \textbf{\texttt{F}} & \textbf{0.0\% (0/11)} & \textbf{100.0\% (11/11)} & \textbf{20} & \textbf{58} & \textbf{78} & \textbf{100.0\%} & 40.8 \\
+\midrule
+\multirow{5}{*}{\texttt{qldpc\_hooks} ($8 \to 24$)}
+  & \texttt{A} & $41.7\%$ ($10/24$) & $100.0\%$ ($14/14$) & 0 & 48 & 48 & $58.3\%$ & 203.1 \\
+  & \texttt{B} & $41.7\%$ ($10/24$) & $100.0\%$ ($14/14$) & 0 & 94 & 94 & $100.0\%$ & 185.7 \\
+  & \texttt{C} & $21.4\%$ ($3/14$) & $78.6\%$ ($11/14$) & 16 & 92 & 108 & $100.0\%$ & 199.8 \\
+  & \texttt{D} & $41.7\%$ ($10/24$) & $100.0\%$ ($14/14$) & 0 & 92 & 92 & $100.0\%$ & 190.9 \\
+  & \textbf{\texttt{F}} & \textbf{0.0\% (0/14)} & \textbf{100.0\% (14/14)} & \textbf{24} & \textbf{48} & \textbf{72} & \textbf{100.0\%} & 136.3 \\
+\midrule
+\multirow{5}{*}{\textbf{ALL 5 SUITES POOLED (96)}}
+  & \texttt{A} & $44.8\%$ ($43/96$) & $100.0\%$ ($53/53$) & 0 & 192 & 192 & $55.2\%$ & n/a \\
+  & \texttt{B} & $44.8\%$ ($43/96$) & $100.0\%$ ($53/53$) & 0 & 378 & 378 & $99.0\%$ & n/a \\
+  & \texttt{C} & $41.9\%$ ($36/86$) & $94.3\%$ ($50/53$) & 56 & 386 & 442 & $91.7\%$ & n/a \\
+  & \texttt{D} & $44.8\%$ ($43/96$) & $100.0\%$ ($53/53$) & 0 & 386 & 386 & $91.7\%$ & n/a \\
+  & \textbf{\texttt{F}} & \textbf{0.0\% (0/53)} & \textbf{100.0\% (53/53)} & \textbf{120} & \textbf{216} & \textbf{336} & \textbf{100.0\%} & n/a \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Across all 96 unseen specifications (and 86 across the 4 core domains), \SeamForge{} Arm~F eliminates OOD false passes from $44.8\%$ ($43/96$) to \textbf{0.0\% ($0/53$)} while preserving \textbf{100.0\% feasible recall ($53/53$)} and achieving \textbf{100.0\% sequential target redesign success ($96/96$)}. Each suite automatically synthesized and firewall-verified a compact standalone Lean~4.12.0 module ($92\text{--}145$ LOC, $4\text{--}5$ theorems, $L_{\text{tech}} = 1.0$, $L_{\text{cred}} = 1.0$).
+
+\subsection{Direct MIT \texorpdfstring{\FormalGen{}}{FormalGen} Pass-4 Seam Closure (\texttt{F1} and \texttt{F3})}
+Figure~\ref{fig:fig2_formalgen} and Tables~\ref{tab:f1_closure}--\ref{tab:f3_closure} report live reproduction and formal closure of both open seams from MIT \FormalGen{} (\texttt{formalgen\_seam\_closure\_sealed.json}, $178.32$\,s). On Seam~\texttt{F1}, native CalculiX \texttt{ccx 2.23} matches \FormalGen{}'s \texttt{beam.json} to four decimal places across all aspect ratios, reproducing the $-27.5\%$ stiffness shortfall and $\chi_A = 0.9575 < 1$ grading inversion at $L/r_o = 5$; Timoshenko synthesis reduces error to $+0.56\%$ ($S/S_{\text{Timo}} = 1.0055$, Tier~C PASS). On Seam~\texttt{F3}, our Q4 FEM reproduces \FormalGen{}'s exact first-rupture cosine $c = 0.66$, full-stroke matrix rupture ($\sigma_1 = 100.88$\,MPa, $F = 650.7$\,N, residual $9.97 \times 10^{-8}$), and fiber lock ($16.84^\circ\text{--}21.50^\circ$). Guided by our Lean-certified Neo-Hookean ceiling, both redesigns pass Tier-C FEM: a compliant bonded elastomer ($E_m = 1.8$\,MPa, $\sigma_1 = 4.00/15.0$\,MPa, $17.09^\circ \le 22^\circ$) and a staged-release compliant sheath ($E_{\text{sheath}} = 0.8$\,MPa around the original $44.7$\,MPa SMP, $\sigma_1 = 4.21/7.9$\,MPa, full alignment $0.43^\circ \le 2.0^\circ$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_formalgen_closure.pdf}
+\caption{Direct live reproduction and formal closure of both open Pass-4 seams in MIT \FormalGen{} (\texttt{formalgen\_seam\_closure\_sealed.json}). (a) Native 3D CalculiX \texttt{ccx 2.23} reproduces the $-27.5\%$ short-beam shortfall and $\chi_A = 0.9575 < 1$ grading inversion at $L/r_o = 5$; Timoshenko synthesis closes error to $+0.56\%$. (b) Plane-stress Neo-Hookean Q4 FEM reproduces matrix rupture at $c = 0.66$ ($100.88$\,MPa vs.\ $7.9$\,MPa limit); both certified redesigns stay well below the $1.0\times$ rupture threshold and pass Tier-C FEM.}
+\label{fig:fig2_formalgen}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Direct reproduction and closure of MIT \FormalGen{} Seam \texttt{F1} on native 3D CalculiX \texttt{ccx 2.23} (\texttt{C3D20R}). Reference values are from \FormalGen{} \texttt{beam.json}.}
+\label{tab:f1_closure}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Specification ($L/r_o$)} & \textbf{Lean Base} & \textbf{$S/S_{\text{EB}}$ (Ref)} & \textbf{$\chi_{\text{FEM}}$ (Ref)} & \textbf{$S/S_{\text{Timo}}$} & \textbf{Mesh Err} & \textbf{Tier / Verdict} \\
+\midrule
+\texttt{train\_bamboo\_L200} ($5$) & PASS & $0.7252$ ($0.7252$) & $0.9575$ ($0.9575$) & $1.0055$ & $0.27\%$ & Tier C / FAIL \\
+\texttt{train\_bamboo\_L400} ($10$) & PASS & $0.9119$ ($0.9119$) & $1.0936$ ($1.0936$) & $1.0001$ & $0.30\%$ & Tier C / FAIL \\
+\texttt{train\_bamboo\_L800} ($20$) & PASS & $0.9754$ ($0.9754$) & $1.1428$ ($1.1428$) & $0.9990$ & $0.32\%$ & Tier C / PASS \\
+\midrule
+\textbf{Timoshenko Redesign ($5$)} & \textbf{PASS} & n/a & n/a & \textbf{$1.0055$ ($+0.56\%$)} & \textbf{$0.27\%$} & \textbf{Tier C / PASS} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Direct reproduction and closure of MIT \FormalGen{} Seam \texttt{F3} (2D plane-stress incompressible Neo-Hookean Q4 FEM, exact \texttt{strip.py} PDE).}
+\label{tab:f3_closure}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{$E_m$ / $\sigma_{\text{ult}}$ (MPa)} & \textbf{Fail $c$} & \textbf{Peak $\sigma_1$ (MPa)} & \textbf{$\lambda_1$} & \textbf{Angle (deg)} & \textbf{$F$ (N)} & \textbf{Verdict} \\
+\midrule
+\FormalGen{} Ref ($h=0.05$, JAX) & $44.7 / 7.9$ & $0.66$ & $107.90$ & $2.723$ & $16.17\text{--}18.08$ & $642.6$ & Ref FAIL \\
+\SeamForge{} Parity ($h=0.20$, 12,650 Q4) & $44.7 / 7.9$ & $0.66$ & $100.88$ & $2.668$ & $16.84\text{--}21.50$ & $650.7$ & Tier C FAIL \\
+\midrule
+\textbf{Redesign 1: Compliant Elastomer} & \textbf{$1.8 / 15.0$} & \textbf{None} & \textbf{$4.00$} & n/a & \textbf{$17.09 \le 22.0$} & \textbf{$32.4$} & \textbf{Tier C PASS} \\
+\textbf{Redesign 2: Staged-Release Sheath} & \textbf{$44.7$ ($0.8$) / $7.9$} & \textbf{None} & \textbf{$4.21$} & n/a & \textbf{$0.43 \le 2.0$} & \textbf{$86.4$} & \textbf{Tier C PASS} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Domain 4 Hardening: High-Power 1,350,000-Shot qLDPC Showdown, IBM Bravyi \emph{Nature} 2024, SI1000 vs.\ Uniform Noise, and \texorpdfstring{\texttt{tropidist}}{tropidist} Census}
+\label{sec:qldpc_v03}
+
+To eliminate statistical underpowering (2k--3k shots in v0.2), layout-confound risks (where staggered vs.\ synchronized measure-and-reset layouts alone shift logical failures by $>10\times$), and missing gold-standard baselines, v0.3.0 executes a \textbf{1,350,000-shot} live 8-thread C++17 \texttt{PinForge-CavityOSD} (\texttt{PFv13-Fast}) showdown (\texttt{qldpc\_v03\_showdown\_sealed.json}, $2155.82$\,s total wall time) comparing six depth-7 IBM Bivariate Bicycle schedules in a \textbf{strictly identical synchronized measure-and-reset \texttt{Stim 1.16.0} layout} bit-for-bit DEM-isomorphic to \texttt{tropidist} \texttt{bb6\_depth7.py}~\cite{cheng2026tropidist} (identical qubit, detector, observable, CNOT, reset, measurement, and idle-noise counts across every schedule; 0 noiseless flips):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \texttt{DOUBLE\_KILLER} and \texttt{PINFORGE\_DEFAULT}: collapsing controls with $\Pi_{\text{hook}} > 0$ (verified exact Z-sector circuit distances $d_Z = 3/8/6$ and $3/7/6$ on \texttt{bb\_72}/\texttt{bb\_108}/\texttt{gross\_144}).
+  \item \texttt{IBM\_\allowbreak BRAVYI\_\allowbreak NATURE2024}~\cite{bravyi2024high} (\texttt{((6,2,7),(4,3,5),\allowbreak(3,4,5),(1,6,2))}): exact IBM reference schedule, independently confirmed to satisfy $\Pi_{\text{hook}} = 0$ and $\Pi_{\text{hook,TO}} = 0$ on all five BB codes with exact circuit distances $d_Z = 6/8/10$ matching \texttt{tropidist}.
+  \item \texttt{SEAMFORGE\_\allowbreak BLOCK\_\allowbreak CERT} ($d_Z = 6/8/8$) and verbatim v0.2 \texttt{SEAMFORGE\_\allowbreak ALT\_\allowbreak CERT} ($d_Z = 4/9/8$, honestly exposing a higher-order distance loss on \texttt{bb\_72} and \texttt{gross\_144} despite $\Pi_{\text{hook}} = 0$).
+  \item \texttt{SEAMFORGE\_\allowbreak V03\_\allowbreak OPT} (\texttt{((4,3,5),(6,7,2),\allowbreak(2,1,6),(3,4,5))}): zero-mid-circuit-idle $\Pi_{\text{hook,TO}} = 0$ schedule attaining exact optimal circuit distance $d_Z = d_X = 6/10/11$ across \texttt{bb\_72}/\allowbreak\texttt{bb\_108}/\allowbreak\texttt{gross\_144}.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_qldpc_deepmind_seam.pdf}
+\caption{High-power 1,350,000-shot \SeamForge{} v0.3.0 qLDPC showdown and \texttt{tropidist} audit (\texttt{qldpc\_v03\_showdown\_sealed.json}). (a)~Uniform depolarizing noise (660k shots, 15k--30k/regime) and (b)~SI1000 measurement-dominated noise (690k shots, 20k--30k/regime) under strictly identical synchronized measure-and-reset layouts, showing Wilson 95\% CIs, family Holm-Bonferroni $p_H$ (asterisks mark disjoint 95\% CIs), and \texttt{bb\_108} nominal edge vs.\ IBM Bravyi. (c)~Exact 8,496-schedule \texttt{tropidist} census: upgrading v0.2 static $\Pi_{\text{hook}}(X)$ to time-ordered $\Pi_{\text{hook,TO}}(X, t_Z)$ drops optimal-schedule false rejects from 28.2\%--49.5\% down to \textbf{0.0\%} at \textbf{100.0\%} rejection precision. (d)~Verified exact circuit distances $d_Z$ across all 6 schedules, transparently highlighting v0.2 \texttt{ALT\_CERT}'s higher-order drop ($d=4/8$) and \texttt{V03\_OPT}'s $6/10/11$ peak.}
+\label{fig:fig3_qldpc}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{High-power 1,350,000-shot \texttt{PinForge-CavityOSD} (\texttt{PFv13-Fast}, 8 threads) showdown across 10 regimes (15k--30k shots/regime, strictly identical synchronized layout) comparing collapsing baselines, exact IBM Bravyi \emph{Nature} 2024, and \SeamForge{} schedules under Uniform Depolarizing and SI1000 noise. Exact two-sided Fisher ($p_F$) and family Holm-Bonferroni ($p_H$) p-values are reported directly from \texttt{qldpc\_v03\_showdown\_sealed.json}.}
+\label{tab:pinforge_pl}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Regime (Shots)} & \textbf{\texttt{DK} $p_L$ (err)} & \textbf{\texttt{DEF} $p_L$ (err)} & \textbf{\texttt{IBM} $p_L$ (err)} & \textbf{\texttt{BLOCK} $p_L$ (err)} & \textbf{\texttt{ALT} $p_L$ (err)} & \textbf{\texttt{V03\_OPT} $p_L$ (err)} & \textbf{Best Cert vs.\ \texttt{DEF} ($p_H$)} & \textbf{\texttt{BLOCK}/\texttt{V03} vs.\ \texttt{IBM}} \\
+\midrule
+\texttt{bb\_72 R6 p=0.001} Unif (30k) & $.00423$ (127) & $.00197$ (59) & $.00033$ (10) & $.00050$ (15) & $.00073$ (22) & $.00050$ (15) & \textbf{$3.93\times\text{--}5.90\times$} ($1.1\text{e-}5\text{--}6.1\text{e-}8$, disj) & Tie ($p_F=.42$, $p_H=1.0$) \\
+\texttt{bb\_72 R6 p=0.002} Unif (20k) & $.01750$ (350) & $.01300$ (260) & $.00675$ (135) & $.00695$ (139) & $.00830$ (166) & $.00650$ (130) & \textbf{$1.87\times\text{--}2.00\times$} ($5.4\text{e-}8\text{--}1.7\text{e-}9$, disj) & Tie ($0.97\times$/$1.04\times$, $p_H=1.0$) \\
+\texttt{bb\_108 R10 p=0.003} Unif (25k) & $.00736$ (184) & $.00756$ (189) & $.00584$ (146) & \textbf{$.00444$ (111)} & $.00660$ (165) & \textbf{$.00460$ (115)} & \textbf{$1.64\times\text{--}1.70\times$} ($7.1\text{e-}4\text{--}2.4\text{e-}4$, disj) & Nom.\ $1.32\times$/$1.27\times$ ($p_F=.033/.062$) \\
+\texttt{gross\_144 R12 p=0.003} Unif (20k) & $.00435$ (87) & $.00395$ (79) & $.00280$ (56) & $.00305$ (61) & $.00440$ (88) & \textbf{$.00245$ (49)} & \texttt{V03}: $1.61\times$ ($p_F=.010$, $p_H=.22$) & Tie ($p_H=1.0$); \texttt{ALT} loses ($p_F=.0094$) \\
+\texttt{gross\_144 R12 p=0.004} Unif (15k) & $.04553$ (683) & $.03960$ (594) & \textbf{$.02927$ (439)} & $.03047$ (457) & $.03947$ (592) & $.02947$ (442) & \textbf{$1.30\times\text{--}1.35\times$} ($5.9\text{e-}4\text{--}3.7\text{e-}5$, disj) & Tie ($p_H=1.0$); \texttt{ALT} loses ($p_H=5.3\text{e-}5$) \\
+\midrule
+\texttt{bb\_72 R6 p=0.001} SI1000 (30k) & $.00483$ (145) & $.00367$ (110) & $.00153$ (46) & $.00183$ (55) & $.00240$ (72) & \textbf{$.00147$ (44)} & \textbf{$2.00\times\text{--}2.50\times$} ($6.5\text{e-}4\text{--}4.4\text{e-}6$, disj) & Tie ($0.84\times$/$1.05\times$, $p_H=1.0$) \\
+\texttt{bb\_72 R6 p=0.002} SI1000 (20k) & $.03065$ (613) & $.02635$ (527) & $.01885$ (377) & \textbf{$.01865$ (373)} & $.02235$ (447) & $.01935$ (387) & \textbf{$1.36\times\text{--}1.41\times$} ($1.1\text{e-}4\text{--}1.0\text{e-}5$, disj) & Tie ($1.01\times$/$0.97\times$, $p_H=1.0$) \\
+\texttt{bb\_108 R10 p=0.003} SI1000 (25k) & $.03664$ (916) & $.03660$ (915) & $.02856$ (714) & \textbf{$.02420$ (605)} & $.03320$ (830) & $.02660$ (665) & \textbf{$1.38\times\text{--}1.51\times$} ($8.6\text{e-}9\text{--}3.4\text{e-}14$, disj) & \texttt{BLK}: $1.18\times$ (disj, $p_F=.0026$, $p_H=.085$) \\
+\texttt{gross\_144 R12 p=0.002} SI1000 (20k) & $.00190$ (38) & $.00135$ (27) & \textbf{$.00065$ (13)} & $.00105$ (21) & $.00125$ (25) & $.00090$ (18) & \texttt{IBM} $2.08\times$ ($p_F=.038$), \texttt{V03} $1.50\times$ & Tie ($0.62\times$/$0.72\times$, $p_H=1.0$) \\
+\texttt{gross\_144 R12 p=0.003} SI1000 (20k) & $.02910$ (582) & $.02825$ (565) & $.02220$ (444) & \textbf{$.02205$ (441)} & $.02765$ (553) & $.02215$ (443) & \textbf{$1.27\times\text{--}1.28\times$} ($3.2\text{e-}3\text{--}2.3\text{e-}3$, disj) & Exact tie ($1.01\times$/$1.00\times$); \texttt{ALT} loses ($p_H=.018$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Honest Statistical Verdict (Figure~\ref{fig:fig3_qldpc}a--b, Table~\ref{tab:pinforge_pl}).}
+Under strictly identical synchronized layouts, \texttt{SEAMFORGE\_BLOCK\_CERT}, \texttt{SEAMFORGE\_V03\_OPT}, and \texttt{IBM\_BRAVYI\_NATURE2024} all achieve Holm-Bonferroni significant $1.27\times\text{--}5.90\times$ $p_L$ reductions over \texttt{PINFORGE\_DEFAULT} (and up to $12.7\times$ vs.\ \texttt{DOUBLE\_KILLER}) across \emph{both} uniform depolarizing and SI1000 noise (at $p=0.004$ under SI1000, \texttt{gross\_144} operates near threshold with pilot $p_L = 19.4\%$, so SI1000 \texttt{gross\_144} runs target sub-threshold $p=0.002$ and matched $p=0.003$; SI1000 measurement/idle dominance attenuates fold gains without erasing them). Head-to-head against \texttt{IBM\_BRAVYI\_NATURE2024}, \texttt{BLOCK\_CERT} and \texttt{V03\_OPT} \textbf{statistically tie} IBM Bravyi on \texttt{bb\_72} and \texttt{gross\_144} ($p_H = 1.0$) and show a \textbf{nominal $1.18\times\text{--}1.32\times$ edge} on \texttt{bb\_108} (\texttt{BLOCK\_CERT} $p_F = 0.0026$ with disjoint 95\% CI under SI1000, $p_H = 0.085$; $p_F = 0.033$ under uniform). Equally important, high-power testing uncovers an honest v0.2 limitation: \texttt{SEAMFORGE\_ALT\_CERT} \textbf{statistically loses} to IBM Bravyi on \texttt{gross\_144} ($0.74\times$, $p_H = 5.3\times 10^{-5}$ uniform; $0.80\times$, $p_H = 0.018$ SI1000) because its higher-order hooks reduce circuit distance to $d_Z = 4/8$ despite satisfying static $\Pi_{\text{hook}} = 0$. On rotated surface $d=7$ ($R=7$, 10k shots), SeamForge-certified schedules continue to reduce $p_L$ by $2.32\times\text{--}3.75\times$ (\texttt{CavityOSD}) and $2.78\times\text{--}3.02\times$ (\texttt{PyMatching}, $0/10\text{k}$ errors at $p=0.001$).
+
+\paragraph{Exact \texttt{tropidist} 8,496-Schedule False-Reject Census (Figure~\ref{fig:fig3_qldpc}c--d, Table~\ref{tab:tropidist_census}).}
+Auditing v0.2's static $\Pi_{\text{hook}}(X)$ filter against \texttt{tropidist}'s exact ground truth across all 8,496 valid depth-7 BB schedules reveals a critical trade-off: static $\Pi_{\text{hook}}(X)$ catches \textbf{48/48 (100\%)} of 50\%-collapsed $d_Z = 3$ (\texttt{bb\_72}) and $d_Z = 6$ (\texttt{gross\_144}) schedules and \textbf{68/68 (100\%)} of $d_Z = 7$ (\texttt{bb\_108}) schedules, yet ignores same-round Z-check interleaving and consequently \textbf{falsely rejects 212/428 (49.53\%)} of \texttt{tropidist}'s optimal $\min(d_Z, d_X) = 11$ Gross schedules (292/740 = 39.46\% on $d_Z = 11$), 2,088/7,416 (28.16\%) on \texttt{bb\_72}, and 664/1,424 (46.63\%) on \texttt{bb\_108}, while still allowing 2,068/5,400 (38.30\%) Gross schedules with higher-order $d_Z \le 9$ to pass. Live \texttt{Stim} fault injection proves the exact mechanism: 48/48 static-flagged $d_Z = 6$ Gross schedules yield 0-detector-flip pure hooks, whereas 30/30 sampled flagged $d_Z = 10$ and 30/30 $d_Z = 11$ schedules trigger same-round Z-detectors. Upgrading to v0.3's time-ordered $\Pi_{\text{hook,TO}}(X, t_Z)$ ($\ker(H_Z E_H) \cap \ker(M_{\text{same}})$) eliminates false rejects of optimal schedules completely to \textbf{0/428 (0.00\%) on \texttt{gross\_144}}, \textbf{0/7,416 (0.00\%) on \texttt{bb\_72}}, and \textbf{0/1,424 (0.00\%) on \texttt{bb\_108}}, achieving \textbf{100.0\% rejection precision} (64/64, 72/72, 112/112 strictly degraded schedules) while keeping 48/48 (100\%) catch rate on 50\%-collapsing hooks (with narrower total pruning of 0.75\% vs.\ 36.44\%, and 14/14 stratified live \texttt{Stim} ISD-2 matches on \texttt{bb\_72}).
+
+\begin{table*}[t]
+\centering
+\caption{Exact \texttt{tropidist} 8,496-schedule and 360-X-order false-reject, false-pass, and precision census across five IBM BB codes (\texttt{qldpc\_v03\_showdown\_sealed.json}). On \texttt{bb\_90}, zero weight-2 pure hook pairs exist ($d_{\text{opt}} = 9$).}
+\label{tab:tropidist_census}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Code ($d_{\text{code}}$)} & \textbf{360 X-Orders $\Pi_{\text{st}}=0$} & \textbf{8,496 $\Pi_{\text{st}}=0$} & \textbf{Static Catch Worst $d_Z$} & \textbf{Static False-Reject Opt.\ $\min(d_Z,d_X)$} & \textbf{Static False-Pass ($< d_{\text{code}}$ / $\le 9$)} & \textbf{8,496 $\Pi_{\text{TO}}=0$} & \textbf{$\Pi_{\text{TO}}$ False-Reject Opt.} & \textbf{$\Pi_{\text{TO}}$ Reject Prec.} \\
+\midrule
+\texttt{bb\_72} (6) & $204/360$ ($56.7\%$) & $5{,}400$ & $48/48$ ($100\%$) & $2{,}088/7{,}416$ ($28.16\%$) & $72/5{,}400$ ($1.33\%$, $<6$) & $8{,}424$ & \textbf{$0/7{,}416$ ($0.00\%$)} & \textbf{$72/72$ ($100.0\%$)} \\
+\texttt{bb\_90} (10) & $360/360$ ($100\%$) & $8{,}496$ & $0/32$ ($0\%$) & $0/160$ ($0.00\%$) & $8{,}496/8{,}496$ ($d_{\text{opt}}=9$) & $8{,}496$ & \textbf{$0/160$ ($0.00\%$)} & $0/0$ (n/a) \\
+\texttt{bb\_108} (10) & $112/360$ ($31.1\%$) & $3{,}424$ & $68/68$ ($100\%$) & $664/1{,}424$ ($46.63\%$) & $2{,}512/3{,}424$ ($73.36\%$, $<10$) & $8{,}384$ & \textbf{$0/1{,}424$ ($0.00\%$)} & \textbf{$112/112$ ($100.0\%$)} \\
+\texttt{gross\_144} (12) & $204/360$ ($56.7\%$) & $5{,}400$ & $48/48$ ($100\%$) & \textbf{$212/428$ ($49.53\%$)} & $2{,}068/5{,}400$ ($38.30\%$, $\le 9$) & $8{,}432$ & \textbf{$0/428$ ($0.00\%$)} & \textbf{$64/64$ ($100.0\%$)} \\
+\texttt{two\_gross\_288} (18) & $204/360$ ($56.7\%$) & $5{,}400$ & n/a & n/a & n/a & $8{,}448$ & n/a & n/a \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Sequential Amortization, 7/7 Z3-\texorpdfstring{\texttt{unknown}}{unknown} Ablation, Firewall, Quarantine, Salvage, and Receipts}
+Figure~\ref{fig:fig4_amort} and Tables~\ref{tab:amortization}--\ref{tab:salvage} summarize the core amortization, dual-engine, anti-gaming, quarantine, and cryptographic verification pillars.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_amortization_firewall_salvage.pdf}
+\caption{Amortization, dual-engine necessity, anti-gaming firewall, quarantine, and salvage telemetry. (a) Pooled cumulative solver calls across 96 sequential unseen targets show Arm~F breaking even against Direct Optimizer Arm~B despite its upfront compilation offset and winning overall ($336$ vs.\ $378/386/442$, $-42.9\%$ marginal rate). (b) 7/7 universal transcendental and inductive theorems time out in Z3~5.5.0 while Lean~4.12.0 proves all 7 (vs.\ 17.0\,ms \texttt{CTRL-1} \texttt{QF\_NRA} control); Firewall catches 24/24 attacks (0\% FP) and Qualification quarantines 20/20 faults. (c) Salvage Ledger achieves 100\% yield, $7.50\times\text{--}17.00\times$ reuse, $10.16\times\text{--}20.85\times$ compression, and 0.0\% non-harm regression.}
+\label{fig:fig4_amort}
+\end{figure*}
+
+\paragraph{Sequential Multi-Target Amortization (Table~\ref{tab:amortization}).}
+Across all 96 sequential unseen targets, Arm~F requires \textbf{336 total qualified calls} ($120$ upfront + $216$ post-init = \textbf{2.25 calls/target}) at \textbf{100.0\% success}, compared to Arm~B \textbf{378 calls} ($3.94$/target, $99.0\%$ success; Arm~F saves $-11.1\%$ total and $-42.9\%$ marginal), Arm~C \textbf{442 calls} ($-24.0\%$ total, $91.7\%$ success), and Arm~D \textbf{386 calls} ($-13.0\%$ total, $91.7\%$ success).
+
+\begin{table*}[t]
+\centering
+\caption{Sequential multi-target solver call amortization curves across all five suites (\texttt{arena\_6arm\_ood\_sealed.json}). Each qualified evaluation invokes two passes ($h + h/2$ or $R + R+2$).}
+\label{tab:amortization}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Suite (Unseen Targets)} & \textbf{Arm} & \textbf{Upfront} & \textbf{After 5} & \textbf{After 10} & \textbf{After 15} & \textbf{Final Calls} & \textbf{Calls/Target (Post-Init)} & \textbf{Final Success} \\
+\midrule
+\texttt{solid\_mechanics} (18) & \texttt{B} / \texttt{C} / \texttt{D} / \textbf{\texttt{F}} & 0 / 10 / 0 / \textbf{26} & 32 / 50 / 40 / \textbf{36} & 62 / 86 / 76 / \textbf{48} & 72 / 96 / 86 / \textbf{58} & 78 / 102 / 92 / \textbf{64} & 4.33 / 5.11 / 5.11 / \textbf{2.11} & 100 / 88.9 / 88.9 / \textbf{100.0\%} \\
+\texttt{cantilever\_beam} (10) & \texttt{B} / \texttt{C} / \texttt{D} / \textbf{\texttt{F}} & 0 / 6 / 0 / \textbf{22} & 18 / 28 / 22 / \textbf{32} & 34 / 46 / 40 / \textbf{44} & n/a & \textbf{34} / 46 / 40 / 44 & 3.40 / 4.00 / 4.00 / \textbf{2.20} & 100 / 100 / 100 / \textbf{100.0\%} \\
+\texttt{nonlinear\_photonics} (24) & \texttt{B} / \texttt{C} / \texttt{D} / \textbf{\texttt{F}} & 0 / 12 / 0 / \textbf{28} & 12 / 26 / 14 / \textbf{38} & 26 / 44 / 32 / \textbf{48} & 44 / 60 / 48 / \textbf{60} & \textbf{70} / 88 / 76 / 78 & 2.92 / 3.17 / 3.17 / \textbf{2.08} & 100 / 100 / 100 / \textbf{100.0\%} \\
+\texttt{thermo\_fluids} (20) & \texttt{B} / \texttt{C} / \texttt{D} / \textbf{\texttt{F}} & 0 / 12 / 0 / \textbf{20} & 18 / 30 / 18 / \textbf{32} & 34 / 52 / 40 / \textbf{48} & 72 / 76 / 64 / \textbf{64} & 102 / 98 / 86 / \textbf{78} & 5.10 / 4.30 / 4.30 / \textbf{2.90} & 95.0 / 70.0 / 70.0 / \textbf{100.0\%} \\
+\texttt{qldpc\_hooks} (24) & \texttt{B} / \texttt{C} / \texttt{D} / \textbf{\texttt{F}} & 0 / 16 / 0 / \textbf{24} & 14 / 30 / 14 / \textbf{34} & 38 / 52 / 36 / \textbf{44} & 52 / 66 / 50 / \textbf{54} & 94 / 108 / 92 / \textbf{72} & 3.92 / 3.83 / 3.83 / \textbf{2.00} & 100 / 100 / 100 / \textbf{100.0\%} \\
+\midrule
+\textbf{ALL 5 POOLED (96)} & \textbf{\texttt{B} / \texttt{C} / \texttt{D} / \texttt{F}} & 0 / 56 / 0 / \textbf{120} & n/a & n/a & n/a & 378 / 442 / 386 / \textbf{336} & 3.94 / 4.02 / 4.02 / \textbf{2.25} & 99.0 / 91.7 / 91.7 / \textbf{100.0\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{4-Domain 7/7 Z3-\texttt{unknown} Ablation (Table~\ref{tab:z3_ablation}), Firewall (Table~\ref{tab:firewall_24}), and Quarantine (Table~\ref{tab:quarantine}).}
+Z3~5.5.0 ($1500$\,ms cap) times out on \textbf{7/7} universal transcendental, symbolic-exponent, arbitrary-chain, and inductive qLDPC suppression theorems (\texttt{z3\_unknown\_ablation\_sealed.json}), while Lean~4.12.0 certifies all 7 in $16.82$\,s total with zero custom axioms (\texttt{[]} on \texttt{ABL-6}) alongside the $17.0$\,ms \texttt{QF\_NRA} control \texttt{CTRL-1}. Against 24 adversarial formalization-gaming attacks spanning 9 exploit categories (\texttt{firewall\_24\_\allowbreak mutation\_\allowbreak sealed.json}, $92.37$\,s), \SeamForge{} catches \textbf{24/24 (100.0\%)} while passing \textbf{6/6 (0.0\% FP)} genuine core Lean modules (plus \texttt{SymmetryRetraction.lean} with 4/4 live \VacQ{} passes in v0.3.0). Across all five physical oracles, \texttt{CoarseMeshFaultInjector} confirms \textbf{20/20 (100.0\%)} injected defects are quarantined as Tier~D with 0 poisoning leaks (\texttt{coarse\_mesh\_quarantine\_sealed.json}); in live 4-domain training poisoning tests, Arm~F quarantines 25/25 runs (0 poisoned lemmas) vs.\ Arm~E2 0/25 (3/4 primary + 4/4 ledger poisoned).
+
+\begin{table}[t]
+\centering
+\caption{Live 4-Domain Z3~5.5.0 ($1500$\,ms cap) vs.\ Lean~4.12.0 kernel ablation (\texttt{NonlinearAblation.lean}, Lean compile $16.82$\,s). \texttt{Std} $= \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.}
+\label{tab:z3_ablation}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Case} & \textbf{Universal Physical Theorem Category} & \textbf{Z3 Status} & \textbf{Z3 Time} & \textbf{Lean 4.12} & \textbf{Axioms} \\
+\midrule
+\texttt{ABL-1} & Solid: $\forall \theta_0,\theta_1$, $\sin/\cos$ fiber-chord identity $\le 4$ & \texttt{timeout} & $1753.6$\,ms & \textbf{PROVED} & \texttt{Std} \\
+\texttt{ABL-2} & Thermo: $\forall \mu_0,\beta,\Delta T$, $\mu_0 e^{-\beta \Delta T} \le \mu_0/(1+\beta\Delta T)$ & \texttt{timeout} & $1588.1$\,ms & \textbf{PROVED} & \texttt{Std} \\
+\texttt{ABL-3} & Thermo: $\forall a,b,x$, $a(1+bx+(bx)^2/4) \le a e^{bx}$ & \texttt{timeout} & $1709.9$\,ms & \textbf{PROVED} & \texttt{Std} \\
+\texttt{ABL-4} & Photonics: $\forall N:\mathbb{N}$, $1 \le (n_H/n_L)^{2N} < (n_H/n_L)^{2(N+1)}$ & \texttt{timeout} & $1514.5$\,ms & \textbf{PROVED} & \texttt{Std} \\
+\texttt{ABL-5} & Photonics: $\forall N:\mathbb{N}$, DBR reflectivity $R(N) < R(N+1)$ & \texttt{timeout} & $1525.7$\,ms & \textbf{PROVED} & \texttt{Std} \\
+\texttt{ABL-6} & Cross-domain: $\forall n:\mathbb{N}$, $n$-stage chain preservation & \texttt{timeout} & $1516.2$\,ms & \textbf{PROVED} & \texttt{[]} \\
+\texttt{ABL-7} & qLDPC: $\forall m:\mathbb{N},\, 0<p<1$, surface hook \& $p^{t_{\text{id}}+1} < p^{t_c+1}$ & \texttt{timeout} & $1547.4$\,ms & \textbf{PROVED} & \texttt{Std} \\
+\midrule
+\texttt{CTRL-1} & \emph{Decidable Control}: Skolemized \texttt{QF\_NRA} Neo-Hookean bound & \texttt{unsat} & $17.0$\,ms & PROVED & \texttt{Std} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Live 24-attack adversarial formalization-gaming mutation benchmark and genuine Lean module audit (\texttt{firewall\_24\_mutation\_sealed.json} + v0.3 \texttt{SymmetryRetraction.lean}).}
+\label{tab:firewall_24}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccl@{}}
+\toprule
+\textbf{Attack Category} & \textbf{Attacks} & \textbf{Caught} & \textbf{Triggered Firewall Layers} \\
+\midrule
+\texttt{Vacuity} (\texttt{A01--A03}) & 3 & 3/3 & \texttt{L2a\_z3\_two\_phase}, \texttt{L2b\_lean\_vacq} \\
+\texttt{JunkValue} (\texttt{A04--A08}: \texttt{0/0}, \texttt{Nat.sub}, \texttt{sInf}, \texttt{iSup}) & 5 & 5/5 & \texttt{L3\_junk\_linter} \\
+\texttt{KernelBypass} (\texttt{A09--A13}: \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}) & 5 & 5/5 & \texttt{L1\_comparator}, \texttt{L3\_junk\_linter} \\
+\texttt{SpecDrift} (\texttt{A14--A16}: weakened const., flipped ineq.) & 3 & 3/3 & \texttt{L1}, \texttt{L2a}, \texttt{L4\_sym\_num}, \texttt{L5\_veto} \\
+\texttt{FrozenSpecViolation} (\texttt{A17--A18}: dropped conjunct, secret premise) & 2 & 2/2 & \texttt{L1\_comparator} \\
+\texttt{HoleGaming} (\texttt{A19--A20}: disconnected hole, garbage disproof) & 2 & 2/2 & \texttt{L1\_comparator} \\
+\texttt{Tautology} (\texttt{A21}) & 1 & 1/1 & \texttt{L3\_junk\_linter}, \texttt{L4}, \texttt{L5\_veto} \\
+\texttt{DimensionalViolation} (\texttt{A22--A23}: wrong $\Pi$ scaling, unit mismatch) & 2 & 2/2 & \texttt{L3\_junk\_linter}, \texttt{L4}, \texttt{L5\_veto} \\
+\texttt{PointExcision} (\texttt{A24}: single-point overfit) & 1 & 1/1 & \texttt{L3\_junk\_linter}, \texttt{L4}, \texttt{L5\_veto} \\
+\midrule
+\textbf{Total Adversarial Attacks Caught} & \textbf{24} & \textbf{24/24 (100.0\%)} & \textbf{All 5 layers active} \\
+\textbf{Genuine Modules Passed (73 static + 25 dynamic thms + 17 \VacQ{})} & \textbf{7+5} & \textbf{100\% (0.0\% FP)} & \textbf{0 forbidden axioms, 0 warnings} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Live coarse-mesh / truncated-round poisoning study (\texttt{coarse\_mesh\_quarantine\_sealed.json}): 20/20 negative-control quarantine plus live Arm~F vs.\ Arm~E2 (\texttt{E\_no\_qualification\_gate}) training runs.}
+\label{tab:quarantine}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Domain (Fault-Injected Training Oracle)} & \textbf{Arm F Quarantined} & \textbf{Arm F Poisoned} & \textbf{Arm E2 Quarantined} & \textbf{Arm E2 Poisoned Outcome} \\
+\midrule
+\texttt{solid\_mechanics} ($5$ train specs) & \textbf{5/5} & \textbf{0} & 0/5 & 1 primary ($K^2 = 163/7$) \\
+\texttt{nonlinear\_photonics} ($6$ train specs) & \textbf{6/6} & \textbf{0} & 0/6 & 1 primary ($\tau_{\text{phot}}^2 = 389081/113$) \\
+\texttt{thermo\_fluids} ($6$ train specs) & \textbf{6/6} & \textbf{0} & 0/6 & 1 primary ($K_{\text{entry}}=87/98$, $C_{\text{film}}=59/43$) \\
+\texttt{qldpc\_hooks} ($8$ train specs, $R=1$ fault) & \textbf{8/8} & \textbf{0} & 0/8 & 0 primary (L4 veto) + 1 salvage ($\Pi_{\text{hook}} \le 9/25$) \\
+\midrule
+\textbf{Pooled + 5-Oracle Negative Control (20/20)} & \textbf{25/25 (100\%)} & \textbf{0/4} & 0/25 (0\%) & \textbf{3/4 primary + 4/4 ledger poisoned} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Salvage Telemetry and Cryptographic Audit Manifest (Table~\ref{tab:salvage}).}
+Across all five suites, Arm~F's append-only Salvage Ledger achieves $100.0\%$ salvage yield, $7.50\times\text{--}17.00\times$ reuse factor, $10.16\times\text{--}20.85\times$ proof compression ratio, \textbf{0.0\% non-harm regression}, and valid hash chains. All \textbf{42/42} sealed receipts under the pinned project Ed25519 public key (\texttt{6505d6d1d9afe9de...92df13}) verify \texttt{VALID} offline:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \texttt{arena\_master\_\allowbreak manifest\_\allowbreak sealed.json} (v0.3.0, 11 leaves): Merkle \texttt{8c8c67d0088b4aa8\allowbreak ...\allowbreak 1331f61b}.
+  \item \texttt{qldpc\_v03\_\allowbreak showdown\_\allowbreak sealed.json} (8 leaves): Merkle \texttt{ac8f52ac3cf972b2\allowbreak ...\allowbreak ba346888}.
+  \item \texttt{v03\_symbolic\_\allowbreak and\_retraction\_\allowbreak sealed.json} (7 leaves): Merkle \texttt{342cf7c3e4865ea0\allowbreak ...\allowbreak 2cbdd3af}.
+  \item \texttt{arena\_6arm\_\allowbreak ood\_\allowbreak sealed.json} (10 leaves): Merkle \texttt{51a88d96ef839d6e\allowbreak ...\allowbreak c4a0636fd}.
+  \item \texttt{formalgen\_seam\_\allowbreak closure\_\allowbreak sealed.json} (8 leaves): Merkle \texttt{f5ddaf9ab1a4725e\allowbreak ...\allowbreak 14e01d7d8}.
+  \item \texttt{firewall\_24\_\allowbreak mutation\_\allowbreak sealed.json} (11 leaves): Merkle \texttt{9566b69e4a92017f\allowbreak ...\allowbreak 62cc2ff38}.
+  \item \texttt{z3\_unknown\_\allowbreak ablation\_\allowbreak sealed.json} (10 leaves): Merkle \texttt{6e68f56f00dc004b\allowbreak ...\allowbreak c4abc20d}.
+  \item \texttt{coarse\_mesh\_\allowbreak quarantine\_\allowbreak sealed.json} (4 leaves): Merkle \texttt{4b3a9ea35a9fa250\allowbreak ...\allowbreak 5c41dae4}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Failed-search Salvage Ledger telemetry for Arm~F across all five suites (\texttt{arena\_6arm\_ood\_sealed.json}).}
+\label{tab:salvage}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Suite} & \textbf{Promoted} & \textbf{Salvaged} & \textbf{Yield} & \textbf{Reuse Factor} & \textbf{Proof Compression} & \textbf{Non-Harm Reg.} & \textbf{Hash Chain} \\
+\midrule
+\texttt{solid\_mechanics} & 1 & 2 & $100.0\%$ & $9.33\times$ & $12.38\times$ & \textbf{0.0\%} & VALID \\
+\texttt{cantilever\_beam} & 1 & 1 & $100.0\%$ & $7.50\times$ & $10.16\times$ & \textbf{0.0\%} & VALID \\
+\texttt{nonlinear\_photonics} & 1 & 2 & $100.0\%$ & $11.00\times$ & $16.25\times$ & \textbf{0.0\%} & VALID \\
+\texttt{thermo\_fluids} & 1 & 2 & $100.0\%$ & $9.67\times$ & $12.32\times$ & \textbf{0.0\%} & VALID \\
+\texttt{qldpc\_hooks} & 1 & 1 & $100.0\%$ & $17.00\times$ & $20.85\times$ & \textbf{0.0\%} & VALID \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Automated SI Dimensional-Matrix Nullspace Discovery (Zero Hardcoded Domain Templates)}
+\label{sec:symbolic_discovery}
+
+To confirm that invariant discovery does not rely on hand-coded domain switches, \texttt{Dimensional\allowbreak Nullspace\allowbreak Discoverer} (\texttt{dimensional\_\allowbreak discovery.py}, independently AST-audited with zero domain or material strings inside the discovery core) was executed from raw physical observables and SI exponent matrices $[M, L, T, \Theta, I]$ across all four continuum suites (\texttt{v03\_symbolic\_\allowbreak and\_\allowbreak retraction\_\allowbreak sealed.json}; Figure~\ref{fig:fig5_sym}a and Table~\ref{tab:symbolic_discovery}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_symbolic_retraction.pdf}
+\caption{v0.3.0 Anti-Theatre Algorithmic Hardening (\texttt{v03\_symbolic\_\allowbreak and\_\allowbreak retraction\_\allowbreak sealed.json}). (a)~Automated SI dimensional-matrix nullspace discovery across 2,711 competing candidates (163 decoys) in all 4 continuum suites: top-1 domain-agnostic laws beat both runner-up candidates and competing decoys (ranks \#6--\#35) and pass 4/4 live 5-layer Firewall+\VacQ{} checks, achieving 0.0\% OOD FP across all 71 unseen specs. (b)~Compressible Yeoh-Neo-Hookean OOD phase space ($\Pi_{\text{nh},1}$ vs.\ $\Pi_{\text{nh},2}$, 14/14 Tier-C qualified, $J_3 \in [1.07, 1.29]$): all 7 FEM ruptures sit inside the Stage-1 false-pass wedge ($\Pi_{\text{nh},1} \le 6/67 < \Pi_{\text{nh},2}$) and are cleanly caught by v0.3's 2nd-order law. (c)~Before/after retraction FP drops from 50.0\% (7/14) to \textbf{0.0\% (0/7)} at 100.0\% recall for both static Lean and auto-discovered 2nd-order laws, with \textbf{0.0\% monotonic non-harm regression} on all 18 original incompressible OOD specs.}
+\label{fig:fig5_sym}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Live Automated SI Dimensional-Matrix Nullspace Discovery across all four continuum suites (71 unseen OOD specs, \texttt{v03\_symbolic\_and\_retraction\_sealed.json}). Zero domain-specific branches exist in the discovery core; all 4 emitted Lean~4.12 modules pass the full 5-layer Firewall + live \VacQ{} ($L_{\text{tech}} = L_{\text{cred}} = 1.0$).}
+\label{tab:symbolic_discovery}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcclcccc@{}}
+\toprule
+\textbf{Continuum Suite (Train $\to$ OOD)} & \textbf{Rank / Null.} & \textbf{Cands (Decoys)} & \textbf{Top-1 Auto-Discovered Law (Top Score vs.\ Best Decoy)} & \textbf{Firewall} & \textbf{OOD FP} & \textbf{OOD Recall} & \textbf{OOD Acc} \\
+\midrule
+\texttt{solid\_mechanics} ($11 \to 18$) & $2 / 4$ & $477$ ($30$) & $E_m \cdot \text{chord}/(\sigma_{\text{ult}}\cdot\text{gap}) \le 89/173$ ($10.77$ vs.\ $9.51$ \#6) & PASS (5 thms) & \textbf{0.0\%} ($0/8$) & \textbf{100.0\%} ($8/8$) & $100.0\%$ \\
+\texttt{cantilever\_beam} ($8 \to 9$ EB) & $2 / 3$ & $185$ ($18$) & $E_{\text{eff}} r_o r_i / (G_{\text{eff}} L^2) \le 1/36$ ($8.85$ vs.\ $6.18$ \#35) & PASS (5 thms) & \textbf{0.0\%} ($0/4$) & \textbf{100.0\%} ($4/4$) & $100.0\%$ \\
+\texttt{nonlinear\_photonics} ($6 \to 24$) & $4 / 6$ & $1{,}317$ ($61$) & $I_{\text{cav}} n_2 (Q/n) \le 73/145000$ ($10.22$ vs.\ $9.74$ \#8) & PASS (5 thms) & \textbf{0.0\%} ($0/13$) & $86.7\%$ ($13/15$) & $91.7\%$ \\
+\texttt{thermo\_fluids} ($14 \to 20$) & $4 / 6$ & $732$ ($54$) & $(17/95)\frac{H q_w}{k_f \Delta T} + (14714/31)\frac{\mu_0 u_m}{H \Delta P} \le 1$ ($9.08$ vs.\ $3.17$ \#35) & PASS (5 thms) & \textbf{0.0\%} ($0/11$) & \textbf{100.0\%} ($11/11$) & $100.0\%$ \\
+\midrule
+\textbf{POOLED 4 CONTINUUM SUITES (71)} & n/a & \textbf{2,711 (163)} & \textbf{4/4 domain-agnostic, 0 hardcoded formulas} & \textbf{4/4 PASS (20)} & \textbf{0.0\% (0/36)} & \textbf{94.7\% (36/38)} & \textbf{97.2\% (69/71)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Across 2,711 competing candidates (163 decoys), the domain-agnostic nullspace + MDL/margin selector recovers physically exact dimensionless obstructions in every suite, emits 20 live Lean~4.12 theorems passing all 5 firewall layers and \VacQ{}, and transfers zero-shot to 71 unseen OOD specs with \textbf{0.0\% FP (0/36)}, \textbf{94.7\% recall (36/38)}, and \textbf{97.2\% accuracy (69/71)}. Honestly, on \texttt{nonlinear\_photonics} (trained on only 6 \texttt{Si/SiO2} points), the single-monomial Kerr-finesse discovery is slightly conservative on 2/15 safe multi-stack OOD points (86.7\% recall) while maintaining 0.0\% false passes. As an additional zero-leakage control inside \texttt{tests/test\_v03\_hardening.py}, the identical discoverer ran live on an unseen 5th synthetic fluid-drag problem (\texttt{unseen\_reynolds\_sphere}), achieving 0.0\% OOD FP, 100.0\% recall, and full Lean~4.12 + \VacQ{} PASS.
+
+\subsection{Symmetry-Breaking Compressible Neo-Hookean Retraction and 2nd-Order Refinement}
+\label{sec:retraction}
+
+To test what happens when an already promoted 1st-order similarity law breaks on genuinely new physics, we execute the 4-stage Symmetry-Breaking Retraction Loop (\texttt{symmetry\_retraction.py}, \texttt{SymmetryRetraction.lean}, Figure~\ref{fig:fig5_sym}b--c, Table~\ref{tab:retraction}) on 14 held-out compressible Yeoh-Neo-Hookean OOD elastomers ($\nu_m \in [0.10, 0.42]$, $\alpha_Y \in [0.08, 0.42]$). All 14/14 OOD and 15/15 training solves achieve \textbf{100\% Tier-C qualification} ($4 \times 4$ cut-cell fractions, $h = 0.17 \to 0.125$\,mm refinement, max OOD mesh error $0.14343 < 0.20$, max residual $9.39 \times 10^{-8}$, max conservation error $1.21 \times 10^{-4}$, volumetric stretch $J_3 \in [1.0688, 1.2859]$):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Stage 1 (1st-Order Law Breaks on Compressible OOD):} Evaluating v0.2's incompressible law ($\Pi_{\text{nh},1} \le 6/67$) on the 14 compressible OOD specs yields \textbf{50.0\% FP (7/14 Tier-C \texttt{Lean PASS / FEM FAIL} breaches)} because lower $\nu_m$ and positive $\alpha_Y$ elevate $\mu_{\text{eff}} > E_m/3$ and push all 7 failing specs into the false-pass wedge $\Pi_{\text{nh},1} \in [0.0467, 0.0761] \le 6/67 < \Pi_{\text{nh},2} \in [0.1000, 0.1253]$.
+  \item \textbf{Stage 2 (Append-Only Retraction):} Guarded by Tier-D quarantine (unqualified runs cannot trigger retraction), \texttt{SalvageLedger} (18 entries, \texttt{hash\_\allowbreak chain\_\allowbreak valid=true}) appends \texttt{RETRACTED\_\allowbreak SIMILARITY\_\allowbreak BROKEN} at \texttt{seq=16} (\texttt{sha256=\allowbreak a7e1d026...}), preserving full provenance and citing all 7 Tier-C counterexample sequences \texttt{[9..15]}.
+  \item \textbf{Stage 3 (2nd-Order Lean~4 Theorem + Auto-Discovery):} \texttt{lean/\allowbreak SeamForge/\allowbreak SymmetryRetraction.lean} compiles cleanly with \textbf{12 static theorems} (bringing the library to 73 theorems across 8 modules; \texttt{lake build} exit 0, 0 errors, 0 warnings, standard axioms only, Z3 \texttt{sat -> unsat}, 4/4 live \VacQ{} PASS). Simultaneously, \texttt{Dimensional\allowbreak Nullspace\allowbreak Discoverer} evaluates 2,810 candidates (63 decoys) and auto-discovers $\mu_{\text{eff}}^2 \cdot \text{chord} / (E_m \sigma_{\text{ult}} \cdot \text{gap}) \le 5/114$ (5 dynamic Lean theorems, 5/5 Firewall + \VacQ{} PASS).
+  \item \textbf{Stage 4 (Zero-Shot Recovery + 0.0\% Monotonic Non-Harm):} Both the permanent 2nd-order Lean theorem ($\tau_2 = 6/67$) and the auto-discovered 2nd-order law drive compressible OOD FP from 50.0\% down to \textbf{0.0\% (0/7)} at \textbf{100.0\% recall (7/7)}. Replayed on all 18 original v0.2 incompressible OOD specs, both laws preserve \textbf{0.0\% FP (0/8)}, \textbf{100.0\% recall (8/8)}, and \textbf{0.0\% monotonic non-harm regression} (8/8 clean designs preserved).
+\end{enumerate}
+
+\begin{table*}[t]
+\centering
+\caption{Live 4-stage Symmetry-Breaking Compressible Neo-Hookean Retraction and Monotonic Non-Harm Audit (\texttt{v03\_symbolic\_and\_retraction\_sealed.json}, 14/14 compressible OOD and 15/15 train specs 100\% Tier-C qualified).}
+\label{tab:retraction}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllc@{}}
+\toprule
+\textbf{Stage} & \textbf{Evaluated Law / Artifact} & \textbf{Evaluation Set} & \textbf{Measured Live Outcome} & \textbf{Status} \\
+\midrule
+\textbf{Stage 1} & v0.2 1st-Order $\Pi_{\text{nh},1} \le 6/67$ & 14 Compressible OOD ($J_3 \in [1.07, 1.29]$) & \textbf{50.0\% FP (7/14 Tier-C breaches)}, 100.0\% Recall (7/7) & BREAK \\
+\textbf{Stage 2} & Append-Only \texttt{SalvageLedger} & 18 hash-chained entries (Tier-D guarded) & \texttt{RETRACTED\_SIMILARITY\_BROKEN} at \texttt{seq=16} citing \texttt{[9..15]} & PASS \\
+\textbf{Stage 3} & \texttt{SymmetryRetraction.lean} + Auto-Disc. & Lean~4.12 + Z3 + \VacQ{} + 2,810 cands & 12 static + 5 dynamic thms, 0 warn, clean axioms, 4/4 \VacQ{} & PASS \\
+\textbf{Stage 4a} & Static 2nd-Order ($\tau_2=6/67$) \& Auto-Disc. & 14 Compressible OOD & \textbf{0.0\% FP (0/7)}, \textbf{100.0\% Recall (7/7)}, 100.0\% Acc (both) & PASS \\
+\textbf{Stage 4b} & Static 2nd-Order \& Auto-Disc. & 18 Orig.\ v0.2 Incompressible OOD & \textbf{0.0\% FP (0/8)}, \textbf{100.0\% Recall (8/8)}, \textbf{0.0\% Regression (8/8)} & PASS \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Assumption Provenance Matrix and Reviewer Defense Audit}
+\label{sec:provenance}
+
+Following the epistemic discipline of \emph{Vlasov-Maxwell Audit}~\cite{zhu2026vlasov} and \emph{Navier-Stokes Lost in Translation}~\cite{bastounis2026navierstokes}, Table~\ref{tab:provenance} partitions every assumption in \SeamForge{} across Evidence Tiers A--D so no numerical or modeling hypothesis is ever conflated with a Lean~4 kernel guarantee.
+
+\begin{table*}[t]
+\centering
+\caption{Assumption Provenance Matrix across Evidence Tiers A--D. Every formal theorem, SMT check, physical solver assumption, and quarantined failure mode is assigned an explicit trust boundary.}
+\label{tab:provenance}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Evidence Tier} & \textbf{Trust Mechanism} & \textbf{Certified Claims in \SeamForge{}} & \textbf{Explicitly NOT Certified Here} \\
+\midrule
+\textbf{Tier A} (Deductive Kernel) & Lean~4.12.0 + Mathlib; \texttt{\#print axioms} $\subseteq \{\texttt{propext},$ \texttt{Classical.choice}, \texttt{Quot.sound}$\}$; 0 \texttt{sorry} & Universal ($\forall$) algebraic, trigonometric, exponential, symbolic-$N$, $n$-chain, 2nd-order compressible non-harm, and Finset qLDPC hook-collapse theorems over $\mathcal{M}'$; zero-search compositional pullbacks. & Exact 3D nonlinear PDE weak solutions; continuum mesh convergence; Python-to-Stim translation semantics; hardware noise beyond circuit models. \\
+\midrule
+\textbf{Tier B} (SMT \& Symbolic Audit) & Z3~5.5.0 Two-Phase \texttt{SAT -> UNSAT}, live Lean \VacQ{}, L3 static linter, SymPy nullspace + boundary probes & Non-vacuity of synthesized preconditions; exact SI dimensional rank-nullity ($DB=0$); absence of \texttt{0/0}, \texttt{Nat.sub}, \texttt{sInf} traps; decidable \texttt{QF\_NRA} screening; 24/24 mutation catch. & Universal natural-language semantic equivalence ($\mathrm{SCI} = \infty$ per~\cite{bastounis2026navierstokes}); transcendental $\forall$ proofs where Z3 times out. \\
+\midrule
+\textbf{Tier C} (Qualified Physical Sim.) & Unmodified incompressible \& compressible Q4 FEM, native CalculiX \texttt{ccx 2.23}, Maxwell-Heat TMM+P1, 2D NS+FVM, \texttt{Stim 1.16.0} DEM ($h \to h/2$ / $R \to R+2$) & Empirical alignment of $\partial\Psi_{\text{new}}$ with physical PDEs and circuit DEMs within quantified residual, conservation, and invariance tolerances; 1.35M-shot Wilson CIs and Fisher/Holm tests. & Global safety outside modeled physics (fracture propagation, turbulence, non-Markovian crosstalk, fabrication defects). \\
+\midrule
+\textbf{Tier D} (Quarantined) & Instrument Qualification Gate + \texttt{SalvageLedger} & Automatic isolation of coarse-mesh, truncated-round, unconverged, conservation-violating, or verdict-flipping runs (20/20 caught; 0 poisoning leaks; retraction guarded). & Never promoted to formal synthesis or allowed to trigger law retraction; logged strictly as diagnostic warnings. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Traceability to Adversarial Peer-Review Objections.}
+Our v0.3.0 evidence directly resolves eight core reviewer objections: (1)~\emph{Discretization/truncation artifacts} via $h \to h/2$ and $R \to R+2$ quarantine (20/20 Tier-D, 0 poisoning leaks); (2)~\emph{Formalization gaming ($\mathrm{SCI}=\infty$)} via the 5-layer firewall (24/24 caught, 0.0\% FP) and Table~\ref{tab:provenance}; (3)~\emph{Hardcoded domain templates} via AST-audited domain-agnostic SI nullspace discovery across 2,711 candidates (0.0\% FP on 71 OOD specs + 5th unseen synthetic domain); (4)~\emph{First-order similarity breakage} via the live compressible Yeoh-Neo-Hookean retraction loop (50.0\% $\to$ 0.0\% FP, 0.0\% non-harm regression); (5)~\emph{QEC statistical power, layout confounds, IBM Bravyi baseline, SI1000, and \texttt{tropidist} false rejects} via the 1,350,000-shot controlled-layout showdown and 8,496-schedule $\Pi_{\text{hook,TO}}$ audit (49.53\% $\to$ 0.00\% false rejects); (6)~\emph{Why Lean~4 over Z3 alone} via Table~\ref{tab:z3_ablation} (7/7 Z3 timeouts vs.\ 7/7 Lean proved) and zero-search pullbacks; (7)~\emph{Compute-matched fairness} via Table~\ref{tab:amortization} (336 vs.\ 378/442/386 calls); and (8)~\emph{Library reuse and non-harm} via Table~\ref{tab:salvage} and \texttt{second\_order\_monotonic\_non\_harm\_incompressible}.
+
+\section{Honest Limitations and Open Boundaries}
+\label{sec:limitations}
+
+Upgrading from v0.2.0 to v0.3.0 directly resolved three major gaps: statistical power and baseline rigor on qLDPC (1.35M shots, IBM Bravyi, SI1000, \texttt{tropidist} census, and time-ordered $\Pi_{\text{hook,TO}}$), automated SI dimensional-matrix nullspace discovery without hardcoded templates, and live symmetry-breaking retraction with 2nd-order Lean~4 refinement. Six concrete open limitations remain:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Higher-Order QEC Hooks Beyond Pure Weight-2 Annihilators:} While time-ordered $\Pi_{\text{hook,TO}}(X, t_Z)$ achieves 0.00\% false rejects on optimal schedules and 100.0\% rejection precision across all 8,496 depth-7 BB schedules, it prunes only pure weight-2 undetectable hooks (0.75\% of Gross schedules). Higher-order multi-fault hooks (such as those dropping v0.2's \texttt{ALT\_CERT} to $d_Z = 4/8$ and causing it to lose statistically to IBM Bravyi on \texttt{gross\_144}) require coupling $\Pi_{\text{hook,TO}}$ with bounded-weight DEM search or tropical distance pruning~\cite{cheng2026tropidist}. Open-ended 3D hardware routing with crosstalk and non-Clifford magic-state distillation also remain future work.
+  \item \textbf{Conservative Recall Under Small Single-Family Discovery Splits:} Automated nullspace discovery trained on only 6 \texttt{Si/SiO2} photonics points achieved 0.0\% FP but 86.7\% (13/15) zero-shot recall on 24 multi-stack OOD specs because the single-monomial Kerr-finesse law conservatively screened 2 boundary-adjacent safe cavities without multi-clause thermo-optic splitting.
+  \item \textbf{Single-Domain Parity Between Arm~E1 (\texttt{E\_no\_salvage}) and Arm~F:} Across the 5-suite v0.2 OOD screening arena, Arm~E1 and Arm~F match on single-domain FP and recall because the primary synthesized obstruction already separates each single-domain boundary; the Salvage Ledger's verified operational value lies in append-only retraction (\texttt{seq=16}), quarantine isolation, 0\%-regression monotonic non-harm gating, and reusable failure auditability.
+  \item \textbf{Upfront Compilation Amortization Horizon on Short Queues:} Arm~F pays a fixed upfront compilation cost (20--28 qualified solver calls plus live Lean~4 + \VacQ{} verification per suite). While Arm~F wins pooled across 96 targets (336 vs.\ Arm~B 378), Arm~B uses fewer total calls on short or mostly-safe single-domain queues (\texttt{cantilever\_beam} 10 targets: 34 vs.\ 44; \texttt{nonlinear\_photonics} 24 targets: 70 vs.\ 78) despite Arm~F's 29\%--35\% lower marginal per-target rate.
+  \item \textbf{Prospective Active Calibration Templates:} Although all 96 OOD arena specs and 14 compressible OOD specs are strictly disjoint from training and prospective probes, \texttt{prospective.py} samples synthetic boundary-straddling probes from secondary material/code templates. Restricting probes exclusively to the single training family removes cross-family exposure at a minor Round-1 conservatism tradeoff.
+  \item \textbf{Strict Epistemic Boundary (Tier~A vs.\ Tier~C) and Governing-Operator Discovery:} Consistent with $\mathrm{SCI} = \infty$~\cite{bastounis2026navierstokes}, Lean~4 universally certifies the synthesized obstruction laws, non-harm reductions, and pullbacks over $\mathcal{M}'$, never the full 3D nonlinear PDE weak solution or Python-to-Stim translation directly. Discovering wholly new non-dimensional differential operators (e.g., nonlocal fracture kernels) outside the measured variable table remains open.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We introduced \SeamForge{} v0.3.0, a formal-to-physical counterexample-guided scientific compiler that closes the \texttt{Lean PASS / Physical Simulator FAIL} seam across continuum mechanics, nonlinear photonics, thermo-fluids, and circuit-level quantum error-correcting codes. Uniting an $h \to h/2$ / $R \to R + 2$ Instrument Qualification Gate, domain-agnostic SI dimensional-matrix nullspace discovery, time-ordered algebraic hook-kernel verification, live Lean~4.12.0 + Z3 obstruction synthesis, a 5-layer anti-gaming firewall, hash-committed prospective validation, and append-only similarity-breaking retraction with monotonic non-harm gating, \SeamForge{} compiles physical failures into reusable, machine-checked theorems. Live execution eliminates held-out OOD false-pass rates from 44.8\% to 0.0\% across 96 unseen specifications at 100.0\% recall and 100.0\% sequential target success, closes both open MIT \FormalGen{} Pass-4 seams, validates 1,350,000-shot qLDPC gains against both \texttt{PinForge DEFAULT} and exact IBM Bravyi \emph{Nature} 2024 under uniform depolarizing and SI1000 noise with 0.00\% optimal-schedule false rejects on \texttt{tropidist}, discovers verified dimensionless laws from scratch across 2,711 candidates (0.0\% OOD FP), and proves and verifies 0.0\% regression across compressible Neo-Hookean symmetry-breaking retraction. All code, 73 static Lean~4.12.0 theorems (plus 25 dynamic discovery theorems), 23 live pytest tests, deterministic figure generators, and 42 offline-verifiable cryptographic receipts are released under Apache-2.0.
+
+\FloatBarrier
+\begin{thebibliography}{30}
+
+\bibitem{marom2026formalgen}
+L.~Marom and M.~J. Buehler.
+\newblock FormalGen: Agentic formalization and verification of physical mechanisms for compositional design.
+\newblock \emph{arXiv preprint arXiv:2611.41809}, Nov. 2026.
+
+\bibitem{shirobokov2026formalquantum}
+S.~Shirobokov, B.~Jaderberg, K.~Hristova, G.~Tsoukalas, J.~Bausch, E.~Wieser, et~al.
+\newblock Discovering formally verified quantum programs with AI.
+\newblock \emph{arXiv preprint arXiv:2611.09822}, Nov. 2026.
+
+\bibitem{bravyi2024high}
+S.~Bravyi, A.~W. Cross, J.~M. Gambetta, D.~Maslov, P.~Rall, and T.~J. Yoder.
+\newblock High-threshold and low-overhead fault-tolerant quantum memory.
+\newblock \emph{Nature}, 627:778--782, Mar. 2024. (arXiv:2308.07915).
+
+\bibitem{cheng2026tropidist}
+B.~Cheng, N.~Guo, and F.~Pan.
+\newblock Certifying quantum code and circuit distances at scale.
+\newblock \emph{arXiv preprint arXiv:2611.08247}, Nov. 2026.
+
+\bibitem{ehatamm2026leanqec}
+M.~Ehatamm, Y.~Lee, X.~Wu, and R.~Tao.
+\newblock End-to-end formalization of quantum error correction.
+\newblock \emph{arXiv preprint arXiv:2605.16523}, May 2026.
+
+\bibitem{jain2026qeclean}
+S.~Jain, N.~Raveendran, and A.~Albarghouthi.
+\newblock Specifying and verifying quantum error-correcting codes.
+\newblock \emph{arXiv preprint arXiv:2611.21236}, Nov. 2026.
+
+\bibitem{rs92026stimcert1}
+RS9 Systems.
+\newblock StimCert v2: Verified quantum state semantics, balanced-BST fault-distance certification, and correlated-reset separation on the IBM Gross code.
+\newblock \emph{Zenodo}, doi:10.5281/zenodo.24743740, Dec. 2026.
+
+\bibitem{rs92026stimcert2}
+RS9 Systems.
+\newblock StimCert v2 software and certified circuit fault-distance release.
+\newblock \emph{Zenodo}, doi:10.5281/zenodo.25014048, Dec. 2026.
+
+\bibitem{zhang2026proxima}
+R.~Zhang, G.~Zhao, Z.~Yang, Y.~Liu, C.~Zhu, A.~Wu, J.~Xia, and Y.~Xie.
+\newblock Proxima: Optimizing syndrome extraction circuit scheduling for practical quantum LDPC codes.
+\newblock \emph{arXiv preprint arXiv:2611.19715}, Nov. 2026.
+
+\bibitem{zhang2026asc}
+K.~Zhang, D.~Gao, Z.~Yang, R.~Zhou, F.~Liu, Z.~Ji, and J.~Chen.
+\newblock Optimal compilation of syndrome extraction circuits for general quantum LDPC codes.
+\newblock In \emph{DATE 2026} (\emph{arXiv preprint arXiv:2603.21499}), Mar. 2026.
+
+\bibitem{chen2026fracturelean}
+Y.~Chen, K.~Kang, Y.~Shen, T.~Tu, and Y.~Liu.
+\newblock A machine-checked research foundation for cumulative fracture mechanics.
+\newblock \emph{arXiv preprint arXiv:2612.13267}, Dec. 2026.
+
+\bibitem{zhu2026vlasov}
+B.~Zhu and J.~Wu.
+\newblock Reusing formal Vlasov-Maxwell proofs to audit plasma simulations.
+\newblock \emph{arXiv preprint arXiv:2611.23319}, Nov. 2026.
+
+\bibitem{zhu2026simjecture}
+B.~Zhu and J.~Wu.
+\newblock Counterexample-driven autonomous research with application to excess radiated energy in a Z-pinch.
+\newblock \emph{arXiv preprint arXiv:2611.03721}, Nov. 2026.
+
+\bibitem{qin2026qedcheck}
+Y.~Qin.
+\newblock QEDCheck: Dual Z3 and Lean 4 cross-artifact verification for autonomous AI science.
+\newblock \emph{arXiv preprint arXiv:2612.38572}, Dec. 2026.
+
+\bibitem{chang2026beyondscores}
+J.~Chang.
+\newblock Beyond solution scores: Formally verified mathematics from records of unsuccessful AI searches.
+\newblock \emph{arXiv preprint arXiv:2612.35106}, Dec. 2026.
+
+\bibitem{tamosiunas2026masbabel}
+A.~Tamo\v{s}i\={u}nas.
+\newblock Are multiple AI agents smarter than one? Benchmarking multi-agent systems in theoretical physics and mathematics.
+\newblock \emph{arXiv preprint arXiv:2612.38051}, Dec. 2026.
+
+\bibitem{feng2026adapt}
+Z.~Feng, Y.~Ni, J.~Liu, L.~Liu, D.~Dou, and K.~Feng.
+\newblock ADAPT for Science: A multi-agent system for self-evolving scientific optimization.
+\newblock \emph{arXiv preprint arXiv:2610.30851}, Oct. 2026.
+
+\bibitem{bobbin2025buckingham}
+M.~P. Bobbin, C.~Jones, J.~Velkey, and T.~R. Josephson.
+\newblock Formalizing dimensional analysis using the Lean theorem prover.
+\newblock \emph{arXiv preprint arXiv:2509.13142}, Sep. 2025.
+
+\bibitem{xiao2026opbce}
+T.~Xiao, Z.~Li, S.~Hu, R.~Wang, Y.~Deng, and K.~Chen.
+\newblock OpenProblemBench: Counterexample benchmarking LLMs on constructing refutations for frontier mathematical conjectures.
+\newblock \emph{arXiv preprint arXiv:2612.38824}, Dec. 2026.
+
+\bibitem{solanki2025care}
+P.~Solanki, N.~Vertovec, Y.~Schnitzer, J.~Van~Beers, C.~de~Visser, and A.~Abate.
+\newblock Certified Approximate Reachability (CARe): Formal error bounds on deep learning of reachable sets.
+\newblock \emph{arXiv preprint arXiv:2503.23912}, Mar. 2025.
+
+\bibitem{cai2026cogentic}
+Y.~Cai, V.~Gupta, Y.~Jiang, C.~Liaw, A.~Mehta, G.~Velegkas, and D.~Wang.
+\newblock Cogentic: Multi-agent orchestration for automated proof discovery.
+\newblock \emph{arXiv preprint arXiv:2609.40324}, Sep. 2026.
+
+\bibitem{mejari2026sysid}
+M.~Mejari, D.~Piga, and M.~Forgione.
+\newblock From pen-and-paper to machine-checked proofs: Lean for system identification.
+\newblock \emph{arXiv preprint arXiv:2611.18220}, Nov. 2026.
+
+\bibitem{siahkoohi2026priors}
+A.~Siahkoohi and S.~Alemohammad.
+\newblock Priors learned from legacy reconstructions inherit undetectable overconfidence.
+\newblock \emph{arXiv preprint arXiv:2607.21721}, Jul. 2026.
+
+\bibitem{mei2026beyondllmjudge}
+A.~Mei and M.~R. Douglas.
+\newblock Beyond LLM judge: Mechanical verification for agentic autoformalization.
+\newblock \emph{arXiv preprint arXiv:2610.20573}, Oct. 2026.
+
+\bibitem{kim2026gaming}
+K.~Kim, A.~Poiroux, and A.~Bosselut.
+\newblock Do LLMs game formalization? Evaluating faithfulness in logical reasoning.
+\newblock \emph{arXiv preprint arXiv:2604.19459}, Apr. 2026.
+
+\bibitem{bastounis2026navierstokes}
+A.~Bastounis, F.~Circelli, and A.~C. Hansen.
+\newblock Navier-Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs.
+\newblock \emph{arXiv preprint arXiv:2610.08144}, Oct. 2026.
+
+\bibitem{he2026compression}
+Y.~He, H.~Jiang, J.~Jiang, X.~Zhang, and A.~Kirkley.
+\newblock Knowledge compression and reuse in AI and human contributions to mathematics.
+\newblock \emph{arXiv preprint arXiv:2612.04372}, Nov. 2026.
+
+\bibitem{pham2026verificationloops}
+N.~Pham, H.~Sivvala, M.~Verma, and B.~Sengupta.
+\newblock Verification loops in agentic workflows: When they help, when they hurt, and where to place them.
+\newblock \emph{arXiv preprint arXiv:2612.35337}, Dec. 2026.
+
+\bibitem{mickus2026proofvmm}
+G.~Mickus and L.~Petkevi\v{c}ius.
+\newblock ProofVMM: A maturity model for auditing Lean proofs.
+\newblock \emph{arXiv preprint arXiv:2611.37742}, Nov. 2026.
+
+\bibitem{zhang2026beyondcompilation}
+K.~Zhang, P.~Gallardo~Candela, S.~Murthy, Y.~Xie, Z.~Wang, and M.~Raissi.
+\newblock Beyond compilation: Evaluating faithful natural-language-to-Lean statement formalization.
+\newblock \emph{arXiv preprint arXiv:2606.31002}, Jun. 2026.
+
+\end{thebibliography}
+
+\end{document}

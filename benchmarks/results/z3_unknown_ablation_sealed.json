@@ -1,0 +1,144 @@
+{
+  "payload": {
+    "cases": [
+      {
+        "case_id": "ABL-1",
+        "category": "Transcendental sin/cos (Solid)",
+        "description": "Universal fiber-rotation chord identity (sin \u03b8\u2080-sin \u03b8\u2081)\u00b2+(cos \u03b8\u2081-cos \u03b8\u2080)\u00b2 = 2(1-cos(\u03b8\u2080-\u03b8\u2081)) \u2264 4",
+        "lean_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lean_axioms_clean": true,
+        "lean_status": "PROVED",
+        "lean_theorem": "SeamForge.NonlinearAblation.ablation_1_universal_fiber_chord_trig_identity",
+        "z3_reason": "timeout",
+        "z3_status": "timeout",
+        "z3_time_ms": 1753.59
+      },
+      {
+        "case_id": "ABL-2",
+        "category": "Transcendental exp (Thermo-Fluids)",
+        "description": "Universal Arrhenius viscosity Pad\u00e9 envelope \u03bc\u2080 exp(-\u03b2 \u0394T) \u2264 \u03bc\u2080/(1+\u03b2 \u0394T)",
+        "lean_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lean_axioms_clean": true,
+        "lean_status": "PROVED",
+        "lean_theorem": "SeamForge.NonlinearAblation.ablation_2_universal_arrhenius_viscosity_pade",
+        "z3_reason": "timeout",
+        "z3_status": "timeout",
+        "z3_time_ms": 1588.1
+      },
+      {
+        "case_id": "ABL-3",
+        "category": "Transcendental exp (Thermo-Fluids)",
+        "description": "Universal Arrhenius quadratic thermal-runaway bound a(1+bx+(bx)\u00b2/4) \u2264 a exp(bx)",
+        "lean_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lean_axioms_clean": true,
+        "lean_status": "PROVED",
+        "lean_theorem": "SeamForge.NonlinearAblation.ablation_3_universal_arrhenius_quadratic_exp",
+        "z3_reason": "timeout",
+        "z3_status": "timeout",
+        "z3_time_ms": 1709.9
+      },
+      {
+        "case_id": "ABL-4",
+        "category": "Symbolic Exponent \u2200 N:\u2115 (Photonics)",
+        "description": "Universal DBR mirror-pair ratio monotonicity 1 \u2264 (nH/nL)^(2N) < (nH/nL)^(2(N+1))",
+        "lean_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lean_axioms_clean": true,
+        "lean_status": "PROVED",
+        "lean_theorem": "SeamForge.NonlinearAblation.ablation_4_universal_dbr_mirror_pair_induction",
+        "z3_reason": "timeout",
+        "z3_status": "timeout",
+        "z3_time_ms": 1514.47
+      },
+      {
+        "case_id": "ABL-5",
+        "category": "Symbolic Exponent \u2200 N:\u2115 (Photonics)",
+        "description": "Universal DBR quarter-wave reflectivity strict monotonicity R(N) < R(N+1)",
+        "lean_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lean_axioms_clean": true,
+        "lean_status": "PROVED",
+        "lean_theorem": "SeamForge.NonlinearAblation.ablation_5_universal_dbr_reflectivity_monotone",
+        "z3_reason": "timeout",
+        "z3_status": "timeout",
+        "z3_time_ms": 1525.65
+      },
+      {
+        "case_id": "ABL-6",
+        "category": "Arbitrary-Length \u2200 n:\u2115 Induction",
+        "description": "Arbitrary n-stage compositional physical morphism chain admissibility preservation",
+        "lean_axioms": [],
+        "lean_axioms_clean": true,
+        "lean_status": "PROVED",
+        "lean_theorem": "SeamForge.NonlinearAblation.ablation_6_universal_n_stage_chain_preservation",
+        "z3_reason": "timeout",
+        "z3_status": "timeout",
+        "z3_time_ms": 1516.2
+      },
+      {
+        "case_id": "ABL-7",
+        "category": "Inductive \u2200 m:\u2115 QEC Hook Collapse (qLDPC)",
+        "description": "Universal odd surface-code (d=2m+1) half-distance hook collapse & prob^(t_ideal+1) < prob^(t_circ+1)",
+        "lean_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "lean_axioms_clean": true,
+        "lean_status": "PROVED",
+        "lean_theorem": "SeamForge.NonlinearAblation.ablation_7_universal_qldpc_surface_hook_suppression_collapse",
+        "z3_reason": "timeout",
+        "z3_status": "timeout",
+        "z3_time_ms": 1547.44
+      }
+    ],
+    "lean_compile_time_s": 16.823,
+    "lean_exit_code": 0,
+    "lean_file": "/Users/dicoangelo/.gemini/antigravity/scratch/seamforge/lean/SeamForge/NonlinearAblation.lean",
+    "lean_proved_count": 7,
+    "qfnra_decidable_control": {
+      "case_id": "CTRL-1",
+      "description": "Fixed-degree QF_NRA Neo-Hookean biaxial lower bound (quantifier-free Skolemized)",
+      "note": "Demonstrates SeamForge's dual-engine split: Z3 handles fast QF_NRA witness/SAT checks; Lean 4 certifies universal transcendental, symbolic-exponent, and inductive theorems where Z3 returns unknown/timeout.",
+      "z3_reason": "z3 returned unsat",
+      "z3_status": "unsat",
+      "z3_time_ms": 16.99
+    },
+    "total_cases": 7,
+    "z3_timeout_ms": 1500,
+    "z3_unknown_or_timeout_count": 7,
+    "z3_version": "5.5.0"
+  },
+  "receipt": {
+    "artifact_type": "z3_unknown_ablation",
+    "external_leaves": false,
+    "key_id": "seamforge-arena-v0.2.0",
+    "leaf_count": 10,
+    "merkle_root_hex": "6e68f56f00dc004b59111a8d972dff453d0e87596c5ebdef479cd6b4c4abc20d",
+    "payload_sha256": "b526aac4e37e8b1de7c6b1bbe9e8c2401f75e6e5b6dff1ba471b7c9958c7bb7f",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "7d08342ae534e49e6f3cac4b390613029c54b335408fbf696bb4af55c91c55290590ee8584af397d481e6ea40a74b12cb465a2d123111d15c4a2cc5d9d9c8806",
+    "timestamp_utc": "2026-12-25T05:32:42Z"
+  }
+}

@@ -1,0 +1,43 @@
+"""Cryptographic RFC 8032 Ed25519 + RFC 6962 SHA-256 Merkle receipts for SeamForge."""
+
+from .merkle_ed25519 import (
+    Ed25519KeyPair,
+    VerificationReport,
+    canonical_json_bytes,
+    compute_merkle_proof,
+    compute_merkle_root,
+    ed25519_public_key,
+    ed25519_sign,
+    ed25519_verify,
+    merkle_leaf_hash,
+    merkle_node_hash,
+    seal_document,
+    seal_file,
+    seal_jsonl_ledger,
+    sha256_hex,
+    verify_document,
+    verify_file,
+    verify_jsonl_ledger,
+    verify_merkle_proof,
+)
+
+__all__ = [
+    "Ed25519KeyPair",
+    "VerificationReport",
+    "canonical_json_bytes",
+    "compute_merkle_proof",
+    "compute_merkle_root",
+    "ed25519_public_key",
+    "ed25519_sign",
+    "ed25519_verify",
+    "merkle_leaf_hash",
+    "merkle_node_hash",
+    "seal_document",
+    "seal_file",
+    "seal_jsonl_ledger",
+    "sha256_hex",
+    "verify_document",
+    "verify_file",
+    "verify_jsonl_ledger",
+    "verify_merkle_proof",
+]

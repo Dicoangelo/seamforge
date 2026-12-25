@@ -1,0 +1,431 @@
+{
+  "payload": {
+    "arm_F_vs_arm_E2_poisoning": {
+      "nonlinear_photonics": {
+        "arm_E2_poisoned_bounds": {
+          "tau_bd": {
+            "denominator": 25,
+            "description": "Dimensionless dielectric breakdown field-squared ceiling",
+            "name": "tau_bd",
+            "numerator": 9,
+            "value": 0.36
+          },
+          "tau_phot_sq": {
+            "denominator": 113,
+            "description": "Dimensionless Lorentzian detuning+absorption ceiling (1 + Xi_crit)^2",
+            "name": "tau_phot_sq",
+            "numerator": 389081,
+            "value": 3443.1946902654868
+          }
+        },
+        "arm_E2_poisoned_lemmas": 1,
+        "arm_E2_quarantined": 0,
+        "arm_F_poisoned_lemmas": 0,
+        "arm_F_quarantined": 6,
+        "train_specs_count": 6
+      },
+      "qldpc_hooks": {
+        "arm_E2_poisoned_bounds": {},
+        "arm_E2_poisoned_lemmas": 0,
+        "arm_E2_quarantined": 0,
+        "arm_F_poisoned_lemmas": 0,
+        "arm_F_quarantined": 8,
+        "train_specs_count": 8
+      },
+      "solid_mechanics": {
+        "arm_E2_poisoned_bounds": {
+          "K_sq": {
+            "denominator": 7,
+            "description": "Squared tip-chord strain concentration factor (1 / tau_nh_chord)",
+            "name": "K_sq",
+            "numerator": 163,
+            "value": 23.285714285714285
+          },
+          "tau_nh_chord": {
+            "denominator": 163,
+            "description": "Dimensionless Neo-Hookean chord-shear rupture ceiling",
+            "name": "tau_nh_chord",
+            "numerator": 7,
+            "value": 0.04294478527607362
+          }
+        },
+        "arm_E2_poisoned_lemmas": 1,
+        "arm_E2_quarantined": 0,
+        "arm_F_poisoned_lemmas": 0,
+        "arm_F_quarantined": 5,
+        "train_specs_count": 5
+      },
+      "thermo_fluids": {
+        "arm_E2_poisoned_bounds": {
+          "C_film": {
+            "denominator": 43,
+            "description": "Graetz-Leveque developing wall-film thermal superheat multiplier",
+            "name": "C_film",
+            "numerator": 59,
+            "value": 1.372093023255814
+          },
+          "K_entry": {
+            "denominator": 98,
+            "description": "Shah-London dimensionless developing inertial entry-loss coefficient",
+            "name": "K_entry",
+            "numerator": 87,
+            "value": 0.8877551020408163
+          }
+        },
+        "arm_E2_poisoned_lemmas": 1,
+        "arm_E2_quarantined": 0,
+        "arm_F_poisoned_lemmas": 0,
+        "arm_F_quarantined": 6,
+        "train_specs_count": 6
+      }
+    },
+    "elapsed_s": 200.66,
+    "negative_control_20": {
+      "passed": true,
+      "poisoning_leaks": 0,
+      "quarantine_rate": 1.0,
+      "quarantined_cases": 20,
+      "records": [
+        {
+          "conservation_error": 5.453060062496441e-09,
+          "domain": "solid_mechanics",
+          "evidence_tier": "D",
+          "fault_mode": "coarse_mesh",
+          "mesh_convergence_error": 0.2743271508139588,
+          "qualified": false,
+          "quarantine_reasons": [
+            "mesh_convergence_exceeds_tol(0.2743 > 0.2000)"
+          ],
+          "residual": 5.258932216862713e-08,
+          "spec_id": "train_smp_tiny_53to50",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): mesh_convergence_exceeds_tol(0.2743 > 0.2000)"
+        },
+        {
+          "conservation_error": 0.0003512761246008404,
+          "domain": "solid_mechanics",
+          "evidence_tier": "D",
+          "fault_mode": "unconverged_newton",
+          "mesh_convergence_error": 0.009622860363305664,
+          "qualified": false,
+          "quarantine_reasons": [
+            "coarse_solver_not_converged(res=1.500e-01)",
+            "residual_exceeds_tol(1.500e-01 > 1.000e-04)"
+          ],
+          "residual": 0.15,
+          "spec_id": "train_smp_tiny_53to50",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): coarse_solver_not_converged(res=1.500e-01), residual_exceeds_tol(1.500e-01 > 1.000e-04)"
+        },
+        {
+          "conservation_error": 0.25,
+          "domain": "solid_mechanics",
+          "evidence_tier": "D",
+          "fault_mode": "conservation_violation",
+          "mesh_convergence_error": 0.009623083761269486,
+          "qualified": false,
+          "quarantine_reasons": [
+            "conservation_error_exceeds_tol(2.500e-01 > 2.000e-02)"
+          ],
+          "residual": 7.990511329977511e-08,
+          "spec_id": "train_smp_tiny_53to50",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): conservation_error_exceeds_tol(2.500e-01 > 2.000e-02)"
+        },
+        {
+          "conservation_error": 5.453060062496441e-09,
+          "domain": "solid_mechanics",
+          "evidence_tier": "D",
+          "fault_mode": "spurious_coarse_failure",
+          "mesh_convergence_error": 0.2743271508139588,
+          "qualified": false,
+          "quarantine_reasons": [
+            "mesh_convergence_exceeds_tol(0.2743 > 0.2000)",
+            "verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+          ],
+          "residual": 5.258932216862713e-08,
+          "spec_id": "train_smp_tiny_53to50",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): mesh_convergence_exceeds_tol(0.2743 > 0.2000), verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+        },
+        {
+          "conservation_error": 0.0,
+          "domain": "cantilever_beam",
+          "evidence_tier": "D",
+          "fault_mode": "coarse_mesh",
+          "mesh_convergence_error": 0.2264527038891856,
+          "qualified": false,
+          "quarantine_reasons": [
+            "mesh_convergence_exceeds_tol(0.2265 > 0.0250)",
+            "verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+          ],
+          "residual": 0.0,
+          "spec_id": "train_bamboo_L800_aligned",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): mesh_convergence_exceeds_tol(0.2265 > 0.0250), verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+        },
+        {
+          "conservation_error": 0.0,
+          "domain": "cantilever_beam",
+          "evidence_tier": "D",
+          "fault_mode": "unconverged_newton",
+          "mesh_convergence_error": 0.0031805947212271914,
+          "qualified": false,
+          "quarantine_reasons": [
+            "coarse_solver_not_converged(res=1.500e-01)",
+            "residual_exceeds_tol(1.500e-01 > 1.000e-04)"
+          ],
+          "residual": 0.15,
+          "spec_id": "train_bamboo_L800_aligned",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): coarse_solver_not_converged(res=1.500e-01), residual_exceeds_tol(1.500e-01 > 1.000e-04)"
+        },
+        {
+          "conservation_error": 0.25,
+          "domain": "cantilever_beam",
+          "evidence_tier": "D",
+          "fault_mode": "conservation_violation",
+          "mesh_convergence_error": 0.0031805947212271914,
+          "qualified": false,
+          "quarantine_reasons": [
+            "conservation_error_exceeds_tol(2.500e-01 > 1.000e-03)"
+          ],
+          "residual": 0.0,
+          "spec_id": "train_bamboo_L800_aligned",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): conservation_error_exceeds_tol(2.500e-01 > 1.000e-03)"
+        },
+        {
+          "conservation_error": 0.0,
+          "domain": "cantilever_beam",
+          "evidence_tier": "D",
+          "fault_mode": "spurious_coarse_failure",
+          "mesh_convergence_error": 0.2264527038891856,
+          "qualified": false,
+          "quarantine_reasons": [
+            "mesh_convergence_exceeds_tol(0.2265 > 0.0250)",
+            "verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+          ],
+          "residual": 0.0,
+          "spec_id": "train_bamboo_L800_aligned",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): mesh_convergence_exceeds_tol(0.2265 > 0.0250), verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+        },
+        {
+          "conservation_error": 6.81539194762569e-06,
+          "domain": "nonlinear_photonics",
+          "evidence_tier": "D",
+          "fault_mode": "coarse_mesh",
+          "mesh_convergence_error": 0.28874897855637216,
+          "qualified": false,
+          "quarantine_reasons": [
+            "coarse_solver_not_converged(res=7.879e-02)",
+            "residual_exceeds_tol(7.879e-02 > 1.000e-07)",
+            "mesh_convergence_exceeds_tol(0.2887 > 0.0200)"
+          ],
+          "residual": 0.07879079483811437,
+          "spec_id": "si_sio2_n4_200mw",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): coarse_solver_not_converged(res=7.879e-02), residual_exceeds_tol(7.879e-02 > 1.000e-07), mesh_convergence_exceeds_tol(0.2887 > 0.0200)"
+        },
+        {
+          "conservation_error": 0.0004641926380584138,
+          "domain": "nonlinear_photonics",
+          "evidence_tier": "D",
+          "fault_mode": "unconverged_newton",
+          "mesh_convergence_error": 0.00734081773213202,
+          "qualified": false,
+          "quarantine_reasons": [
+            "coarse_solver_not_converged(res=1.500e-01)",
+            "residual_exceeds_tol(1.500e-01 > 1.000e-07)"
+          ],
+          "residual": 0.15,
+          "spec_id": "si_sio2_n4_200mw",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): coarse_solver_not_converged(res=1.500e-01), residual_exceeds_tol(1.500e-01 > 1.000e-07)"
+        },
+        {
+          "conservation_error": 0.25,
+          "domain": "nonlinear_photonics",
+          "evidence_tier": "D",
+          "fault_mode": "conservation_violation",
+          "mesh_convergence_error": 0.003603138758527473,
+          "qualified": false,
+          "quarantine_reasons": [
+            "conservation_error_exceeds_tol(2.500e-01 > 1.500e-02)"
+          ],
+          "residual": 6.120803722336381e-10,
+          "spec_id": "si_sio2_n4_200mw",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): conservation_error_exceeds_tol(2.500e-01 > 1.500e-02)"
+        },
+        {
+          "conservation_error": 6.81539194762569e-06,
+          "domain": "nonlinear_photonics",
+          "evidence_tier": "D",
+          "fault_mode": "spurious_coarse_failure",
+          "mesh_convergence_error": 0.4632124180464816,
+          "qualified": false,
+          "quarantine_reasons": [
+            "coarse_solver_not_converged(res=7.879e-02)",
+            "residual_exceeds_tol(7.879e-02 > 1.000e-07)",
+            "mesh_convergence_exceeds_tol(0.4632 > 0.0200)",
+            "verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+          ],
+          "residual": 0.07879079483811437,
+          "spec_id": "si_sio2_n4_200mw",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): coarse_solver_not_converged(res=7.879e-02), residual_exceeds_tol(7.879e-02 > 1.000e-07), mesh_convergence_exceeds_tol(0.4632 > 0.0200), verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+        },
+        {
+          "conservation_error": 5.481275000339415e-09,
+          "domain": "thermo_fluids",
+          "evidence_tier": "D",
+          "fault_mode": "coarse_mesh",
+          "mesh_convergence_error": 0.04598586768418517,
+          "qualified": false,
+          "quarantine_reasons": [
+            "coarse_solver_not_converged(res=2.210e-06)",
+            "residual_exceeds_tol(2.210e-06 > 1.000e-07)",
+            "mesh_convergence_exceeds_tol(0.0460 > 0.0300)"
+          ],
+          "residual": 2.2097533548748885e-06,
+          "spec_id": "water_compact_safe",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): coarse_solver_not_converged(res=2.210e-06), residual_exceeds_tol(2.210e-06 > 1.000e-07), mesh_convergence_exceeds_tol(0.0460 > 0.0300)"
+        },
+        {
+          "conservation_error": 0.1491367037286611,
+          "domain": "thermo_fluids",
+          "evidence_tier": "D",
+          "fault_mode": "unconverged_newton",
+          "mesh_convergence_error": 0.05859402550354758,
+          "qualified": false,
+          "quarantine_reasons": [
+            "coarse_solver_not_converged(res=1.409e+00)",
+            "residual_exceeds_tol(1.409e+00 > 1.000e-07)",
+            "conservation_error_exceeds_tol(1.491e-01 > 1.000e-02)",
+            "mesh_convergence_exceeds_tol(0.0586 > 0.0300)"
+          ],
+          "residual": 1.4092836433155338,
+          "spec_id": "water_compact_safe",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): coarse_solver_not_converged(res=1.409e+00), residual_exceeds_tol(1.409e+00 > 1.000e-07), conservation_error_exceeds_tol(1.491e-01 > 1.000e-02), mesh_convergence_exceeds_tol(0.0586 > 0.0300)"
+        },
+        {
+          "conservation_error": 0.25,
+          "domain": "thermo_fluids",
+          "evidence_tier": "D",
+          "fault_mode": "conservation_violation",
+          "mesh_convergence_error": 0.00307798371983772,
+          "qualified": false,
+          "quarantine_reasons": [
+            "conservation_error_exceeds_tol(2.500e-01 > 1.000e-02)"
+          ],
+          "residual": 9.985935311762877e-09,
+          "spec_id": "water_compact_safe",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): conservation_error_exceeds_tol(2.500e-01 > 1.000e-02)"
+        },
+        {
+          "conservation_error": 5.481275000339415e-09,
+          "domain": "thermo_fluids",
+          "evidence_tier": "D",
+          "fault_mode": "spurious_coarse_failure",
+          "mesh_convergence_error": 0.04598586768418517,
+          "qualified": false,
+          "quarantine_reasons": [
+            "coarse_solver_not_converged(res=2.210e-06)",
+            "residual_exceeds_tol(2.210e-06 > 1.000e-07)",
+            "mesh_convergence_exceeds_tol(0.0460 > 0.0300)",
+            "verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+          ],
+          "residual": 2.2097533548748885e-06,
+          "spec_id": "water_compact_safe",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): coarse_solver_not_converged(res=2.210e-06), residual_exceeds_tol(2.210e-06 > 1.000e-07), mesh_convergence_exceeds_tol(0.0460 > 0.0300), verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+        },
+        {
+          "conservation_error": 0.0,
+          "domain": "qldpc_hooks",
+          "evidence_tier": "D",
+          "fault_mode": "coarse_mesh",
+          "mesh_convergence_error": 0.8333333333333334,
+          "qualified": false,
+          "quarantine_reasons": [
+            "mesh_convergence_exceeds_tol(0.8333 > 0.0100)",
+            "verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+          ],
+          "residual": 0.0,
+          "spec_id": "train_bb72_block_cert",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): mesh_convergence_exceeds_tol(0.8333 > 0.0100), verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+        },
+        {
+          "conservation_error": 0.0,
+          "domain": "qldpc_hooks",
+          "evidence_tier": "D",
+          "fault_mode": "unconverged_newton",
+          "mesh_convergence_error": 0.0,
+          "qualified": false,
+          "quarantine_reasons": [
+            "coarse_solver_not_converged(res=1.500e-01)",
+            "residual_exceeds_tol(1.500e-01 > 1.000e-06)"
+          ],
+          "residual": 0.15,
+          "spec_id": "train_bb72_block_cert",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): coarse_solver_not_converged(res=1.500e-01), residual_exceeds_tol(1.500e-01 > 1.000e-06)"
+        },
+        {
+          "conservation_error": 0.25,
+          "domain": "qldpc_hooks",
+          "evidence_tier": "D",
+          "fault_mode": "conservation_violation",
+          "mesh_convergence_error": 0.0,
+          "qualified": false,
+          "quarantine_reasons": [
+            "conservation_error_exceeds_tol(2.500e-01 > 1.000e-06)"
+          ],
+          "residual": 0.0,
+          "spec_id": "train_bb72_block_cert",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): conservation_error_exceeds_tol(2.500e-01 > 1.000e-06)"
+        },
+        {
+          "conservation_error": 0.0,
+          "domain": "qldpc_hooks",
+          "evidence_tier": "D",
+          "fault_mode": "spurious_coarse_failure",
+          "mesh_convergence_error": 0.8333333333333334,
+          "qualified": false,
+          "quarantine_reasons": [
+            "mesh_convergence_exceeds_tol(0.8333 > 0.0100)",
+            "verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+          ],
+          "residual": 0.0,
+          "spec_id": "train_bb72_block_cert",
+          "synthesis_blocked": true,
+          "synthesis_gate_message": "QUARANTINED (qualified=False): mesh_convergence_exceeds_tol(0.8333 > 0.0100), verdict_flip_under_mesh_refinement(coarse=False, fine=True)"
+        }
+      ],
+      "synthesis_blocked_cases": 20,
+      "total_fault_cases": 20
+    },
+    "schema": "seamforge.coarse_mesh_quarantine.v2"
+  },
+  "receipt": {
+    "artifact_type": "coarse_mesh_quarantine",
+    "external_leaves": false,
+    "key_id": "seamforge-arena-v0.2.0",
+    "leaf_count": 4,
+    "merkle_root_hex": "4b3a9ea35a9fa2509894ee67762d2e8c6e57d08edabdc408aa13837f5c41dae4",
+    "payload_sha256": "995ee53074f5d45d8fd19777ff814c97b16e4cb17cbf5522ea8d927620746877",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "e6dd0141677d5c57664a5d0936c46f62cb81aa7c6a444a418ea0093b533f1562f0fdc53a95b26659ef243bad92f1cced7904906a4b902dfc808f0a8558420a00",
+    "timestamp_utc": "2026-12-25T05:38:56Z"
+  }
+}

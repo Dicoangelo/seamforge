@@ -1,0 +1,42 @@
+# Python environments and build artifacts
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.nbc
+*.nbi
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Pixi / conda solver environments
+.pixi/
+
+# Lean 4 / Lake build cache (keep lean/SeamForge/*.lean, lakefile.lean, lake-manifest.json, lean-toolchain)
+lean/.lake/
+
+# OS and temporary files
+.DS_Store
+*.tmp
+*.log
+
+# CalculiX solver scratch outputs
+*.frd
+*.cvg
+*.sta
+*.dat
+*.12d
+spooles.out
+
+# LaTeX build intermediates (keep paper/seamforge_v03_paper.pdf and paper/figures/*.pdf)
+paper/seamforge_paper.aux
+paper/seamforge_paper.log
+paper/seamforge_paper.out
+paper/seamforge_paper.toc
+paper/seamforge_paper.bbl
+paper/seamforge_paper.blg
+paper/seamforge_paper.fls
+paper/seamforge_paper.fdb_latexmk
+paper/seamforge_paper.synctex.gz

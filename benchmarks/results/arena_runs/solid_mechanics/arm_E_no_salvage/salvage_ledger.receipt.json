@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "first_entry_sha256": "09b173f8fd6255d775548ceed6280c644ab32231acc1d9a0c59523d1893b9df3",
+    "last_entry_sha256": "07382a4e7fab8393953967b19a18d103057966cfb0fb99d34393fd581c77a9f2",
+    "ledger_filename": "salvage_ledger.jsonl",
+    "line_count": 35,
+    "raw_file_sha256": "23ccb0fe96695912096bc21f8a0610cfbc1e033483c0f8c7d855e3f377b2f1ec"
+  },
+  "receipt": {
+    "artifact_type": "salvage_ledger_receipt",
+    "external_leaves": true,
+    "key_id": "seamforge-arena-v0.1.0",
+    "leaf_count": 35,
+    "merkle_root_hex": "f3c9282d78b6703c5b581e91bf1dfe7a16ce303cf47a4c630483e2d910618562",
+    "payload_sha256": "aa80cfc96c94661fa7f214d7f12237ee008ae1e09d55925999acdeaf24f81f8b",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "debbd28941dd2dfa9529c76946e01fe90745eeb5b731ed49a4b17c8c42586c79134c0467c8588883807fff0ec9c24678d9e84244cc5639c7d90016a3a5089d0b",
+    "timestamp_utc": "2026-12-25T04:23:59Z"
+  }
+}

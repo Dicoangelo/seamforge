@@ -1,0 +1,174 @@
+{
+  "payload": {
+    "bounds": {
+      "K_sq": {
+        "denominator": 6,
+        "description": "Squared tip-chord strain concentration factor (1 / tau_nh_chord)",
+        "name": "K_sq",
+        "numerator": 67,
+        "value": 11.166666666666666
+      },
+      "tau_nh_chord": {
+        "denominator": 67,
+        "description": "Dimensionless Neo-Hookean chord-shear rupture ceiling",
+        "name": "tau_nh_chord",
+        "numerator": 6,
+        "value": 0.08955223880597014
+      }
+    },
+    "domain": "solid_mechanics",
+    "lean_sha256": "cbed698675ab208303b9e0e21c741843c6ff9ad1f08aa2e25d619e09505ce43e",
+    "obstruction_id": "obs_solid_mechanics_neohookean_strip_cbed698675",
+    "points": [
+      {
+        "actual_severity": 0.45,
+        "domain": "solid_mechanics",
+        "params": {
+          "E_f_MPa": 20000.0,
+          "E_m_MPa": 2.656,
+          "c0": 0.72,
+          "c_target": 1.0,
+          "l_mm": 4.6,
+          "material": "Prospective_Silicone",
+          "mode": "bonded",
+          "ph_mm": 5.8,
+          "pz_mm": 6.8,
+          "w_mm": 0.5
+        },
+        "pi_groups": {
+          "Pi_geom": 0.86792453,
+          "Pi_mat": 0.23095652,
+          "Pi_nh_chord": 0.04029849,
+          "Pi_nh_stretch": 0.09784039,
+          "Pi_stiffness_ratio": 7530.12048193,
+          "chord_sq": 0.56,
+          "lambda_req": 1.40759546
+        },
+        "point_id": "prosp_neohookean_strip_inside_safe_0",
+        "predicted_safe": true,
+        "side": "inside_safe",
+        "target_severity": 0.45,
+        "targets": {
+          "enforce_kinematics": 0.0,
+          "sigma_ult_MPa": 11.5
+        }
+      },
+      {
+        "actual_severity": 0.719995,
+        "domain": "solid_mechanics",
+        "params": {
+          "E_f_MPa": 20000.0,
+          "E_m_MPa": 4.4555,
+          "c0": 0.65,
+          "c_target": 0.98,
+          "l_mm": 4.8,
+          "material": "Prospective_Urethane",
+          "mode": "bonded",
+          "ph_mm": 6.2,
+          "pz_mm": 7.0,
+          "w_mm": 0.5
+        },
+        "pi_groups": {
+          "Pi_geom": 0.84210526,
+          "Pi_mat": 0.469,
+          "Pi_nh_chord": 0.06447713,
+          "Pi_nh_stretch": 0.16518104,
+          "Pi_stiffness_ratio": 4488.83402536,
+          "chord_sq": 0.42355,
+          "lambda_req": 1.34224314
+        },
+        "point_id": "prosp_neohookean_strip_inside_safe_1",
+        "predicted_safe": true,
+        "side": "inside_safe",
+        "target_severity": 0.72,
+        "targets": {
+          "enforce_kinematics": 0.0,
+          "sigma_ult_MPa": 9.5
+        }
+      },
+      {
+        "actual_severity": 1.549998,
+        "domain": "solid_mechanics",
+        "params": {
+          "E_f_MPa": 20000.0,
+          "E_m_MPa": 7.9984,
+          "c0": 0.72,
+          "c_target": 1.0,
+          "l_mm": 4.6,
+          "material": "Prospective_Silicone",
+          "mode": "bonded",
+          "ph_mm": 5.8,
+          "pz_mm": 6.8,
+          "w_mm": 0.5
+        },
+        "pi_groups": {
+          "Pi_geom": 0.86792453,
+          "Pi_mat": 0.69551304,
+          "Pi_nh_chord": 0.13880576,
+          "Pi_nh_stretch": 0.29464102,
+          "Pi_stiffness_ratio": 2500.50010002,
+          "chord_sq": 0.56,
+          "lambda_req": 1.40759546
+        },
+        "point_id": "prosp_neohookean_strip_outside_fail_0",
+        "predicted_safe": false,
+        "side": "outside_fail",
+        "target_severity": 1.55,
+        "targets": {
+          "enforce_kinematics": 0.0,
+          "sigma_ult_MPa": 11.5
+        }
+      },
+      {
+        "actual_severity": 2.200009,
+        "domain": "solid_mechanics",
+        "params": {
+          "E_f_MPa": 20000.0,
+          "E_m_MPa": 11.2789,
+          "c0": 0.65,
+          "c_target": 0.98,
+          "l_mm": 4.8,
+          "material": "Prospective_Urethane",
+          "mode": "bonded",
+          "ph_mm": 6.2,
+          "pz_mm": 7.0,
+          "w_mm": 0.5
+        },
+        "pi_groups": {
+          "Pi_geom": 0.84210526,
+          "Pi_mat": 1.18725263,
+          "Pi_nh_chord": 0.19701571,
+          "Pi_nh_stretch": 0.41814846,
+          "Pi_stiffness_ratio": 1773.22256603,
+          "chord_sq": 0.42355,
+          "lambda_req": 1.34224314
+        },
+        "point_id": "prosp_neohookean_strip_outside_fail_1",
+        "predicted_safe": false,
+        "side": "outside_fail",
+        "target_severity": 2.2,
+        "targets": {
+          "enforce_kinematics": 0.0,
+          "sigma_ult_MPa": 9.5
+        }
+      }
+    ],
+    "precommit_timestamp_utc": "2026-12-25T04:25:39Z",
+    "schema": "seamforge.prospective_precommit.v1",
+    "sub_regime": "neohookean_strip"
+  },
+  "receipt": {
+    "artifact_type": "prospective_precommit",
+    "external_leaves": true,
+    "key_id": "seamforge-arena-v0.1.0",
+    "leaf_count": 4,
+    "merkle_root_hex": "adf65977c5c7baf2f59eafd1b6d5b761eb7d480623b1da89ca89be2f710fb144",
+    "payload_sha256": "b2eea97e74881adee5f4ad991df13c79be89b40f1f300d65fd11df6410c2a30a",
+    "public_key_hex": "6505d6d1d9afe9dea1f0293ac63a87f328f8903a718056ea70b2b5971b92df13",
+    "rfc6962_hash": "SHA-256",
+    "rfc8032_scheme": "Ed25519",
+    "schema_version": "seamforge.receipt.v1",
+    "signature_hex": "55927d89585833c79e3c394db7ce92c84abb1c8685c4731d9716a6ea83758d93f81bd21e8981b96c6ef2605a8866de2002b7ac2d3c0130035f6354d44bb28103",
+    "timestamp_utc": "2026-12-25T04:25:39Z"
+  }
+}
