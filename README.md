@@ -1,5 +1,7 @@
 # SeamForge v0.4.0
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25641705-a855f7?style=for-the-badge&logo=zenodo&logoColor=white&labelColor=0d1117)](https://doi.org/10.5281/zenodo.25641705)
+
 **A Formal-to-Physical Counterexample-Guided Scientific Compiler Across Continuum Physics and Fault-Tolerant Quantum Codes**
 
 Author: **Dico Angelo**, Independent Researcher, Metaventions AI (ORCID: [`0009-0001-6291-7311`](https://orcid.org/0009-0001-6291-7311))  
