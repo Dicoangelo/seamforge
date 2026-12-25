@@ -1,8 +1,16 @@
 cff-version: 1.2.0
 message: "If you use SeamForge or its Lean 4 formal library, automated dimensional-nullspace discoverer, qLDPC showdown, or anti-gaming firewall in your research, please cite it using this metadata."
 title: "SeamForge: A Formal-to-Physical Counterexample-Guided Scientific Compiler"
-version: "0.4.0"
+version: "0.4.1"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25641705"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25641704"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25641705"
+    description: "Version 0.4.1 archive"
 license: Apache-2.0
 type: software
 authors:
